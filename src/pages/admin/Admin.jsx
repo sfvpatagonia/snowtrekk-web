@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Header from "@/components/header/Header";
 import CountryTab from "./components/CountryTab";
@@ -22,6 +22,8 @@ import VideosTab from "./components/videosTab/VideosTab";
 import ShopsTab from "./components/shopsTab/ShopsTab";
 import StatsTab from "./components/statsTab/StatsTab";
 import TrackMapTab from "./components/trackMapTab/TrackMapTab";
+import SecurityKeysTab from "./components/SecurityKeysTab";
+import webauthnService from "@/services/webauthn";
 
 const Admin = () => {
   const location = useLocation();
@@ -32,6 +34,18 @@ const Admin = () => {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const token = useSelector((state) => state.user?.token);
   const [collectorSsoError, setCollectorSsoError] = useState(null);
+  // null = unknown yet; number = how many security keys the admin has (S-064)
+  const [securityKeyCount, setSecurityKeyCount] = useState(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    webauthnService.getCredentials().then((res) => {
+      if (!cancelled && res.ok) setSecurityKeyCount((res.credentials || []).length);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
   const [leads, setLeads] = useState([]);
   const [countries, setCountries] = useState([]);
   const [areas, setAreas] = useState([]);
@@ -289,6 +303,8 @@ const Admin = () => {
         );
       case "trackmap":
         return <TrackMapTab />;
+      case "security":
+        return <SecurityKeysTab onKeysChange={setSecurityKeyCount} />;
       default:
         return (
           <ClientLeadsTab
@@ -456,6 +472,12 @@ const Admin = () => {
             >
               Mapa
             </li>
+            <li
+              className={`button ${tab === "security" ? "active" : ""}`}
+              onClick={() => setTab("security")}
+            >
+              Security keys
+            </li>
             <li>
               <Link to={"/my-profile"} className={`button `}>
                 Shop Test
@@ -468,6 +490,22 @@ const Admin = () => {
           </ul>
         </aside>
         <div className="max-w-full min-h-0 py-0 px-4 overflow-x-auto overflow-y-auto bg-main-100 dark:bg-main-900">
+          {securityKeyCount === 0 && (
+            <div
+              role="alert"
+              className="mt-4 p-3 rounded-md bg-yellow-100 text-yellow-900 text-sm flex items-center justify-between gap-4"
+            >
+              <span>
+                No security key registered. Register one now: it will soon be
+                required to access the admin panel.
+              </span>
+              {tab !== "security" && (
+                <button className="button" type="button" onClick={() => setTab("security")}>
+                  Register
+                </button>
+              )}
+            </div>
+          )}
           {renderTab()}
         </div>
       </div>
