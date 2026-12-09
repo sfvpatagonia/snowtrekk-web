@@ -176,6 +176,7 @@ export default function SuggestionsTab({ darkMode, active }) {
         open={selectedMessage !== null}
         onClose={() => setSelectedMessage(null)}
         message={selectedMessage}
+        sourceType="suggestion"
       />
 
       <AdminConfirmationModal

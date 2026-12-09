@@ -72,6 +72,7 @@ export default function EmailTab({ darkMode, active }) {
         open={selectedMessage !== null}
         onClose={() => setSelectedMessage(null)}
         message={selectedMessage}
+        sourceType="email"
       />
 
       <AdminConfirmationModal
