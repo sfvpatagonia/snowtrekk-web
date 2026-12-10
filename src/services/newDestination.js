@@ -4,6 +4,7 @@ export default async function newDestination(destination) {
   try {
     const response = await fetch(`${apiUrl}/destination/`, {
       method: "POST",
+      credentials: "include",
       headers: {
         "Content-Type": "application/json",
       },

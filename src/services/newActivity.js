@@ -4,6 +4,7 @@ export default async function newActivity(activity) {
   try {
     const response = await fetch(`${apiUrl}/activities/`, {
       method: "POST",
+      credentials: "include",
       headers: {
         "Content-Type": "application/json",
       },

@@ -4,6 +4,7 @@ export default async function deleteNews(id) {
   try {
     const response = await fetch(`${apiUrl}/news/${id}`, {
       method: "DELETE",
+      credentials: "include",
       headers: {
         "Content-Type": "application/json",
       },

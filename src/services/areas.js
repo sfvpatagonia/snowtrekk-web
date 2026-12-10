@@ -20,6 +20,7 @@ export async function newArea(area) {
   try {
     const response = await fetch(`${apiUrl}/area/`, {
       method: "POST",
+      credentials: "include",
       headers: {
         "Content-Type": "application/json",
       },

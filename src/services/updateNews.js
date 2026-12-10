@@ -4,6 +4,7 @@ export default async function updateNews(news) {
   try {
     const response = await fetch(`${apiUrl}/news/update/`, {
       method: "PUT",
+      credentials: "include",
       headers: {
         "Content-Type": "application/json",
       },

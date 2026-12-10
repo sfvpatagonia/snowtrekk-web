@@ -4,6 +4,7 @@ export default async function newNews(news) {
   try {
     const response = await fetch(`${apiUrl}/news/`, {
       method: "POST",
+      credentials: "include",
       body: news,
     });
     const data = await response.json();

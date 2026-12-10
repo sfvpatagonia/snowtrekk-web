@@ -6,6 +6,7 @@ export default async function setRegionField(region) {
       `${apiUrl}/region/${region.field}`,
       {
         method: "PUT",
+        credentials: "include",
         headers: {
           "Content-Type": "application/json",
         },

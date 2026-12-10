@@ -6,6 +6,7 @@ export default async function setCountryField(country) {
       `${apiUrl}/country/${country.field}`,
       {
         method: "PUT",
+        credentials: "include",
         headers: {
           "Content-Type": "application/json",
         },

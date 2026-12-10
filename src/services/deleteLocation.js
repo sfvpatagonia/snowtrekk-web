@@ -4,6 +4,7 @@ export default async function deleteLocation(item) {
   try {
     const response = await fetch(`${apiUrl}/${item.type}/${item.id}`, {
       method: "DELETE",
+      credentials: "include",
       headers: {
         "Content-Type": "application/json",
       },

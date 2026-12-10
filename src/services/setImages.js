@@ -6,6 +6,7 @@ export default async function setImages(item, formData) {
       `${apiUrl}/${item.type}/images/${item.id}/`,
       {
         method: "POST",
+        credentials: "include",
         body: formData,
         headers: {
           // Asegúrate de no establecer 'Content-Type' manualmente

@@ -4,6 +4,7 @@ export default async function newRegion(region) {
   try {
     const response = await fetch(`${apiUrl}/region/`, {
       method: "POST",
+      credentials: "include",
       headers: {
         "Content-Type": "application/json",
       },

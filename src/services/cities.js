@@ -34,6 +34,7 @@ export async function newCity(city) {
   try {
     const response = await fetch(`${apiUrl}/city/`, {
       method: "POST",
+      credentials: "include",
       headers: {
         "Content-Type": "application/json",
       },

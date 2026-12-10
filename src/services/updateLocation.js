@@ -4,6 +4,7 @@ export default async function updatelocation(item) {
   try {
     const response = await fetch(`${apiUrl}/${item.type}/update`, {
       method: "PUT",
+      credentials: "include",
       headers: {
         "Content-Type": "application/json",
       },
