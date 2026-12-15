@@ -5,7 +5,7 @@ const DEBOUNCE_MS = 500;
 const isEmailValid = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 const emptyResult = { recognized: false, name: "", verified: false };
 
-// Debounced GET /user/check-email lookup — reusable anywhere a form needs
+// Debounced POST /user/check-email lookup — reusable anywhere a form needs
 // to recognize a returning email as the user types it.
 export function useDebouncedCheckEmail(email) {
   const [result, setResult] = useState(emptyResult);

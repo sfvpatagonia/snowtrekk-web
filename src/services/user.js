@@ -246,10 +246,12 @@ async function logout() {
 // email before any real auth action.
 async function checkEmail(email) {
   try {
-    const response = await fetch(
-      `${apiUrl}/user/check-email?email=${encodeURIComponent(email)}`,
-      { method: "GET", credentials: "include" }
-    );
+    const response = await fetch(`${apiUrl}/user/check-email`, {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email }),
+    });
     const data = await response.json();
     return data;
   } catch (error) {
