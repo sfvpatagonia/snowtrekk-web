@@ -1,5 +1,6 @@
 import { TextField } from "@mui/material";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import newSuggestion from "@/services/newSuggestion";
 import BasicModal from "@/components/basicModal/BasicModal";
 import FavoriteIcon from "@mui/icons-material/Favorite";
@@ -10,6 +11,7 @@ const Suggestion = () => {
     suggestion: "",
     date: new Date().toISOString(),
   };
+  const { t } = useTranslation();
   const [formData, setFormData] = useState(initialState);
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(null);
@@ -21,16 +23,16 @@ const Suggestion = () => {
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(formData.email)) {
-      return setError("Email not valid");
+      return setError(t("suggestion.invalidEmail"));
     }
 
     if (formData.suggestion.trim() === "") {
-      return setError("Please insert a suggestion");
+      return setError(t("suggestion.empty"));
     }
 
     newSuggestion(formData).then((data) => {
       if (data.ok) {
-        setSuccess("Thank you to help us improve");
+        setSuccess(t("suggestion.thanks"));
       } else {
         setError(data.message);
       }
@@ -46,7 +48,7 @@ const Suggestion = () => {
         onClick={() => setOpen(!open)}
       >
         <h2 className="text-sm text-main-1000">
-          We are working to improve, leave us a suggestion
+          {t("suggestion.tab")}
         </h2>
       </div>
       <form
@@ -60,7 +62,7 @@ const Suggestion = () => {
           <p className="text-2xl font-bold">{success}</p>
         </BasicModal>
         <TextField
-          label="E-mail"
+          label={t("suggestion.email")}
           value={formData.email}
           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
           variant="filled"
@@ -79,7 +81,7 @@ const Suggestion = () => {
           fullWidth
         />
         <TextField
-          label="Suggestion"
+          label={t("suggestion.label")}
           size="small"
           value={formData.suggestion}
           onChange={(e) =>
@@ -101,7 +103,7 @@ const Suggestion = () => {
           fullWidth
         />
         <button className="button" onClick={handleSubmit}>
-          Send
+          {t("suggestion.send")}
         </button>
       </form>
     </div>

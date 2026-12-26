@@ -4,14 +4,16 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { useState, useEffect, useRef } from "react";
 import getLeadsByDestination from "../services/getLeadsByDestination";
 import { useSelector } from "react-redux";
-import PlaceSlider from "../components/PlaceSlider";
 import LoadingComponent from "@/components/LoadingComponent";
-import ClientLeadCard from "../components/ClientLeadCard";
 import service from "../services/service";
 import ServiceSlide from "../components/ServiceSlide";
-import Reveal from "../components/RevealWrapper";
 import ServiceCard from "../components/ServiceCard";
-import ActivitiesFilter from "../components/ActivitiesFilter";
+import { useTranslation } from "react-i18next";
+import DestinationFilter from "./destination/DestinationFilter";
+import BusinessGroups from "./destination/BusinessGroups";
+import NocheView from "./destination/NocheView";
+import { splitLead } from "./destination/groupBusinesses";
+import "./destination/destination.css";
 import { getDestinationById } from "@/services/destinations";
 
 const DEBUG_SCROLLSPY = false; // poner true para ver logs
@@ -22,6 +24,9 @@ const DestinationGuide = () => {
 
   const { destination } = useParams();
   const guide = useSelector((state) => state.guide);
+  const darkMode = useSelector((state) => state.theme.darkMode);
+  const storeActivities = useSelector((state) => state.activities.activities);
+  const { t } = useTranslation();
 
   const [currentDestination, setCurrentDestination] = useState(null);
   const [clientLeads, setClientLeads] = useState([]);
@@ -60,6 +65,15 @@ const DestinationGuide = () => {
         navigate("/not-found");
       });
   }, [destination, navigate]);
+
+  useEffect(() => {
+    if (!currentDestination?.name) return;
+    const previousTitle = document.title;
+    document.title = `${currentDestination.name} | Snowtrekk`;
+    return () => {
+      document.title = previousTitle;
+    };
+  }, [currentDestination?.name]);
 
   // ================= FETCH DE DATOS ======================
   useEffect(() => {
@@ -231,189 +245,231 @@ const DestinationGuide = () => {
       ),
   );
 
+  // Preselected activity from the guide: applied once, so switching theme keeps the filter.
+  const appliedActivity = useRef(null);
+  useEffect(() => {
+    const id = guide.selectedActivity;
+    if (loading || !id || appliedActivity.current === id) return;
+    appliedActivity.current = id;
+    handleActivitySelection(id);
+  }, [loading, guide.selectedActivity]);
+
   if (loading) return <LoadingComponent />;
 
+  const name = currentDestination?.name;
+  const country =
+    currentDestination?.cityDestination?.find((city) => city.Area?.Country?.name)?.Area.Country.name ??
+    currentDestination?.Area?.Country?.name ??
+    currentDestination?.Region?.Country?.name;
+  const [cover, ...gallery] = currentDestination?.Images ?? [];
+  const description = currentDestination?.description?.trim();
+  const [lead, rest] = description ? splitLead(description) : [];
+  const count = clientLeads.length;
+  const longName = (name?.length ?? 0) > 14;
+  const sidePhoto = Boolean(description) && gallery.length === 1;
+
+  const filter = (
+    <DestinationFilter
+      activities={activities}
+      storeActivities={storeActivities}
+      handleActivitySelection={handleActivitySelection}
+      selectedActivities={selectedActivities}
+    />
+  );
+  // the same service sections in both layouts
+  const serviceSections = (
+    <>
+      {/* TAB NAV STICKY */}
+      {services.length > 0 && (
+        <div className="st-tabs">
+          <div className="st-w">
+            {[
+              { id: "recommends", label: t("destination.tabRecommends") },
+              { id: "trending", label: t("destination.tabTrending") },
+              { id: "community", label: t("destination.tabCommunity") },
+              { id: "services", label: t("destination.tabServices") },
+              { id: "providers", label: t("destination.tabProviders") },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                aria-current={activeTab === tab.id}
+                onClick={() =>
+                  sectionRefs.current[tab.id]?.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start",
+                  })
+                }
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* SECCIONES - asignamos refs con callbacks */}
+      {ads.length > 0 && (
+        <section id="recommends" ref={setSectionRef("recommends")} className="st-w st-sec">
+          <h2 className="st-t st-h2">{t("destination.recommends")}</h2>
+          <div className="hidden lg:grid grid-cols-4 gap-2">
+            {ads.slice(0, 4).map((service, index) => (
+              <ServiceCard item={service} key={index} />
+            ))}
+          </div>
+          <div className="block lg:hidden">
+            <ServiceSlide services={ads} />
+          </div>
+        </section>
+      )}
+
+      {mostViewed.length > 0 && (
+        <section id="trending" ref={setSectionRef("trending")} className="st-w st-sec">
+          <h2 className="st-t st-h2">{t("destination.trending")}</h2>
+          <div className="hidden lg:grid grid-cols-4 gap-2">
+            {mostViewed.slice(0, 4).map((service, index) => (
+              <ServiceCard item={service} key={index} />
+            ))}
+          </div>
+          <div className="block lg:hidden">
+            <ServiceSlide services={services} />
+          </div>
+        </section>
+      )}
+      {bestScored && (
+        <section id="community" ref={setSectionRef("community")} className="st-w st-sec">
+          <h2 className="st-t st-h2">{t("destination.community")}</h2>
+          <div className="st-community">
+            <div>
+              <img src={bestScored.Images ? bestScored.Images[0]?.url : ""} alt="Best Scored" />
+              <Link to={`/service/${bestScored.id}`}>
+                <h4 className="st-link font-bold py-2">{bestScored.name}</h4>
+              </Link>
+              <p>{t("destination.averageScore")}: {bestScored.averageScore}</p>
+              <p>{t("destination.difficulty")}: {bestScored.difficulty}</p>
+              <p>{t("destination.duration")}: {bestScored.duration}</p>
+              <p>{t("destination.price")}: U$D {bestScored.price}</p>
+            </div>
+            <div>
+              <p>{bestScored.description}</p>
+              <Link to={`/service/${bestScored.id}`} className="st-btn">
+                {t("destination.buy")}
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+      {services.length !== 0 && (
+        <section id="services" ref={setSectionRef("services")} className="st-w st-sec">
+          <h2 className="st-t st-h2">{t("destination.allServices")}</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 place-items-center">
+            {services.map((service) => (
+              <div key={service.id} className="w-full flex justify-center self-start h-full">
+                <ServiceCard item={service} />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+    </>
+  );
+
   return (
-    <div>
+    <div className="st-dest" data-tema={darkMode ? "noche" : "nieve"}>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap"
+      />
       <Header />
 
-      <div className="flex gap-2 dark:bg-main-950 lg:bg-[url('/src/assets/bg.png')] bg-repeat bg-fixed bg-blend-normal bg-main-100 min-h-[calc(100vh-256px)]">
-        <main className="flex flex-col w-full gap-4 xl:max-w-7xl mx-auto bg-main-50 dark:bg-main-950 px-6">
-          <h1 className="text-3xl text-main-400 font-bold uppercase pt-4">
-            Welcome to{" "}
-            <span className="text-green-700">{currentDestination?.name}</span>
-          </h1>
-
-          {currentDestination && (
-            <PlaceSlider
-              currentDestination={currentDestination}
-              gallery={currentDestination.Images || []}
-            />
-          )}
-
-          {/* TAB NAV STICKY */}
-          {services.length > 0 && (
-            <div className="sticky top-0 z-50 bg-main-50 dark:bg-main-950">
-              <div className="flex overflow-x-auto py-1 font-semibold">
-                {[
-                  { id: "recommends", label: "snowtrekk Recommends" },
-                  { id: "trending", label: "Trending" },
-                  { id: "community", label: "Community Choice" },
-                  { id: "services", label: "Services" },
-                  { id: "providers", label: "Local Providers" },
-                ].map((tab) => (
-                  <button
-                    key={tab.id}
-                    onClick={() =>
-                      sectionRefs.current[tab.id]?.scrollIntoView({
-                        behavior: "smooth",
-                        block: "start",
-                      })
-                    }
-                    className={`px-4 py-1 whitespace-nowrap transition cursor-pointer ${
-                      activeTab === tab.id
-                        ? "bg-green-700 text-white rounded-t"
-                        : "bg-main-600 dark:bg-main-400 text-main-1000 dark:text-main-1000 text-sm last:rounded-tr"
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
+      <main>
+        {darkMode ? (
+          <NocheView
+            name={name}
+            country={country && t(`countries.${country}`, { defaultValue: country })}
+            cover={cover}
+            gallery={gallery}
+            description={description}
+            allBusinesses={clientLeads}
+            businesses={filteredClientLeads}
+            storeActivities={storeActivities}
+            filter={filter}
+            filterActive={selectedActivities.length > 0}
+            clearFilter={() => setSelectedActivities([])}
+            serviceSections={serviceSections}
+            sectionRef={setSectionRef("providers")}
+          />
+        ) : (
+          <>
+            <div
+              className={`st-w st-head${longName ? " st-long" : ""}`}
+              style={{ "--len": name?.length }}
+            >
+              <div>
+                <p className="st-crumb">
+                  {t("destination.crumb")}
+                  {country && ` / ${t(`countries.${country}`, { defaultValue: country })}`}
+                </p>
+                <h1 className="st-t">{name}</h1>
               </div>
+              {count > 0 && (
+                <a className="st-btn" href="#providers">
+                  {t("destination.seeBusinesses", { count })}
+                </a>
+              )}
             </div>
-          )}
 
-          {/* SECCIONES - asignamos refs con callbacks */}
-          {ads.length > 0 && (
-            <section id="recommends" ref={setSectionRef("recommends")}>
-              <Reveal>
-                <h2 className="text-left text-2xl font-bold text-main-600 dark:text-main-400 py-4">
-                  Snowtrekk Recommends
-                </h2>
-                <div className="hidden lg:grid grid-cols-4 gap-2 bg-main-100 dark:bg-main-900 p-2 rounded-xl">
-                  {ads.slice(0, 4).map((service, index) => (
-                    <ServiceCard item={service} key={index} />
-                  ))}
-                </div>
-                <div className="block lg:hidden">
-                  <ServiceSlide services={ads} />
-                </div>
-              </Reveal>
-            </section>
-          )}
+            {cover && <img className="st-hero" src={cover.url} alt={name} />}
 
-          {mostViewed.length > 0 && (
-            <section id="trending" ref={setSectionRef("trending")}>
-              <Reveal>
-                <h2 className="text-left text-2xl font-bold text-main-600 dark:text-main-400 py-4">
-                  Trending
-                </h2>
-                <div className="hidden lg:grid grid-cols-4 gap-2 bg-main-100 dark:bg-main-900 p-2 rounded-xl">
-                  {mostViewed.slice(0, 4).map((service, index) => (
-                    <ServiceCard item={service} key={index} />
-                  ))}
-                </div>
-                <div className="block lg:hidden">
-                  <ServiceSlide services={services} />
-                </div>
-              </Reveal>
-            </section>
-          )}
-          {bestScored && (
-            <section id="community" ref={setSectionRef("community")}>
-              <Reveal>
-                <div className="flex flex-col w-full bg-main-100 dark:bg-main-900 text-main-0 dark:text-main-1000 p-3 rounded shadow">
-                  <h2 className="text-left text-2xl font-bold py-4 text-main-600 dark:text-main-400">
-                    Our Community&apos;s Choice
-                  </h2>
-                  <div className="flex w-full gap-2">
-                    <div className="flex flex-col w-74  h-auto">
-                      <img
-                        src={bestScored.Images ? bestScored.Images[0]?.url : ""}
-                        alt="Best Scored"
-                        className="w-full aspect-square object-cover rounded "
-                      />
-                      <div className="flex flex-col bg-main-50 dark:bg-main-950 gap-2 p-2 rounded-b-sm border-t-3 border-main-50">
-                        <Link to={`/service/${bestScored.id}`}>
-                          <h4 className="font-bold hover:text-green-500 duration-200 ease-in text-left px-2">
-                            {bestScored.name}
-                          </h4>
-                        </Link>
-                        <h3 className="text-left px-3">
-                          Average Score: <span>{bestScored.averageScore}</span>
-                        </h3>
-                        <h3 className="text-left px-3">
-                          Difficulty: <span>{bestScored.difficulty}</span>
-                        </h3>
-                        <h3 className="text-left px-3">
-                          Duration: <span>{bestScored.duration}</span>
-                        </h3>
-                        <h3 className="text-left px-3">
-                          Price: <span>U$D {bestScored.price}</span>
-                        </h3>
-                      </div>
-                    </div>
-                    <div className="flex flex-col gap-2 w-full ">
-                      <p className=" p-2 text-left h-full bg-main-50 dark:bg-main-950 rounded-sm">
-                        {bestScored.description}
-                      </p>
-                      <div className="flex justify-end p-2">
-                        <Link to={`/service/${bestScored.id}`}>
-                          <button className="button ">Buy</button>
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </Reveal>
-            </section>
-          )}
-          {services.length !== 0 && (
-            <section id="services" ref={setSectionRef("services")}>
-              <h2 className="text-left text-2xl font-bold text-main-600 dark:text-main-400 py-4">
-                All Services
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 px-4 place-items-center  bg-main-100 dark:bg-main-900 py-2 rounded">
-                {services.map((service, index) => (
-                  <Reveal
-                    key={index}
-                    classname={"w-full flex justify-center self-start h-full"}
-                  >
-                    <ServiceCard key={service.id} item={service} />
-                  </Reveal>
+            {description && (
+              <section className={`st-w st-about${sidePhoto ? ` st-side${lead && rest ? " st-three" : ""}` : ""}`}>
+                {lead && <p className="st-t st-lead">{lead}</p>}
+                {rest && <p className="st-rest">{rest}</p>}
+                {sidePhoto && <img src={gallery[0].url} alt={`${name} 2`} />}
+              </section>
+            )}
+
+            {gallery.length > 0 && !sidePhoto && (
+              <div className="st-w st-gal">
+                {gallery.map((img, index) => (
+                  <img key={img.url} src={img.url} alt={`${name} ${index + 2}`} loading="lazy" />
                 ))}
               </div>
+            )}
+
+            {serviceSections}
+
+            <section id="providers" ref={setSectionRef("providers")} className="st-w st-biz">
+              <h2 className="st-t st-h2 st-fit" style={{ "--chars": t("destination.whoWaits", { name }).length }}>
+                {t("destination.whoWaits", { name })}
+              </h2>
+              {count === 0 ? (
+                <div className="st-empty">
+                  <p>{t("destination.noBusinesses", { name })}</p>
+                  <Link to="/stores/register" className="st-btn">
+                    {t("destination.register")}
+                  </Link>
+                </div>
+              ) : (
+                <>
+                  <p className="st-sub">{t("destination.summary", { count })}</p>
+                  {filter}
+                  {filteredClientLeads.length === 0 ? (
+                    <div className="st-empty">
+                      <p>{t("destination.noResults")}</p>
+                      <button type="button" className="st-btn" onClick={() => setSelectedActivities([])}>
+                        {t("destination.clearFilter")}
+                      </button>
+                    </div>
+                  ) : (
+                    <BusinessGroups businesses={filteredClientLeads} storeActivities={storeActivities} />
+                  )}
+                </>
+              )}
             </section>
-          )}
-
-          <section id="providers" ref={setSectionRef("providers")}>
-            <h2 className="text-left text-2xl font-bold text-main-600 dark:text-main-400 mt-4 py-2">
-              {services.length > 0
-                ? "Other Local Providers"
-                : "Explore Experiences Nearby"}
-            </h2>
-
-            <ActivitiesFilter
-              activities={activities}
-              handleActivitySelection={handleActivitySelection}
-              selectedActivities={selectedActivities}
-              initialActivityId={guide.selectedActivity}
-            />
-
-            <Reveal>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 w-full p-2 pt-8 place-items-center pb-8">
-                {filteredClientLeads.length === 0 ? (
-                  <h3>Looks Like There Are No One Here Yet!</h3>
-                ) : (
-                  filteredClientLeads.map((client, index) => (
-                    <ClientLeadCard client={client} key={index} />
-                  ))
-                )}
-              </div>
-            </Reveal>
-          </section>
-        </main>
-      </div>
+          </>
+        )}
+      </main>
 
       <Footer />
     </div>
