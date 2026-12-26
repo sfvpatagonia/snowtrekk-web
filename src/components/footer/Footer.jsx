@@ -3,6 +3,7 @@ import InstagramIcon from "@mui/icons-material/Instagram";
 import logo from "@/assets/logoST.png";
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import Suggestion from "./components/Suggestion";
 import { useSelector } from "react-redux";
 import newSuggestion from "@/services/newSuggestion";
@@ -10,6 +11,7 @@ import newSuggestion from "@/services/newSuggestion";
 const CONTACT_EMAIL = "info@snowtrekk.com";
 
 const Footer = () => {
+  const { t } = useTranslation();
   const user = useSelector((state) => state.user);
   const [contactOpen, setContactOpen] = useState(false);
   const [contactForm, setContactForm] = useState({ name: "", email: "", message: "" });
@@ -23,12 +25,12 @@ const Footer = () => {
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(contactForm.email)) {
-      setContactError("No pudimos enviar tu mensaje. Intentá nuevamente.");
+      setContactError(t("footer.contactError"));
       return;
     }
 
     if (!contactForm.message.trim()) {
-      setContactError("No pudimos enviar tu mensaje. Intentá nuevamente.");
+      setContactError(t("footer.contactError"));
       return;
     }
 
@@ -43,14 +45,14 @@ const Footer = () => {
     });
 
     if (response.ok) {
-      setContactSuccess("Gracias. Recibimos tu mensaje.");
+      setContactSuccess(t("footer.contactSuccess"));
       setContactForm({ name: "", email: "", message: "" });
       setTimeout(() => {
         setContactOpen(false);
         setContactSuccess("");
       }, 1500);
     } else {
-      setContactError("No pudimos enviar tu mensaje. Intentá nuevamente.");
+      setContactError(t("footer.contactError"));
     }
   };
 
@@ -61,14 +63,14 @@ const Footer = () => {
       <div className="flex flex-col sm:flex-row w-full gap-12 sm:gap-0 max-w-7xl mx-auto justify-evenly p-16">
         <ul className="flex flex-col gap-4 text-left">
           <h3 className="uppercase text-xl font-bold text-main-1000 mb-2">
-            Legal
+            {t("footer.legal")}
           </h3>
           <li>
             <Link
               className="text-main-1000 hover:text-green-700 duration-300 ease-in border-b border-transparent hover:border-green-700"
               to={"/legal/faq"}
             >
-              FAQs
+              {t("footer.faqs")}
             </Link>
           </li>
           <li>
@@ -76,7 +78,7 @@ const Footer = () => {
               className="text-main-1000 hover:text-green-700 duration-300 ease-in border-b border-transparent hover:border-green-700"
               to={"/legal/cancellation-policy"}
             >
-              Cancellation policy
+              {t("footer.cancellation")}
             </Link>
           </li>
           <li>
@@ -84,7 +86,7 @@ const Footer = () => {
               className="text-main-1000 hover:text-green-700 duration-300 ease-in border-b border-transparent hover:border-green-700"
               to={"/legal/privacy-policy"}
             >
-              Privacy policy
+              {t("footer.privacy")}
             </Link>
           </li>
           <li>
@@ -92,20 +94,20 @@ const Footer = () => {
               className="text-main-1000 hover:text-green-700 duration-300 ease-in border-b border-transparent hover:border-green-700"
               to={"/legal/terms-and-conditions"}
             >
-              Terms & Conditions
+              {t("footer.terms")}
             </Link>
           </li>
         </ul>
         <ul className="flex flex-col gap-4 text-left">
           <h3 className="uppercase text-xl font-bold text-main-1000 mb-2">
-            Join us
+            {t("footer.joinUs")}
           </h3>
           <li>
             <Link
               className="text-main-1000 hover:text-green-700 duration-300 ease-in border-b border-transparent hover:border-green-700"
               to={"/legal/about-us"}
             >
-              About us
+              {t("footer.about")}
             </Link>
           </li>
           <li>
@@ -114,7 +116,7 @@ const Footer = () => {
               type="button"
               onClick={() => setContactOpen(true)}
             >
-              Contact us
+              {t("footer.contact")}
             </button>
           </li>
           <li>
@@ -123,13 +125,13 @@ const Footer = () => {
               to={user.id ? "/my-profile?tab=create-shop" : "/join"}
               reloadDocument
             >
-              I want to sell
+              {t("footer.sell")}
             </Link>
           </li>
         </ul>
         <div className="flex flex-col gap-4 text-left">
           <h3 className="uppercase text-xl font-bold text-main-1000 mb-2">
-            Social media
+            {t("footer.social")}
           </h3>
           <ul className="flex gap-2">
             <li>
@@ -158,16 +160,16 @@ const Footer = () => {
           <div className="w-full max-w-md rounded-xl border border-main-200 bg-main-50 p-6 text-left text-main-0 shadow-2xl dark:border-main-700 dark:bg-main-950 dark:text-main-1000">
             <div className="mb-4 flex items-start justify-between gap-4">
               <div>
-                <h3 className="text-xl font-bold text-main-600 dark:text-main-400">Contact us</h3>
+                <h3 className="text-xl font-bold text-main-600 dark:text-main-400">{t("footer.contact")}</h3>
                 <p className="mt-1 text-sm text-main-900 dark:text-main-100">
-                  Contact email: <strong>{CONTACT_EMAIL}</strong>
+                  {t("footer.contactEmail")} <strong>{CONTACT_EMAIL}</strong>
                 </p>
               </div>
               <button
                 className="rounded-full bg-main-100 px-3 py-1 text-main-0 hover:bg-main-200 dark:bg-main-900 dark:text-main-1000"
                 type="button"
                 onClick={() => setContactOpen(false)}
-                aria-label="Close contact form"
+                aria-label={t("footer.closeContact")}
               >
                 x
               </button>
@@ -176,13 +178,13 @@ const Footer = () => {
             <form className="flex flex-col gap-3" onSubmit={handleContactSubmit}>
               <input
                 className="rounded border border-main-200 bg-main-1000 px-3 py-2 text-main-0 outline-none focus:border-green-700 dark:border-main-800"
-                placeholder="Your name (optional)"
+                placeholder={t("footer.yourName")}
                 value={contactForm.name}
                 onChange={(event) => setContactForm({ ...contactForm, name: event.target.value })}
               />
               <input
                 className="rounded border border-main-200 bg-main-1000 px-3 py-2 text-main-0 outline-none focus:border-green-700 dark:border-main-800"
-                placeholder="Your email"
+                placeholder={t("footer.yourEmail")}
                 type="email"
                 value={contactForm.email}
                 onChange={(event) => setContactForm({ ...contactForm, email: event.target.value })}
@@ -190,7 +192,7 @@ const Footer = () => {
               />
               <textarea
                 className="min-h-28 rounded border border-main-200 bg-main-1000 px-3 py-2 text-main-0 outline-none focus:border-green-700 dark:border-main-800"
-                placeholder="Message"
+                placeholder={t("footer.message")}
                 value={contactForm.message}
                 onChange={(event) => setContactForm({ ...contactForm, message: event.target.value })}
                 required
@@ -199,10 +201,10 @@ const Footer = () => {
               {contactSuccess && <p className="text-sm text-green-700">{contactSuccess}</p>}
               <div className="flex justify-end gap-2 pt-2">
                 <button className="button" type="button" onClick={() => setContactOpen(false)}>
-                  Cancel
+                  {t("footer.cancel")}
                 </button>
                 <button className="button" type="submit">
-                  Send
+                  {t("footer.send")}
                 </button>
               </div>
             </form>
@@ -213,7 +215,7 @@ const Footer = () => {
         <div className="flex flex-col gap-4 sm:flex-row sm:gap-0 w-full max-w-7xl mx-auto justify-between items-center">
           <img src={logo} className="w-60" />
 
-          <p className="text-main-1000">Copyright© 1999 - 2026 Snowtrekk</p>
+          <p className="text-main-1000">{t("footer.copyright")}</p>
 
           <div className="flex gap-3 text-xs text-main-1000/60">
             <Link to="/admin/login" className="hover:text-main-1000">

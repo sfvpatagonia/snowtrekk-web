@@ -207,5 +207,39 @@
     "Spain": "España",
     "Switzerland": "Suiza",
     "United States": "Estados Unidos"
+  },
+  "footer": {
+    "cancellation": "Política de cancelación",
+    "privacy": "Política de privacidad",
+    "terms": "Términos y condiciones",
+    "faqs": "Preguntas frecuentes",
+    "legal": "Legal",
+    "joinUs": "Sumate",
+    "about": "Quiénes somos",
+    "contact": "Contacto",
+    "sell": "Quiero vender",
+    "social": "Redes sociales",
+    "contactEmail": "Email de contacto:",
+    "closeContact": "Cerrar el formulario de contacto",
+    "yourName": "Tu nombre (opcional)",
+    "yourEmail": "Tu email",
+    "message": "Mensaje",
+    "cancel": "Cancelar",
+    "send": "Enviar",
+    "contactError": "No pudimos enviar tu mensaje. Intentá nuevamente.",
+    "contactSuccess": "Gracias. Recibimos tu mensaje.",
+    "copyright": "Copyright© 1999 - 2026 Snowtrekk"
+  },
+  "suggestion": {
+    "tab": "Estamos mejorando: dejanos una sugerencia",
+    "email": "E-mail",
+    "label": "Sugerencia",
+    "send": "Enviar",
+    "invalidEmail": "El email no es válido",
+    "empty": "Escribí una sugerencia",
+    "thanks": "Gracias por ayudarnos a mejorar"
+  },
+  "notice": {
+    "tuning": "Estamos afinando la plataforma — algunas funciones pueden variar en los próximos días."
   }
 }

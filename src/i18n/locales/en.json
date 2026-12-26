@@ -45,5 +45,39 @@
   },
   "activities": {
     "Travel Agency and Touris": "Travel and tourism agency"
+  },
+  "footer": {
+    "cancellation": "Cancellation policy",
+    "privacy": "Privacy policy",
+    "terms": "Terms & Conditions",
+    "faqs": "FAQs",
+    "legal": "Legal",
+    "joinUs": "Join us",
+    "about": "About us",
+    "contact": "Contact us",
+    "sell": "I want to sell",
+    "social": "Social media",
+    "contactEmail": "Contact email:",
+    "closeContact": "Close contact form",
+    "yourName": "Your name (optional)",
+    "yourEmail": "Your email",
+    "message": "Message",
+    "cancel": "Cancel",
+    "send": "Send",
+    "contactError": "We couldn't send your message. Please try again.",
+    "contactSuccess": "Thank you. We received your message.",
+    "copyright": "Copyright© 1999 - 2026 Snowtrekk"
+  },
+  "suggestion": {
+    "tab": "We are working to improve, leave us a suggestion",
+    "email": "E-mail",
+    "label": "Suggestion",
+    "send": "Send",
+    "invalidEmail": "Email not valid",
+    "empty": "Please insert a suggestion",
+    "thanks": "Thank you to help us improve"
+  },
+  "notice": {
+    "tuning": "We are fine-tuning the platform — some features may vary over the next few days."
   }
 }

@@ -239,7 +239,7 @@ const Header = () => {
       {/* Aviso temporal — la plataforma está en ajustes */}
       <div className="w-full bg-[var(--color-500)]/10 border-b border-[var(--color-500)]/25 py-1.5 px-4 text-center">
         <p className="text-xs sm:text-sm text-[#333] dark:text-[#f3f3f3]">
-          Estamos afinando la plataforma — algunas funciones pueden variar en los próximos días.
+          {t("notice.tuning")}
         </p>
       </div>
     </>
