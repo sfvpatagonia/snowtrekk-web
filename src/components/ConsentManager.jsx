@@ -1,10 +1,12 @@
 import { useDispatch, useSelector } from "react-redux";
 import { acceptAll, rejectAll, openPreferences } from "../redux/cookieSlice";
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { setConsentFromCookie } from "../redux/cookieSlice";
 
 export default function ConsentManager() {
   const dispatch = useDispatch();
+  const { t } = useTranslation();
   const showBanner = useSelector((state) => state.cookies.showBanner);
 
   useEffect(() => {
@@ -27,8 +29,7 @@ export default function ConsentManager() {
     <div className="fixed bottom-0 left-0 w-full z-120 bg-main-200  text-white  shadow-2xl">
       <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div className="text-sm md:text-base text-black">
-          This website uses cookies to ensure you get the best experience on our
-          site.
+          {t("cookies.message")}
         </div>
 
         <div className="flex flex-wrap gap-3">
@@ -36,15 +37,15 @@ export default function ConsentManager() {
             onClick={() => dispatch(openPreferences())}
             className="button"
           >
-            Config
+            {t("cookies.config")}
           </button>
 
           <button onClick={() => dispatch(rejectAll())} className="button">
-            Reject
+            {t("cookies.reject")}
           </button>
 
           <button onClick={() => dispatch(acceptAll())} className="button">
-            Accept all
+            {t("cookies.acceptAll")}
           </button>
         </div>
       </div>

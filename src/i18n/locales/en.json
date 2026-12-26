@@ -94,6 +94,19 @@
     "empty": "Please insert a suggestion",
     "thanks": "Thank you to help us improve"
   },
+  "cookies": {
+    "message": "This website uses cookies to ensure you get the best experience on our site.",
+    "config": "Config",
+    "reject": "Reject",
+    "acceptAll": "Accept all"
+  },
+  "serviceCard": {
+    "at": "at",
+    "difficulty": "Difficulty",
+    "duration": "Duration",
+    "score": "Score",
+    "frequency": "Frequency"
+  },
   "notice": {
     "tuning": "We are fine-tuning the platform — some features may vary over the next few days."
   }

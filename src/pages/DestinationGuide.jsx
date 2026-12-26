@@ -440,7 +440,9 @@ const DestinationGuide = () => {
             {serviceSections}
 
             <section id="providers" ref={setSectionRef("providers")} className="st-w st-biz">
-              <h2 className="st-t st-h2">{t("destination.whoWaits", { name })}</h2>
+              <h2 className="st-t st-h2 st-fit" style={{ "--chars": t("destination.whoWaits", { name }).length }}>
+                {t("destination.whoWaits", { name })}
+              </h2>
               {count === 0 ? (
                 <div className="st-empty">
                   <p>{t("destination.noBusinesses", { name })}</p>

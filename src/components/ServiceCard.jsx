@@ -3,9 +3,11 @@ import { useRef } from "react";
 import { Star, StarOutline } from "@mui/icons-material";
 import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 export default function ServiceCard({ item }) {
   const user = useSelector((state) => state.user);
+  const { t } = useTranslation();
   const titleRef = useRef(null);
   const containerTitleRef = useRef(null);
 
@@ -100,32 +102,32 @@ export default function ServiceCard({ item }) {
         }
       >
         <h5 className="text-sm text-main-0 dark:text-main-1000 ">
-          at{" "}
+          {t("serviceCard.at")}{" "}
           {item.firstDestination
             ? item.firstDestination?.name
             : item.destinations?.[0]?.name}
         </h5>
         <ul className="flex flex-col gap-2 w-full pb-2">
           <li className="flex items-start gap-2 text-main-0 dark:text-main-1000 text-sm">
-            <span className="font-bold flex-1 text-end">Difficulty :</span>
+            <span className="font-bold flex-1 text-end">{t("serviceCard.difficulty")} :</span>
             <span className="flex-1 text-start bg-main-100 dark:bg-main-900 px-2">
               {item.difficulty}
             </span>
           </li>
           <li className="flex items-start gap-2 text-main-0 dark:text-main-1000 text-sm">
-            <span className="font-bold flex-1 text-end">Duration :</span>
+            <span className="font-bold flex-1 text-end">{t("serviceCard.duration")} :</span>
             <span className="flex-1 text-start bg-main-100 dark:bg-main-900 px-2">
               {getDuration()}
             </span>
           </li>
           <li className="flex items-start gap-2 text-main-0 dark:text-main-1000 text-sm">
-            <span className="font-bold flex-1 text-end">Score :</span>
+            <span className="font-bold flex-1 text-end">{t("serviceCard.score")} :</span>
             <span className="flex-1 text-start bg-main-100 dark:bg-main-900 px-2">
               {item.averageScore || "---"}
             </span>
           </li>
           <li className="flex items-start gap-2 text-main-0 dark:text-main-1000 text-sm">
-            <span className="font-bold flex-1 text-end">Frequency :</span>
+            <span className="font-bold flex-1 text-end">{t("serviceCard.frequency")} :</span>
             <span className="flex-1 text-start bg-main-100 dark:bg-main-900 px-2">
               {item.frequency}
             </span>

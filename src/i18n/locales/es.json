@@ -256,6 +256,19 @@
     "empty": "Escribí una sugerencia",
     "thanks": "Gracias por ayudarnos a mejorar"
   },
+  "cookies": {
+    "message": "Este sitio usa cookies para darte la mejor experiencia.",
+    "config": "Configurar",
+    "reject": "Rechazar",
+    "acceptAll": "Aceptar todo"
+  },
+  "serviceCard": {
+    "at": "en",
+    "difficulty": "Dificultad",
+    "duration": "Duración",
+    "score": "Puntaje",
+    "frequency": "Frecuencia"
+  },
   "notice": {
     "tuning": "Estamos afinando la plataforma — algunas funciones pueden variar en los próximos días."
   }
