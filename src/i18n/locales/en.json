@@ -5,5 +5,28 @@
     "join": "Join us",
     "changeTheme": "Change theme",
     "cart": "Cart"
+  },
+  "destination": {
+    "crumb": "Destinations",
+    "seeBusinesses_one": "See the business",
+    "seeBusinesses_other": "See all {{count}} businesses",
+    "whoWaits": "Who's waiting for you in {{name}}",
+    "summary_one": "{{count}} mountain business.",
+    "summary_other": "{{count}} mountain businesses, sorted by what you need.",
+    "filterLabel": "What are you looking for?",
+    "allActivities": "All activities",
+    "noResults": "No businesses for that activity in this destination.",
+    "clearFilter": "Clear filter",
+    "noBusinesses": "We haven't added businesses in {{name}} yet.",
+    "register": "Register my business",
+    "website": "Website",
+    "groups": {
+      "rental": "Rentals and shops",
+      "school": "Ski and snowboard schools",
+      "guide": "Mountain guides",
+      "hut": "Mountain huts",
+      "dog": "Dog sledding",
+      "other": "Other"
+    }
   }
 }

@@ -5,5 +5,28 @@
     "join": "Sumate",
     "changeTheme": "Cambiar tema",
     "cart": "Carrito"
+  },
+  "destination": {
+    "crumb": "Destinos",
+    "seeBusinesses_one": "Ver el negocio",
+    "seeBusinesses_other": "Ver los {{count}} negocios",
+    "whoWaits": "Quién te espera en {{name}}",
+    "summary_one": "{{count}} negocio de montaña.",
+    "summary_other": "{{count}} negocios de montaña, ordenados por lo que necesitás.",
+    "filterLabel": "¿Qué estás buscando?",
+    "allActivities": "Todos los rubros",
+    "noResults": "No hay negocios para ese rubro en este destino.",
+    "clearFilter": "Quitar el filtro",
+    "noBusinesses": "Todavía no cargamos negocios en {{name}}.",
+    "register": "Registrar mi negocio",
+    "website": "Sitio web",
+    "groups": {
+      "rental": "Alquiler y tiendas",
+      "school": "Escuelas de ski y snowboard",
+      "guide": "Guías de montaña",
+      "hut": "Refugios",
+      "dog": "Trineos con perros",
+      "other": "Otros"
+    }
   }
 }
