@@ -41,7 +41,8 @@
     "difficulty": "Difficulty",
     "duration": "Duration",
     "price": "Price",
-    "buy": "Buy"
+    "buy": "Buy",
+    "more": "More to do"
   },
   "activities": {
     "Travel Agency and Touris": "Travel and tourism agency"

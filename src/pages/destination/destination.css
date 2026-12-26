@@ -114,11 +114,36 @@ body:has(.st-dest):has(div.fixed.z-120) div:has(> button[aria-label="Abrir Snowt
 .st-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding-block: 8px; overflow-wrap: anywhere; }
 a.st-row:hover > span { color: var(--link); text-decoration: underline; }
 .st-row small { font-size: 16px; color: var(--tx2); white-space: nowrap; }
+.st-groups.st-two { grid-template-columns: 1fr 1fr; }
+.st-groups.st-even img { height: 240px; }
+.st-more { margin-top: 44px; }
+.st-more h3 { margin-bottom: 8px; font-size: 24px; line-height: 1.2; font-weight: 700; }
+.st-more ul { columns: 2; column-gap: 40px; }
+.st-more li { break-inside: avoid; border-bottom: 1px solid var(--ln); }
+
+/* names longer than 14 characters */
+@media (min-width: 721px) {
+  .st-long { flex-wrap: nowrap; }
+  .st-long > div:first-child { min-width: 0; }
+  .st-head.st-long h1 { font-size: clamp(40px, calc((min(91vw, 1152px) - 260px) / var(--len) / 0.64), 66px); }
+  .st-long .st-btn { white-space: nowrap; }
+}
+/* a single extra photo sits beside the description */
+.st-about > img { width: 100%; height: 230px; object-fit: cover; border-radius: 6px; }
+@media (min-width: 1000px) {
+  .st-about.st-side { grid-template-columns: 1fr 300px; gap: 28px 40px; }
+  .st-about.st-three { grid-template-columns: 1.15fr 1fr 300px; }
+  .st-about.st-three .st-lead { font-size: 28px; }
+}
+@media (max-width: 999px) { .st-about.st-side { grid-template-columns: 1fr; } }
+
 .st-empty { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; margin-top: 28px; }
 
 @media (max-width: 720px) {
-  .st-about, .st-gal, .st-big, .st-small { grid-template-columns: 1fr; }
+  .st-about, .st-gal, .st-big, .st-small, .st-groups.st-two { grid-template-columns: 1fr; }
   .st-head .st-btn { width: 100%; }
+  .st-head.st-long h1 { font-size: 40px; }
+  .st-more ul { columns: 1; }
   .st-groups img { height: 220px; }
   .st-small { margin-top: 48px; }
 }

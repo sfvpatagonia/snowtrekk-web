@@ -255,6 +255,8 @@ const DestinationGuide = () => {
   const description = currentDestination?.description?.trim();
   const [lead, rest] = description ? splitLead(description) : [];
   const count = clientLeads.length;
+  const longName = (name?.length ?? 0) > 14;
+  const sidePhoto = Boolean(description) && gallery.length === 1;
 
   return (
     <div className="st-dest" data-tema={darkMode ? "noche" : "nieve"}>
@@ -265,7 +267,10 @@ const DestinationGuide = () => {
       <Header />
 
       <main>
-        <div className="st-w st-head">
+        <div
+          className={`st-w st-head${longName ? " st-long" : ""}`}
+          style={{ "--len": name?.length }}
+        >
           <div>
             <p className="st-crumb">
               {t("destination.crumb")}
@@ -283,13 +288,14 @@ const DestinationGuide = () => {
         {cover && <img className="st-hero" src={cover.url} alt={name} />}
 
         {description && (
-          <section className="st-w st-about">
+          <section className={`st-w st-about${sidePhoto ? ` st-side${lead && rest ? " st-three" : ""}` : ""}`}>
             {lead && <p className="st-t st-lead">{lead}</p>}
             {rest && <p className="st-rest">{rest}</p>}
+            {sidePhoto && <img src={gallery[0].url} alt={`${name} 2`} />}
           </section>
         )}
 
-        {gallery.length > 0 && (
+        {gallery.length > 0 && !sidePhoto && (
           <div className="st-w st-gal">
             {gallery.map((img, index) => (
               <img key={img.url} src={img.url} alt={`${name} ${index + 2}`} loading="lazy" />

@@ -46,3 +46,19 @@ export function splitLead(description) {
   const match = text.match(/^[^\n]{39,219}?[.!?](?=$|\s+[A-ZÁÉÍÓÚÑ¿¡])/);
   return match ? [match[0], text.slice(match[0].length).trim()] : [null, text];
 }
+
+// Groups ready to draw, shared by both layouts. Groups without a photo go last.
+// With more than three one-business groups, those move to the `more` list.
+export function layoutGroups(businesses, storeActivities, { schoolsFirst = false } = {}) {
+  const first = (group) => Number(schoolsFirst && group.key === "school");
+  const groups = groupBusinesses(businesses)
+    .map((group) => ({
+      ...group,
+      photo: storeActivities.find((a) => a.name === group.photoFrom)?.Images?.[0]?.url,
+    }))
+    .sort((a, b) => first(b) - first(a) || Boolean(b.photo) - Boolean(a.photo));
+  const singles = groups.filter((group) => group.businesses.length === 1);
+  return singles.length > 3
+    ? { groups: groups.filter((group) => group.businesses.length > 1), more: singles }
+    : { groups, more: [] };
+}
