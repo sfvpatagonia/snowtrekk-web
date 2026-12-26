@@ -20,7 +20,7 @@ export default function About({ name, description }) {
 
   return (
     <>
-      <h2 className="st-t st-h2">{t("destination.about", { name })}</h2>
+      {name && <h2 className="st-t st-h2">{t("destination.about", { name })}</h2>}
       <p ref={textRef} className={expanded ? "st-story" : "st-story st-clamp"}>
         {description}
       </p>

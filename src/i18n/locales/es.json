@@ -7,6 +7,10 @@
     "cart": "Carrito"
   },
   "destination": {
+    "whatToDoShort": "¿Qué vas a hacer?",
+    "likeThis": "Así es {{name}}",
+    "businessCount_one": "{{count}} negocio",
+    "businessCount_other": "{{count}} negocios",
     "crumb": "Destinos",
     "seeBusinesses_one": "Ver el negocio",
     "seeBusinesses_other": "Ver los {{count}} negocios",

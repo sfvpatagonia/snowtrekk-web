@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import About from "./About";
 import NocheCards from "./NocheCards";
+import MobileCards from "./MobileCards";
+import { useMediaQuery } from "@mui/material";
 import { groupBusinesses } from "./groupBusinesses";
 
 // Focal point overrides so the subject of a cover photo stays visible.
@@ -23,32 +25,58 @@ export default function NocheView({
   sectionRef,
 }) {
   const { t } = useTranslation();
+  const mobile = useMediaQuery("(max-width:720px)", { noSsr: true });
+  const Cards = mobile ? MobileCards : NocheCards;
+  const isSkier = cover?.url.includes(SKIER_PHOTO);
   const count = allBusinesses.length;
   const longName = (name?.length ?? 0) > 14;
   const showFilter = filterActive || groupBusinesses(allBusinesses).length > 6;
   const meta = [country, count > 0 && t("destination.mountainBusinesses", { count })].filter(Boolean).join(", ");
+  const whatToDo = mobile ? t("destination.whatToDoShort") : t("destination.whatToDo", { name });
+  const photos = gallery.map((img, index) => (
+    <img key={img.url} src={img.url} alt={`${name} ${index + 2}`} loading="lazy" />
+  ));
+
+  const heading = (
+    <>
+      <h1 className="st-t">{name}</h1>
+      {meta && <p className="st-meta">{meta}</p>}
+    </>
+  );
 
   return (
     <>
-      {cover && (
-        <div className="st-top">
-          <img className={cover.url.includes(SKIER_PHOTO) ? "st-skier" : undefined} src={cover.url} alt={name} />
-        </div>
+      {mobile ? (
+        <>
+          <div className="st-w stm-head">{heading}</div>
+          {cover && (
+            <div className={isSkier ? "stm-photo stm-skier" : "stm-photo"}>
+              <img src={cover.url} alt={name} />
+            </div>
+          )}
+        </>
+      ) : (
+        <>
+          {cover && (
+            <div className="st-top">
+              <img className={isSkier ? "st-skier" : undefined} src={cover.url} alt={name} />
+            </div>
+          )}
+          <div className={`st-w st-head${longName ? " st-long" : ""}`} style={{ "--len": name?.length }}>
+            <div>{heading}</div>
+            {count > 0 && (
+              <a className="st-btn" href="#providers">
+                {t("destination.choose")}
+              </a>
+            )}
+          </div>
+        </>
       )}
-      <div className={`st-w st-head${longName ? " st-long" : ""}`} style={{ "--len": name?.length }}>
-        <div>
-          <h1 className="st-t">{name}</h1>
-          {meta && <p className="st-meta">{meta}</p>}
-        </div>
-        {count > 0 && (
-          <a className="st-btn" href="#providers">
-            {t("destination.choose")}
-          </a>
-        )}
-      </div>
 
-      <section id="providers" ref={sectionRef} className="st-w st-sec st-what">
-        <h2 className="st-t st-h2">{t("destination.whatToDo", { name })}</h2>
+      <section id="providers" ref={sectionRef} className={mobile ? "st-w st-sec stm-what" : "st-w st-sec st-what"}>
+        <h2 className="st-t st-h2 st-fit" style={{ "--chars": whatToDo.length }}>
+          {whatToDo}
+        </h2>
         {count === 0 ? (
           <div className="st-empty">
             <p>{t("destination.noBusinesses", { name })}</p>
@@ -72,7 +100,7 @@ export default function NocheView({
                 </button>
               </div>
             ) : (
-              <NocheCards businesses={businesses} storeActivities={storeActivities} />
+              <Cards businesses={businesses} storeActivities={storeActivities} />
             )}
           </>
         )}
@@ -80,18 +108,34 @@ export default function NocheView({
 
       {serviceSections}
 
-      {(gallery.length > 0 || description) && (
-        <section className="st-w st-outro">
-          {gallery.length > 0 && (
-            <div className="st-gal">
-              {gallery.map((img, index) => (
-                <img key={img.url} src={img.url} alt={`${name} ${index + 2}`} loading="lazy" />
-              ))}
-            </div>
-          )}
-          {description && <About key={description} name={name} description={description} />}
-        </section>
-      )}
+      {(gallery.length > 0 || description) &&
+        (mobile ? (
+          <section className="stm-story" aria-labelledby="st-story-title">
+            <h2 id="st-story-title" className="st-w st-t st-h2">
+              {t("destination.likeThis", { name })}
+            </h2>
+            {gallery.length > 0 && (
+              // focusable so the arrow keys scroll the strip
+              <div className="stm-rail" tabIndex={gallery.length > 1 ? 0 : undefined} role="group" aria-labelledby="st-story-title">
+                {photos}
+              </div>
+            )}
+            {description && (
+              <div className="st-w">
+                <About key={description} description={description} />
+              </div>
+            )}
+          </section>
+        ) : (
+          <section className={`st-w st-outro${gallery.length === 1 ? " st-solo" : ""}`}>
+            {gallery.length > 0 && <div className="st-gal">{photos}</div>}
+            {description && (
+              <div>
+                <About key={description} name={name} description={description} />
+              </div>
+            )}
+          </section>
+        ))}
     </>
   );
 }

@@ -171,19 +171,43 @@ a.st-row:hover > span { color: var(--link); text-decoration: underline; }
   .st-head .st-btn { width: 100%; }
   .st-head.st-long h1 { font-size: 40px; }
   .st-more ul { columns: 1; }
-  .st-top img { height: 400px; }
-  .st-top img.st-skier { object-position: 12% 60%; }
-  .st-top::after { height: 60px; }
-  .st-dest[data-tema="noche"] .st-head h1 { font-size: 54px; }
-  .st-dest[data-tema="noche"] .st-head.st-long h1 { font-size: 40px; }
-  .st-meta { margin-top: 8px; font-size: 18px; }
-  .st-cards { grid-template-columns: 1fr; gap: 36px; }
-  .st-card, .st-card-lg { grid-column: auto; }
-  .st-card > img, .st-card-lg > img { height: 270px; }
-  .st-card > img.st-even { height: 240px; }
-  .st-outro .st-gal { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .st-outro .st-gal img { height: 150px; }
-  .st-outro .st-gal img:only-child { height: 240px; }
   .st-groups img { height: 220px; }
   .st-small { margin-top: 48px; }
 }
+
+/* shared Header: smaller on mobile, both themes */
+@media (max-width: 720px) {
+  .st-dest > header { min-height: 64px; padding-block: 4px; }
+  .st-dest > header > div:first-child { height: auto; }
+  .st-dest > header > div:first-child img { width: 104px; height: auto; padding: 0; }
+}
+
+/* Noche on mobile (NocheView renders these at 720px or less) */
+.stm-head { padding-block: 14px; }
+.stm-head h1 { font-size: 34px; line-height: 1.1; overflow-wrap: anywhere; }
+.stm-head .st-meta { margin-top: 5px; font-size: 15px; }
+.stm-photo { position: relative; height: 210px; overflow: hidden; }
+.stm-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.stm-photo.stm-skier img { position: absolute; left: -14px; top: -158px; width: auto; min-width: calc(100% + 14px); max-width: none; height: 380px; }
+.st-sec.stm-what { padding-top: 24px; }
+.st-dest .stm-what > h2, .st-dest .stm-story > h2 { font-size: 23px; }
+.stm-what > h2 { margin-bottom: 14px; }
+.stm-what > .st-filter { margin: 0 0 16px; }
+.stm-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 12px; align-items: start; }
+.stm-cell { display: contents; }
+.stm-card { min-width: 0; }
+.stm-card button { display: block; width: 100%; text-align: left; cursor: pointer; }
+.stm-card img { display: block; width: 100%; height: 150px; margin-bottom: 10px; object-fit: cover; border-radius: 6px; }
+.stm-name { display: block; font-size: 16px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.stm-count { display: block; margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--warm); }
+.stm-cell:last-child:nth-child(odd) .stm-card { grid-column: 1 / -1; }
+.stm-cell:last-child:nth-child(odd) img { height: 170px; }
+.stm-list { grid-column: 1 / -1; min-width: 0; }
+.stm-list li { border-bottom: 1px solid var(--ln); }
+.stm-list li > div:not(.st-row) { margin-block: 8px; overflow: hidden; }
+.stm-story { padding-block: 44px; }
+.stm-rail { display: flex; gap: 12px; overflow-x: auto; margin-top: 16px; padding: 0 clamp(20px, 4.5vw, 64px); scroll-padding-inline: clamp(20px, 4.5vw, 64px); }
+.stm-rail:focus-visible { outline-offset: -3px; }
+.stm-rail img { flex: none; width: 250px; height: 170px; object-fit: cover; border-radius: 6px; }
+.stm-rail img:only-child { width: 100%; }
+.stm-story .st-story { margin-top: 16px; }
