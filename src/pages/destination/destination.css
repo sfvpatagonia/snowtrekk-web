@@ -26,14 +26,42 @@
 .st-dest > header + div { background: var(--soft); border-color: var(--ln); }
 .st-dest > header + div p { color: var(--tx); }
 
-/* shared Footer; its .fixed children are the contact modal and the suggestion tab */
-.st-dest > footer { background: var(--bg); border-top: 1px solid var(--ln); }
+/* shared Footer; its .fixed children are the suggestion tab (first) and the contact modal */
+.st-dest > footer { background: var(--bg); }
 .st-dest > footer > div:not(.fixed) :is(p, a, button, svg) { color: var(--tx2); }
 .st-dest > footer > div:not(.fixed) h3 { color: var(--tx); }
 .st-dest > footer > div:not(.fixed) :is(a, button):hover { color: var(--link); border-color: var(--link); }
-.st-dest > footer > div:not(.fixed) { border-color: var(--ln); border-top-width: 1px; }
-.st-dest > footer > div.fixed > div:first-child,
+/* suggestion tab: in the flow, above the footer line, never over content */
+.st-dest > footer > div:first-child {
+  position: static; width: 100%; max-width: 1280px; margin-inline: auto; align-items: flex-end;
+  padding-inline: clamp(20px, 4.5vw, 64px);
+}
+.st-dest > footer > div:first-child > div,
 .st-dest > footer .button:not(:disabled) { background: var(--act); }
+/* columns and bottom bar share the page's content edges */
+.st-dest > footer > div:not(.fixed) {
+  width: 100%; max-width: none; border-top: 1px solid var(--ln);
+  padding-inline: max(clamp(20px, 4.5vw, 64px), calc((100% - 1280px) / 2 + 64px));
+}
+.st-dest > footer > div:not(.fixed):not(:last-child) { justify-content: space-between; padding-block: 40px; }
+.st-dest > footer > div:last-child { padding-bottom: 84px; }
+.st-dest > footer > div:last-child > div { max-width: none; }
+.st-dest > footer > div:last-child img { margin-left: -4px; }
+@media (max-width: 639px) { .st-dest > footer > div:last-child > div { align-items: flex-start; } }
+
+/* no white behind the page */
+body:has(.st-dest) { background: #fff; }
+body:has(.st-dest[data-tema="noche"]) { background: #0b1626; }
+
+/* AI chat button: corner of the screen, above the cookie banner while it is open */
+body:has(.st-dest) div:has(> button[aria-label="Abrir SnowtrekIA"]) { right: 16px; bottom: 16px; }
+body:has(.st-dest) button[aria-label="Abrir SnowtrekIA"] { width: 52px; height: 52px; background: #b5027a; }
+body:has(.st-dest):has(div.fixed.z-120) div:has(> button[aria-label="Abrir SnowtrekIA"]) { bottom: 96px; }
+@media (max-width: 767px) {
+  body:has(.st-dest):has(div.fixed.z-120) div:has(> button[aria-label="Abrir SnowtrekIA"]) { bottom: 176px; }
+}
+
+.st-dest > header button[aria-label="menu"] { min-width: 44px; min-height: 44px; }
 
 .st-dest main { text-align: left; font-size: 18px; line-height: 1.5; }
 .st-w { max-width: 1280px; margin-inline: auto; padding-inline: clamp(20px, 4.5vw, 64px); }

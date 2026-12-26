@@ -25,8 +25,11 @@ export default function DestinationFilter({
       .forEach(handleActivitySelection);
   };
 
-  const nameOf = (id) =>
-    (activities.find((a) => a.id === id) ?? storeActivities.find((a) => a.id === id))?.name;
+  const label = (name) => t(`activities.${name}`, { defaultValue: name });
+  const nameOf = (id) => {
+    const found = activities.find((a) => a.id === id) ?? storeActivities.find((a) => a.id === id);
+    return found && label(found.name);
+  };
 
   return (
     <div className="st-filter">
@@ -44,7 +47,7 @@ export default function DestinationFilter({
       >
         {activities.map((activity) => (
           <MenuItem key={activity.id} value={activity.id} sx={{ justifyContent: "space-between", gap: 2 }}>
-            <span>{activity.name}</span>
+            <span>{label(activity.name)}</span>
             <span>{activity.count}</span>
           </MenuItem>
         ))}

@@ -4,15 +4,22 @@ import { businessLink, groupBusinesses } from "./groupBusinesses";
 
 export default function BusinessGroups({ businesses, storeActivities }) {
   const { t } = useTranslation();
-  const groups = groupBusinesses(businesses);
+  // groups without a photo go last, so the grid has no holes
+  const groups = groupBusinesses(businesses)
+    .map((group) => ({
+      ...group,
+      photo: storeActivities.find((a) => a.name === group.photoFrom)?.Images?.[0]?.url,
+    }))
+    .sort((a, b) => Boolean(b.photo) - Boolean(a.photo));
 
   const renderGroup = (group) => {
-    const label = group.labelKey ? t(`destination.groups.${group.labelKey}`) : group.name;
-    const photo = storeActivities.find((a) => a.name === group.photoFrom)?.Images?.[0]?.url;
+    const label = group.labelKey
+      ? t(`destination.groups.${group.labelKey}`)
+      : t(`activities.${group.name}`, { defaultValue: group.name });
 
     return (
       <div key={group.key}>
-        {photo && <img src={photo} alt="" loading="lazy" />}
+        {group.photo && <img src={group.photo} alt="" loading="lazy" />}
         <h3>{label}</h3>
         <ul>
           {group.businesses.map((business) => {

@@ -27,6 +27,23 @@
       "hut": "Mountain huts",
       "dog": "Dog sledding",
       "other": "Other"
-    }
+    },
+    "tabRecommends": "snowtrekk Recommends",
+    "tabTrending": "Trending",
+    "tabCommunity": "Community Choice",
+    "tabServices": "Services",
+    "tabProviders": "Local Providers",
+    "recommends": "Snowtrekk Recommends",
+    "trending": "Trending",
+    "community": "Our Community's Choice",
+    "allServices": "All Services",
+    "averageScore": "Average Score",
+    "difficulty": "Difficulty",
+    "duration": "Duration",
+    "price": "Price",
+    "buy": "Buy"
+  },
+  "activities": {
+    "Travel Agency and Touris": "Travel and tourism agency"
   }
 }

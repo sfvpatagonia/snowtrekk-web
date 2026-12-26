@@ -269,7 +269,7 @@ const DestinationGuide = () => {
           <div>
             <p className="st-crumb">
               {t("destination.crumb")}
-              {country && ` / ${country}`}
+              {country && ` / ${t(`countries.${country}`, { defaultValue: country })}`}
             </p>
             <h1 className="st-t">{name}</h1>
           </div>
@@ -302,11 +302,11 @@ const DestinationGuide = () => {
           <div className="st-tabs">
             <div className="st-w">
               {[
-                { id: "recommends", label: "snowtrekk Recommends" },
-                { id: "trending", label: "Trending" },
-                { id: "community", label: "Community Choice" },
-                { id: "services", label: "Services" },
-                { id: "providers", label: "Local Providers" },
+                { id: "recommends", label: t("destination.tabRecommends") },
+                { id: "trending", label: t("destination.tabTrending") },
+                { id: "community", label: t("destination.tabCommunity") },
+                { id: "services", label: t("destination.tabServices") },
+                { id: "providers", label: t("destination.tabProviders") },
               ].map((tab) => (
                 <button
                   key={tab.id}
@@ -329,7 +329,7 @@ const DestinationGuide = () => {
         {/* SECCIONES - asignamos refs con callbacks */}
         {ads.length > 0 && (
           <section id="recommends" ref={setSectionRef("recommends")} className="st-w st-sec">
-            <h2 className="st-t st-h2">Snowtrekk Recommends</h2>
+            <h2 className="st-t st-h2">{t("destination.recommends")}</h2>
             <div className="hidden lg:grid grid-cols-4 gap-2">
               {ads.slice(0, 4).map((service, index) => (
                 <ServiceCard item={service} key={index} />
@@ -343,7 +343,7 @@ const DestinationGuide = () => {
 
         {mostViewed.length > 0 && (
           <section id="trending" ref={setSectionRef("trending")} className="st-w st-sec">
-            <h2 className="st-t st-h2">Trending</h2>
+            <h2 className="st-t st-h2">{t("destination.trending")}</h2>
             <div className="hidden lg:grid grid-cols-4 gap-2">
               {mostViewed.slice(0, 4).map((service, index) => (
                 <ServiceCard item={service} key={index} />
@@ -356,22 +356,22 @@ const DestinationGuide = () => {
         )}
         {bestScored && (
           <section id="community" ref={setSectionRef("community")} className="st-w st-sec">
-            <h2 className="st-t st-h2">Our Community&apos;s Choice</h2>
+            <h2 className="st-t st-h2">{t("destination.community")}</h2>
             <div className="st-community">
               <div>
                 <img src={bestScored.Images ? bestScored.Images[0]?.url : ""} alt="Best Scored" />
                 <Link to={`/service/${bestScored.id}`}>
                   <h4 className="st-link font-bold py-2">{bestScored.name}</h4>
                 </Link>
-                <p>Average Score: {bestScored.averageScore}</p>
-                <p>Difficulty: {bestScored.difficulty}</p>
-                <p>Duration: {bestScored.duration}</p>
-                <p>Price: U$D {bestScored.price}</p>
+                <p>{t("destination.averageScore")}: {bestScored.averageScore}</p>
+                <p>{t("destination.difficulty")}: {bestScored.difficulty}</p>
+                <p>{t("destination.duration")}: {bestScored.duration}</p>
+                <p>{t("destination.price")}: U$D {bestScored.price}</p>
               </div>
               <div>
                 <p>{bestScored.description}</p>
                 <Link to={`/service/${bestScored.id}`} className="st-btn">
-                  Buy
+                  {t("destination.buy")}
                 </Link>
               </div>
             </div>
@@ -379,7 +379,7 @@ const DestinationGuide = () => {
         )}
         {services.length !== 0 && (
           <section id="services" ref={setSectionRef("services")} className="st-w st-sec">
-            <h2 className="st-t st-h2">All Services</h2>
+            <h2 className="st-t st-h2">{t("destination.allServices")}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 place-items-center">
               {services.map((service) => (
                 <div key={service.id} className="w-full flex justify-center self-start h-full">
