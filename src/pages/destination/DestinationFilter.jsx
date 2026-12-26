@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { MenuItem, Select } from "@mui/material";
 import { useTranslation } from "react-i18next";
 
@@ -7,16 +6,8 @@ export default function DestinationFilter({
   storeActivities,
   selectedActivities,
   handleActivitySelection,
-  initialActivityId,
 }) {
   const { t } = useTranslation();
-
-  // Same preselection behavior as the shared ActivitiesFilter.
-  useEffect(() => {
-    if (initialActivityId) handleActivitySelection(initialActivityId);
-    // handleActivitySelection toggles and is redefined every render
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialActivityId]);
 
   // MUI returns the whole new selection; the parent toggles one id at a time.
   const handleChange = ({ target: { value } }) => {

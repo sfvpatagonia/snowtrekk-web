@@ -42,7 +42,19 @@
     "duration": "Duration",
     "price": "Price",
     "buy": "Buy",
-    "more": "More to do"
+    "more": "More to do",
+    "choose": "Choose what to do",
+    "whatToDo": "What will you do in {{name}}?",
+    "mountainBusinesses_one": "{{count}} mountain business",
+    "mountainBusinesses_other": "{{count}} mountain businesses",
+    "andMore": "and more",
+    "seeAll_other": "See all {{count}}",
+    "hide": "Hide",
+    "seeOn": "See on {{network}}",
+    "seeWebsite": "See website",
+    "about": "About {{name}}",
+    "readMore": "Read more",
+    "readLess": "Read less"
   },
   "activities": {
     "Travel Agency and Touris": "Travel and tourism agency"

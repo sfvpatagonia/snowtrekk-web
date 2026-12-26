@@ -11,6 +11,7 @@ import ServiceCard from "../components/ServiceCard";
 import { useTranslation } from "react-i18next";
 import DestinationFilter from "./destination/DestinationFilter";
 import BusinessGroups from "./destination/BusinessGroups";
+import NocheView from "./destination/NocheView";
 import { splitLead } from "./destination/groupBusinesses";
 import "./destination/destination.css";
 import { getDestinationById } from "@/services/destinations";
@@ -244,6 +245,15 @@ const DestinationGuide = () => {
       ),
   );
 
+  // Preselected activity from the guide: applied once, so switching theme keeps the filter.
+  const appliedActivity = useRef(null);
+  useEffect(() => {
+    const id = guide.selectedActivity;
+    if (loading || !id || appliedActivity.current === id) return;
+    appliedActivity.current = id;
+    handleActivitySelection(id);
+  }, [loading, guide.selectedActivity]);
+
   if (loading) return <LoadingComponent />;
 
   const name = currentDestination?.name;
@@ -258,6 +268,112 @@ const DestinationGuide = () => {
   const longName = (name?.length ?? 0) > 14;
   const sidePhoto = Boolean(description) && gallery.length === 1;
 
+  const filter = (
+    <DestinationFilter
+      activities={activities}
+      storeActivities={storeActivities}
+      handleActivitySelection={handleActivitySelection}
+      selectedActivities={selectedActivities}
+    />
+  );
+  // the same service sections in both layouts
+  const serviceSections = (
+    <>
+      {/* TAB NAV STICKY */}
+      {services.length > 0 && (
+        <div className="st-tabs">
+          <div className="st-w">
+            {[
+              { id: "recommends", label: t("destination.tabRecommends") },
+              { id: "trending", label: t("destination.tabTrending") },
+              { id: "community", label: t("destination.tabCommunity") },
+              { id: "services", label: t("destination.tabServices") },
+              { id: "providers", label: t("destination.tabProviders") },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                aria-current={activeTab === tab.id}
+                onClick={() =>
+                  sectionRefs.current[tab.id]?.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start",
+                  })
+                }
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* SECCIONES - asignamos refs con callbacks */}
+      {ads.length > 0 && (
+        <section id="recommends" ref={setSectionRef("recommends")} className="st-w st-sec">
+          <h2 className="st-t st-h2">{t("destination.recommends")}</h2>
+          <div className="hidden lg:grid grid-cols-4 gap-2">
+            {ads.slice(0, 4).map((service, index) => (
+              <ServiceCard item={service} key={index} />
+            ))}
+          </div>
+          <div className="block lg:hidden">
+            <ServiceSlide services={ads} />
+          </div>
+        </section>
+      )}
+
+      {mostViewed.length > 0 && (
+        <section id="trending" ref={setSectionRef("trending")} className="st-w st-sec">
+          <h2 className="st-t st-h2">{t("destination.trending")}</h2>
+          <div className="hidden lg:grid grid-cols-4 gap-2">
+            {mostViewed.slice(0, 4).map((service, index) => (
+              <ServiceCard item={service} key={index} />
+            ))}
+          </div>
+          <div className="block lg:hidden">
+            <ServiceSlide services={services} />
+          </div>
+        </section>
+      )}
+      {bestScored && (
+        <section id="community" ref={setSectionRef("community")} className="st-w st-sec">
+          <h2 className="st-t st-h2">{t("destination.community")}</h2>
+          <div className="st-community">
+            <div>
+              <img src={bestScored.Images ? bestScored.Images[0]?.url : ""} alt="Best Scored" />
+              <Link to={`/service/${bestScored.id}`}>
+                <h4 className="st-link font-bold py-2">{bestScored.name}</h4>
+              </Link>
+              <p>{t("destination.averageScore")}: {bestScored.averageScore}</p>
+              <p>{t("destination.difficulty")}: {bestScored.difficulty}</p>
+              <p>{t("destination.duration")}: {bestScored.duration}</p>
+              <p>{t("destination.price")}: U$D {bestScored.price}</p>
+            </div>
+            <div>
+              <p>{bestScored.description}</p>
+              <Link to={`/service/${bestScored.id}`} className="st-btn">
+                {t("destination.buy")}
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+      {services.length !== 0 && (
+        <section id="services" ref={setSectionRef("services")} className="st-w st-sec">
+          <h2 className="st-t st-h2">{t("destination.allServices")}</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 place-items-center">
+            {services.map((service) => (
+              <div key={service.id} className="w-full flex justify-center self-start h-full">
+                <ServiceCard item={service} />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+    </>
+  );
+
   return (
     <div className="st-dest" data-tema={darkMode ? "noche" : "nieve"}>
       <link
@@ -267,167 +383,90 @@ const DestinationGuide = () => {
       <Header />
 
       <main>
-        <div
-          className={`st-w st-head${longName ? " st-long" : ""}`}
-          style={{ "--len": name?.length }}
-        >
-          <div>
-            <p className="st-crumb">
-              {t("destination.crumb")}
-              {country && ` / ${t(`countries.${country}`, { defaultValue: country })}`}
-            </p>
-            <h1 className="st-t">{name}</h1>
-          </div>
-          {count > 0 && (
-            <a className="st-btn" href="#providers">
-              {t("destination.seeBusinesses", { count })}
-            </a>
-          )}
-        </div>
-
-        {cover && <img className="st-hero" src={cover.url} alt={name} />}
-
-        {description && (
-          <section className={`st-w st-about${sidePhoto ? ` st-side${lead && rest ? " st-three" : ""}` : ""}`}>
-            {lead && <p className="st-t st-lead">{lead}</p>}
-            {rest && <p className="st-rest">{rest}</p>}
-            {sidePhoto && <img src={gallery[0].url} alt={`${name} 2`} />}
-          </section>
-        )}
-
-        {gallery.length > 0 && !sidePhoto && (
-          <div className="st-w st-gal">
-            {gallery.map((img, index) => (
-              <img key={img.url} src={img.url} alt={`${name} ${index + 2}`} loading="lazy" />
-            ))}
-          </div>
-        )}
-
-        {/* TAB NAV STICKY */}
-        {services.length > 0 && (
-          <div className="st-tabs">
-            <div className="st-w">
-              {[
-                { id: "recommends", label: t("destination.tabRecommends") },
-                { id: "trending", label: t("destination.tabTrending") },
-                { id: "community", label: t("destination.tabCommunity") },
-                { id: "services", label: t("destination.tabServices") },
-                { id: "providers", label: t("destination.tabProviders") },
-              ].map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  aria-current={activeTab === tab.id}
-                  onClick={() =>
-                    sectionRefs.current[tab.id]?.scrollIntoView({
-                      behavior: "smooth",
-                      block: "start",
-                    })
-                  }
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* SECCIONES - asignamos refs con callbacks */}
-        {ads.length > 0 && (
-          <section id="recommends" ref={setSectionRef("recommends")} className="st-w st-sec">
-            <h2 className="st-t st-h2">{t("destination.recommends")}</h2>
-            <div className="hidden lg:grid grid-cols-4 gap-2">
-              {ads.slice(0, 4).map((service, index) => (
-                <ServiceCard item={service} key={index} />
-              ))}
-            </div>
-            <div className="block lg:hidden">
-              <ServiceSlide services={ads} />
-            </div>
-          </section>
-        )}
-
-        {mostViewed.length > 0 && (
-          <section id="trending" ref={setSectionRef("trending")} className="st-w st-sec">
-            <h2 className="st-t st-h2">{t("destination.trending")}</h2>
-            <div className="hidden lg:grid grid-cols-4 gap-2">
-              {mostViewed.slice(0, 4).map((service, index) => (
-                <ServiceCard item={service} key={index} />
-              ))}
-            </div>
-            <div className="block lg:hidden">
-              <ServiceSlide services={services} />
-            </div>
-          </section>
-        )}
-        {bestScored && (
-          <section id="community" ref={setSectionRef("community")} className="st-w st-sec">
-            <h2 className="st-t st-h2">{t("destination.community")}</h2>
-            <div className="st-community">
+        {darkMode ? (
+          <NocheView
+            name={name}
+            country={country && t(`countries.${country}`, { defaultValue: country })}
+            cover={cover}
+            gallery={gallery}
+            description={description}
+            allBusinesses={clientLeads}
+            businesses={filteredClientLeads}
+            storeActivities={storeActivities}
+            filter={filter}
+            filterActive={selectedActivities.length > 0}
+            clearFilter={() => setSelectedActivities([])}
+            serviceSections={serviceSections}
+            sectionRef={setSectionRef("providers")}
+          />
+        ) : (
+          <>
+            <div
+              className={`st-w st-head${longName ? " st-long" : ""}`}
+              style={{ "--len": name?.length }}
+            >
               <div>
-                <img src={bestScored.Images ? bestScored.Images[0]?.url : ""} alt="Best Scored" />
-                <Link to={`/service/${bestScored.id}`}>
-                  <h4 className="st-link font-bold py-2">{bestScored.name}</h4>
-                </Link>
-                <p>{t("destination.averageScore")}: {bestScored.averageScore}</p>
-                <p>{t("destination.difficulty")}: {bestScored.difficulty}</p>
-                <p>{t("destination.duration")}: {bestScored.duration}</p>
-                <p>{t("destination.price")}: U$D {bestScored.price}</p>
+                <p className="st-crumb">
+                  {t("destination.crumb")}
+                  {country && ` / ${t(`countries.${country}`, { defaultValue: country })}`}
+                </p>
+                <h1 className="st-t">{name}</h1>
               </div>
-              <div>
-                <p>{bestScored.description}</p>
-                <Link to={`/service/${bestScored.id}`} className="st-btn">
-                  {t("destination.buy")}
-                </Link>
-              </div>
+              {count > 0 && (
+                <a className="st-btn" href="#providers">
+                  {t("destination.seeBusinesses", { count })}
+                </a>
+              )}
             </div>
-          </section>
-        )}
-        {services.length !== 0 && (
-          <section id="services" ref={setSectionRef("services")} className="st-w st-sec">
-            <h2 className="st-t st-h2">{t("destination.allServices")}</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 place-items-center">
-              {services.map((service) => (
-                <div key={service.id} className="w-full flex justify-center self-start h-full">
-                  <ServiceCard item={service} />
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
 
-        <section id="providers" ref={setSectionRef("providers")} className="st-w st-biz">
-          <h2 className="st-t st-h2">{t("destination.whoWaits", { name })}</h2>
-          {count === 0 ? (
-            <div className="st-empty">
-              <p>{t("destination.noBusinesses", { name })}</p>
-              <Link to="/stores/register" className="st-btn">
-                {t("destination.register")}
-              </Link>
-            </div>
-          ) : (
-            <>
-              <p className="st-sub">{t("destination.summary", { count })}</p>
-              <DestinationFilter
-                activities={activities}
-                storeActivities={storeActivities}
-                handleActivitySelection={handleActivitySelection}
-                selectedActivities={selectedActivities}
-                initialActivityId={guide.selectedActivity}
-              />
-              {filteredClientLeads.length === 0 ? (
+            {cover && <img className="st-hero" src={cover.url} alt={name} />}
+
+            {description && (
+              <section className={`st-w st-about${sidePhoto ? ` st-side${lead && rest ? " st-three" : ""}` : ""}`}>
+                {lead && <p className="st-t st-lead">{lead}</p>}
+                {rest && <p className="st-rest">{rest}</p>}
+                {sidePhoto && <img src={gallery[0].url} alt={`${name} 2`} />}
+              </section>
+            )}
+
+            {gallery.length > 0 && !sidePhoto && (
+              <div className="st-w st-gal">
+                {gallery.map((img, index) => (
+                  <img key={img.url} src={img.url} alt={`${name} ${index + 2}`} loading="lazy" />
+                ))}
+              </div>
+            )}
+
+            {serviceSections}
+
+            <section id="providers" ref={setSectionRef("providers")} className="st-w st-biz">
+              <h2 className="st-t st-h2">{t("destination.whoWaits", { name })}</h2>
+              {count === 0 ? (
                 <div className="st-empty">
-                  <p>{t("destination.noResults")}</p>
-                  <button type="button" className="st-btn" onClick={() => setSelectedActivities([])}>
-                    {t("destination.clearFilter")}
-                  </button>
+                  <p>{t("destination.noBusinesses", { name })}</p>
+                  <Link to="/stores/register" className="st-btn">
+                    {t("destination.register")}
+                  </Link>
                 </div>
               ) : (
-                <BusinessGroups businesses={filteredClientLeads} storeActivities={storeActivities} />
+                <>
+                  <p className="st-sub">{t("destination.summary", { count })}</p>
+                  {filter}
+                  {filteredClientLeads.length === 0 ? (
+                    <div className="st-empty">
+                      <p>{t("destination.noResults")}</p>
+                      <button type="button" className="st-btn" onClick={() => setSelectedActivities([])}>
+                        {t("destination.clearFilter")}
+                      </button>
+                    </div>
+                  ) : (
+                    <BusinessGroups businesses={filteredClientLeads} storeActivities={storeActivities} />
+                  )}
+                </>
               )}
-            </>
-          )}
-        </section>
+            </section>
+          </>
+        )}
       </main>
 
       <Footer />

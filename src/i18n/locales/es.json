@@ -42,7 +42,19 @@
     "duration": "Duración",
     "price": "Precio",
     "buy": "Comprar",
-    "more": "Más para hacer"
+    "more": "Más para hacer",
+    "choose": "Elegir qué hacer",
+    "whatToDo": "¿Qué vas a hacer en {{name}}?",
+    "mountainBusinesses_one": "{{count}} negocio de montaña",
+    "mountainBusinesses_other": "{{count}} negocios de montaña",
+    "andMore": "y más",
+    "seeAll_other": "Ver los {{count}}",
+    "hide": "Ocultar",
+    "seeOn": "Ver en {{network}}",
+    "seeWebsite": "Ver sitio web",
+    "about": "Sobre {{name}}",
+    "readMore": "Leer más",
+    "readLess": "Leer menos"
   },
   "activities": {
     "Adapted Skiing": "Ski adaptado",
