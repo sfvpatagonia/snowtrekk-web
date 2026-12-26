@@ -65,6 +65,15 @@ const DestinationGuide = () => {
       });
   }, [destination, navigate]);
 
+  useEffect(() => {
+    if (!currentDestination?.name) return;
+    const previousTitle = document.title;
+    document.title = `${currentDestination.name} | Snowtrekk`;
+    return () => {
+      document.title = previousTitle;
+    };
+  }, [currentDestination?.name]);
+
   // ================= FETCH DE DATOS ======================
   useEffect(() => {
     if (!currentDestination) return;

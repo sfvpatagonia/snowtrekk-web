@@ -14,6 +14,8 @@ export default function PlaceCard({ place, changeVideo }) {
       border border-main-100 dark:border-main-950 hover:border-green-700"
       onClick={changeVideo ? handleChangeVideo : null}
       to={!changeVideo && `/destination/${place.id}`}
+      target={changeVideo ? undefined : "_blank"}
+      rel={changeVideo ? undefined : "noopener noreferrer"}
     >
       <div
         className="relative overflow-hidden rounded-t-lg border-b-2 border-main-400 

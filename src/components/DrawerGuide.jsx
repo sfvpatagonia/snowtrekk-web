@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo } from "react";
 import Drawer from "@mui/material/Drawer";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Autocomplete, Checkbox, FormGroup, TextField } from "@mui/material";
 import CheckBoxOutlineBlankIcon from "@mui/icons-material/CheckBoxOutlineBlank";
 import CheckBoxIcon from "@mui/icons-material/CheckBox";
@@ -371,9 +371,22 @@ export default function GuideDrawer({ open, setOpen }) {
               options={activities}
             />
           </FormGroup>
-          <button onClick={handleViewDestination} className="button mt-8">
-            View Location
-          </button>
+          {guide.selectedDestination ? (
+            // one tab per destination; the rest of the guide is persisted, so
+            // the selected activity reaches the new tab
+            <Link
+              to={`/destination/${guide.selectedDestination}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="button mt-8"
+            >
+              View Location
+            </Link>
+          ) : (
+            <button onClick={handleViewDestination} className="button mt-8">
+              View Location
+            </button>
+          )}
         </form>
       </aside>
     </Drawer>
