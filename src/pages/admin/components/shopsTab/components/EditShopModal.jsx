@@ -3,6 +3,18 @@ import { Modal, TextField, CircularProgress, Box } from "@mui/material";
 import { useSelector } from "react-redux";
 import admin from "../../../../../services/admin";
 import PhoneInput from "../../../../../components/PhoneInput";
+import ExtraList from "./ExtraList";
+import { checkAlias, checkPhone, toList, MAX_ALIAS_LENGTH } from "@/utils/shopExtras";
+
+const NO_EXTRAS = { aliases: null, otherPhones: null }; // null = untouched
+const NO_DRAFTS = { aliases: "", otherPhones: "" };
+
+const SERVER_ERRORS = {
+  "Other names must be a list of texts": "No se pudieron guardar los otros nombres.",
+  "Other phones must be a list of texts": "No se pudieron guardar los otros teléfonos.",
+  "Invalid phone number — include the country code, e.g. +54 9 294 412 3456":
+    "El teléfono o celular principal no es válido. Incluí el código de país.",
+};
 
 export default function EditShopModal({
   open,
@@ -15,12 +27,45 @@ export default function EditShopModal({
   const [shop, setShop] = useState({ ...shopData });
   const [loading, setLoading] = useState(false);
   const user = useSelector((state) => state.user);
+  const [extras, setExtras] = useState(NO_EXTRAS);
+  const [drafts, setDrafts] = useState(NO_DRAFTS);
+  const [extraErrors, setExtraErrors] = useState(NO_DRAFTS);
 
   useEffect(() => {
     if (shopData) {
       setShop({ ...shopData });
     }
   }, [shopData]);
+
+  // Reopening the form drops list changes that were never saved.
+  useEffect(() => {
+    setExtras(NO_EXTRAS);
+    setDrafts(NO_DRAFTS);
+    setExtraErrors(NO_DRAFTS);
+  }, [shopData, open]);
+
+  const listOf = (field) => extras[field] ?? toList(shopData?.[field]);
+
+  const setDraft = (field, value) => {
+    setDrafts((prev) => ({ ...prev, [field]: value }));
+    setExtraErrors((prev) => ({ ...prev, [field]: "" }));
+  };
+
+  const addExtra = (field) => {
+    const list = listOf(field);
+    const { value, error } =
+      field === "aliases"
+        ? checkAlias(drafts[field], list, shop.name)
+        : checkPhone(drafts[field], list, shop.phone);
+    if (error) return setExtraErrors((prev) => ({ ...prev, [field]: error }));
+    setExtras((prev) => ({ ...prev, [field]: [...list, value] }));
+    setDraft(field, "");
+  };
+
+  const removeExtra = (field, index) => {
+    setExtras((prev) => ({ ...prev, [field]: listOf(field).filter((_, i) => i !== index) }));
+    setExtraErrors((prev) => ({ ...prev, [field]: "" }));
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -48,13 +93,24 @@ export default function EditShopModal({
       return setError("Shop email is required");
     }
 
+    if (drafts.aliases.trim() || drafts.otherPhones) {
+      return setError(
+        "Hay un nombre o teléfono escrito sin agregar. Tocá «Agregar» o borralo antes de guardar.",
+      );
+    }
+
     setLoading(true);
 
+    // An untouched list is not sent, so the server leaves it as it is.
+    const { aliases: _aliases, otherPhones: _otherPhones, ...payload } = shop;
+    if (extras.aliases) payload.aliases = extras.aliases;
+    if (extras.otherPhones) payload.otherPhones = extras.otherPhones;
+
     admin
-      .updateBasicInfoShop(shop, user.token)
+      .updateBasicInfoShop(payload, user.token)
       .then((data) => {
         if (!data.ok) {
-          return setError(data.message);
+          return setError(SERVER_ERRORS[data.message] || data.message);
         }
 
         const updatedShop = data.body?.updatedShop || shop;
@@ -78,7 +134,7 @@ export default function EditShopModal({
 
   return (
     <Modal open={open} onClose={onClose}>
-      <div className="bg-main-100 dark:bg-main-900 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-3xl p-6 rounded-lg shadow-lg text-main-black dark:text-main-white flex flex-col gap-4">
+      <div className="bg-main-100 dark:bg-main-900 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-3xl max-h-[90vh] overflow-y-auto p-6 rounded-lg shadow-lg text-main-black dark:text-main-white flex flex-col gap-4">
         <h2 className="text-2xl font-bold text-black dark:text-white">
           Edit Shop
         </h2>
@@ -145,6 +201,42 @@ export default function EditShopModal({
             onChange={handleChange}
             fullWidth
           />
+
+          <ExtraList
+            title="Otros nombres"
+            help="Otras formas en que la gente llama a este negocio. Ejemplo: «lo de Mallmann»."
+            items={listOf("aliases")}
+            error={extraErrors.aliases}
+            disabled={loading}
+            onAdd={() => addExtra("aliases")}
+            onRemove={(index) => removeExtra("aliases", index)}
+          >
+            <TextField
+              label="Nuevo nombre"
+              value={drafts.aliases}
+              disabled={loading}
+              onChange={(e) => setDraft("aliases", e.target.value)}
+              inputProps={{ maxLength: MAX_ALIAS_LENGTH }}
+              fullWidth
+            />
+          </ExtraList>
+
+          <ExtraList
+            title="Otros teléfonos"
+            help="Números además del teléfono principal. Elegí el país y escribí el número."
+            items={listOf("otherPhones")}
+            error={extraErrors.otherPhones}
+            disabled={loading}
+            onAdd={() => addExtra("otherPhones")}
+            onRemove={(index) => removeExtra("otherPhones", index)}
+          >
+            <PhoneInput
+              label="Nuevo teléfono"
+              value={drafts.otherPhones}
+              disabled={loading}
+              onChange={(value) => setDraft("otherPhones", value)}
+            />
+          </ExtraList>
 
           <button className="button" onClick={handleSubmit} disabled={loading}>
             {loading ? <CircularProgress size={24} /> : "Update Shop"}
