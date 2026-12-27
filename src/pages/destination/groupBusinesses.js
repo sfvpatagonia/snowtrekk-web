@@ -47,15 +47,20 @@ export function splitLead(description) {
   return match ? [match[0], text.slice(match[0].length).trim()] : [null, text];
 }
 
+export const groupPhoto = (group, storeActivities) =>
+  storeActivities.find((a) => a.name === group.photoFrom)?.Images?.[0]?.url;
+
+export const countryOf = (destination) =>
+  destination?.cityDestination?.find((city) => city.Area?.Country?.name)?.Area.Country.name ??
+  destination?.Area?.Country?.name ??
+  destination?.Region?.Country?.name;
+
 // Groups ready to draw, shared by both layouts. Groups without a photo go last.
 // With more than three one-business groups, those move to the `more` list.
 export function layoutGroups(businesses, storeActivities, { schoolsFirst = false } = {}) {
   const first = (group) => Number(schoolsFirst && group.key === "school");
   const groups = groupBusinesses(businesses)
-    .map((group) => ({
-      ...group,
-      photo: storeActivities.find((a) => a.name === group.photoFrom)?.Images?.[0]?.url,
-    }))
+    .map((group) => ({ ...group, photo: groupPhoto(group, storeActivities) }))
     .sort((a, b) => first(b) - first(a) || Boolean(b.photo) - Boolean(a.photo));
   const singles = groups.filter((group) => group.businesses.length === 1);
   return singles.length > 3

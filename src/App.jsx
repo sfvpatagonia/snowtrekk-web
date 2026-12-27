@@ -1,4 +1,4 @@
-﻿import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+﻿import { BrowserRouter as Router, Route, Routes, useLocation } from "react-router-dom";
 import NotFound from "./pages/notFound/NotFound";
 import "./App.css";
 import ActivityGuide from "./pages/ActivityGuide";
@@ -26,7 +26,7 @@ import AvailabilityTab from "./pages/shopProfile/components/availabilityTab/Avai
 import SalesTab from "./pages/shopProfile/components/salesTab/SalesTab";
 import UpdateServiceTab from "./pages/shopProfile/components/updateServiceTab/UpdateServiceTab";
 import UserChat from "./pages/userChat/UserChat";
-import Landing from "./pages/landing/Landing";
+import Opening from "./pages/landing/Opening";
 import Explore from "./pages/landing/Explore";
 import CountryGuide from "./pages/CountryGuide";
 import CheckoutPage from "./pages/CheckoutPage";
@@ -51,6 +51,11 @@ import TravelerJoin from "./pages/TravelerJoin";
 import TrekkerLogin from "./pages/TrekkerLogin";
 import RequestPasswordReset from "./pages/RequestPasswordReset";
 import ResetPassword from "./pages/ResetPassword";
+
+// The opening at "/" is only the video, the logo and "Skip": no banner, chat or tracking.
+function HiddenOnOpening({ children }) {
+  return useLocation().pathname === "/" ? null : children;
+}
 
 function App() {
   const darkMode = useSelector((state) => state.theme.darkMode);
@@ -82,11 +87,13 @@ function App() {
 
   return (
     <ThemeProvider theme={theme}>
-      <VisitorTracker />
       <SilentAuth />
-      <ConsentManager />
-      <ConsentPreferencesModal />
       <Router>
+        <HiddenOnOpening>
+          <VisitorTracker />
+          <ConsentManager />
+          <ConsentPreferencesModal />
+        </HiddenOnOpening>
         <Routes>
           <Route element={<AdminRoute />}>
             <Route path="/admin" Component={Admin} />
@@ -118,7 +125,7 @@ function App() {
           </Route>
 
           <Route exact path="/news" Component={News} />
-          <Route exact path="/" Component={Landing} />
+          <Route exact path="/" Component={Opening} />
           <Route path="*" Component={NotFound} />
           <Route path="/maintenance" Component={Maintenance} />
 
@@ -186,7 +193,9 @@ function App() {
             }
           /> */}
         </Routes>
-        <SnowtrekAIChat />
+        <HiddenOnOpening>
+          <SnowtrekAIChat />
+        </HiddenOnOpening>
       </Router>
     </ThemeProvider>
   );

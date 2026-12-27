@@ -12,7 +12,7 @@ import { useTranslation } from "react-i18next";
 import DestinationFilter from "./destination/DestinationFilter";
 import BusinessGroups from "./destination/BusinessGroups";
 import NocheView from "./destination/NocheView";
-import { splitLead } from "./destination/groupBusinesses";
+import { countryOf, splitLead } from "./destination/groupBusinesses";
 import "./destination/destination.css";
 import { getDestinationById } from "@/services/destinations";
 
@@ -257,10 +257,7 @@ const DestinationGuide = () => {
   if (loading) return <LoadingComponent />;
 
   const name = currentDestination?.name;
-  const country =
-    currentDestination?.cityDestination?.find((city) => city.Area?.Country?.name)?.Area.Country.name ??
-    currentDestination?.Area?.Country?.name ??
-    currentDestination?.Region?.Country?.name;
+  const country = countryOf(currentDestination);
   const [cover, ...gallery] = currentDestination?.Images ?? [];
   const description = currentDestination?.description?.trim();
   const [lead, rest] = description ? splitLead(description) : [];

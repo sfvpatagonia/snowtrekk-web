@@ -1,0 +1,112 @@
+/* /explore. Tokens, footer and chat button come from destination.css. */
+.st-explore { --acc: #b5027a; min-height: 100vh; background: var(--bg); color: var(--tx); font-family: Archivo, Arial, sans-serif; text-align: left; }
+.st-explore[data-tema="noche"] { --acc: #ffc46b; }
+.x-wrap { width: 100%; max-width: 1408px; margin-inline: auto; padding-inline: clamp(20px, 4.5vw, 64px); }
+.st-explore .x-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* header */
+.x-head > .x-wrap { display: flex; align-items: center; justify-content: space-between; min-height: 76px; }
+.x-logo img { width: 138px; }
+.x-head nav, .x-links { display: flex; align-items: center; gap: 28px; font-weight: 500; }
+.x-head button { cursor: pointer; }
+.st-explore .x-head button[class*="opacity-60"], .st-explore .x-menu button[class*="opacity-60"] { opacity: 1; color: var(--tx2); }
+.x-theme { display: grid; place-items: center; min-width: 44px; min-height: 44px; }
+.x-signin { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 2px solid var(--tx); border-radius: 6px; font-weight: 600; white-space: nowrap; }
+.x-user { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.x-user img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+.x-burger, .x-menu { display: none; }
+
+/* video and services */
+.x-main { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 40px; padding-top: 12px; }
+.x-video { position: relative; align-self: start; aspect-ratio: 16 / 9; width: 100%; overflow: hidden; border-radius: 6px; background: var(--soft); }
+.x-photo, .x-player { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.x-blur { inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); max-width: none; filter: blur(24px) brightness(.6); }
+.x-nophoto { object-fit: contain; padding: 20%; }
+.x-contain { object-fit: contain; }
+.x-sound { position: absolute; left: 14px; top: 14px; display: flex; align-items: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0 12px; border-radius: 6px; background: #10202e; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
+.x-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #10202e; color: #fff; cursor: pointer; }
+.x-bar { position: absolute; inset: auto 0 0; height: 5px; background: #ffffff55; }
+.x-bar i { display: block; height: 100%; background: #b5027a; }
+.x-side { display: flex; flex-direction: column; min-width: 0; }
+.x-side h1 { font-size: 33px; line-height: 1.05; overflow-wrap: anywhere; }
+.x-meta { min-height: 25px; margin: 8px 0 14px; color: var(--acc); font-weight: 600; }
+.x-group { border-top: 1px solid var(--ln); }
+.x-row { display: grid; grid-template-columns: 72px minmax(0, 1fr) 24px; align-items: center; gap: 14px; width: 100%; min-height: 70px; padding: 7px 0; text-align: left; cursor: pointer; }
+.x-row img, .x-row .x-nothumb { width: 72px; height: 54px; border-radius: 4px; object-fit: cover; background: var(--soft); }
+.x-rowtext b { display: block; line-height: 1.25; }
+.x-rowtext > span { display: block; overflow: hidden; color: var(--tx2); font-size: 15px; white-space: nowrap; text-overflow: ellipsis; }
+.x-row[aria-expanded="true"] .x-chevron { transform: rotate(180deg); }
+.x-group ul { padding-bottom: 8px; }
+.x-group li { border-top: 1px solid var(--ln); }
+.x-group .st-row { font-size: 16px; }
+.x-cta { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; margin-top: auto; padding: 8px 16px; border-radius: 6px; background: var(--act); color: #fff; font-size: 18px; font-weight: 600; text-align: center; }
+
+/* carousel */
+.x-more { padding-block: 26px 32px; }
+.x-more-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.x-more h2 { font-size: 24px; }
+.x-arrows { display: flex; gap: 10px; }
+.x-arrows button { display: grid; place-items: center; width: 44px; height: 44px; border: 2px solid var(--ln); border-radius: 50%; cursor: pointer; }
+.x-rail { display: flex; gap: 16px; margin: -6px; padding: 6px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 6px; scrollbar-width: none; }
+.x-rail li { flex: 0 0 calc((100% - 80px) / 6); scroll-snap-align: start; }
+.x-rail button { display: flex; flex-direction: column; width: 100%; text-align: left; cursor: pointer; }
+.x-rail img, .x-rail .x-nothumb { width: 100%; height: 118px; border-radius: 6px; object-fit: cover; background: var(--soft); }
+.x-rail b { margin-top: 8px; font-size: 16px; line-height: 1.25; }
+.x-rail small { font-size: 14px; color: var(--tx2); }
+.x-rail [aria-current] img, .x-rail [aria-current] .x-nothumb { outline: 3px solid var(--acc); }
+.x-rail [aria-current] small { color: var(--acc); font-weight: 600; }
+.x-seen { display: none; }
+
+/* sections below the video: same content, theme colors */
+.x-below { padding-bottom: 32px; }
+.x-below h2, .x-below h3 { color: var(--tx); }
+.x-below a[href^="/service/"] { background: var(--soft); }
+.x-below a[href^="/service/"] > div:last-child { background: var(--soft); }
+.x-below a[href^="/service/"] h5, .x-below a[href^="/service/"] li { color: var(--tx); }
+.x-below a[href^="/service/"] li span:last-child { background: var(--bg); }
+.x-below a[href^="/service/"] > div:last-child > div.absolute { background: var(--act); color: #fff; }
+.x-below a[href^="/service/"] > div:last-child > div.absolute span { color: #fff; }
+
+@media (max-width: 720px) {
+  .x-head > .x-wrap { min-height: 60px; }
+  .x-logo img { width: 104px; }
+  .x-head nav { gap: 12px; }
+  .x-head .x-links { display: none; }
+  .x-signin { padding: 0 14px; font-size: 15px; }
+  .x-user span { display: none; }
+  .x-burger { display: grid; place-items: center; min-width: 44px; min-height: 44px; }
+  .x-menu { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 8px 20px 16px; border-bottom: 1px solid var(--ln); }
+  .x-menu > * { display: flex; align-items: center; min-height: 44px; }
+
+  .x-main { display: block; padding: 0; }
+  .x-video { border-radius: 0; }
+  .x-video.x-vert { aspect-ratio: 1 / 1; }
+  .x-side { padding: 14px 20px 0; }
+  .x-side h1 { order: -3; font-size: 27px; }
+  .x-meta { order: -2; margin: 4px 0 12px; font-size: 15px; }
+  .x-cta { order: -1; min-height: 52px; margin: 0 0 14px; font-size: 17px; }
+  .x-row { grid-template-columns: 56px minmax(0, 1fr) 24px; min-height: 58px; padding-block: 6px; }
+  .x-row img, .x-row .x-nothumb { width: 56px; height: 44px; }
+  .x-rowtext b { font-size: 16px; }
+  .x-rowtext > span { font-size: 14px; }
+  .x-fourth { display: none; }
+
+  .x-more { padding-block: 14px 24px; border-top: 1px solid var(--ln); }
+  .x-more h2 { font-size: 20px; }
+  .x-arrows { display: none; }
+  .x-more-head { margin-bottom: 10px; }
+  .x-rail { gap: 12px; }
+  .x-rail li { flex-basis: 132px; }
+  .x-rail img, .x-rail .x-nothumb { height: 84px; }
+  .x-rail b { font-size: 15px; }
+
+  .x-seen { position: fixed; inset: auto 0 0; z-index: 100; display: flex; align-items: center; gap: 10px; height: 72px; padding-left: 20px; border-top: 1px solid var(--ln); background: var(--soft); font-size: 14px; font-weight: 600; }
+  .x-seen > span { flex: 0 0 auto; max-width: 96px; line-height: 1.2; }
+  .x-seen ul { display: flex; gap: 10px; min-width: 0; padding: 6px 20px 6px 6px; overflow-x: auto; }
+  .x-seen a { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px 0 6px; border: 1px solid var(--ln); border-radius: 6px; background: var(--bg); white-space: nowrap; }
+  .x-seen img { width: 34px; height: 34px; border-radius: 4px; object-fit: cover; }
+
+  /* the bar never covers the end of the page or the chat button */
+  .st-explore.x-has-seen { padding-bottom: 72px; }
+  body:has(.st-explore.x-has-seen) div:has(> button[aria-label="Abrir SnowtrekIA"]) { bottom: 88px; }
+}

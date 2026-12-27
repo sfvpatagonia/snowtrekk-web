@@ -26,7 +26,7 @@ export default function ConsentManager() {
   if (!showBanner) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 w-full z-120 bg-main-200  text-white  shadow-2xl">
+    <div className="cookie-banner fixed bottom-0 left-0 w-full z-120 bg-main-200  text-white  shadow-2xl">
       <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div className="text-sm md:text-base text-black">
           {t("cookies.message")}

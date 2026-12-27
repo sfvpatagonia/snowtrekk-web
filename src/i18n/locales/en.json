@@ -1,4 +1,31 @@
 {
+  "explore": {
+    "servicesTitle": "Featured services",
+    "destinationsTitle": "Find your next adventure",
+    "destinationsSubtitle": "Featured destinations",
+    "activitiesTitle": "What do you want to do?",
+    "activitiesSubtitle": "Choose an activity",
+    "destinations": "Destinations",
+    "business": "For businesses",
+    "signIn": "Sign in",
+    "menu": "Menu",
+    "soundOn": "Turn sound on",
+    "soundOff": "Mute",
+    "play": "Play video",
+    "discover": "Discover {{name}}",
+    "newTab": "opens in a new tab",
+    "more": "More destinations",
+    "watching": "Watching now",
+    "seen": "Already seen",
+    "seenBar": "Destinations you saw",
+    "previous": "Previous",
+    "next": "Next",
+    "businesses_one": "1 business: {{names}}",
+    "businesses_other": "{{count}} businesses: {{names}}"
+  },
+  "opening": {
+    "skip": "Skip"
+  },
   "nav": {
     "search": "Search",
     "news": "News",

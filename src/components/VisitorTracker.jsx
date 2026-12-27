@@ -20,6 +20,8 @@ function getUtmParams() {
 
 export default function VisitorTracker({ country, language }) {
   useEffect(() => {
+    // Storage can be blocked: skip the visit instead of crashing the app.
+    try {
     if (sessionStorage.getItem(SESSION_KEY)) return;
 
     let sessionId = localStorage.getItem("st_session_id");
@@ -45,6 +47,9 @@ export default function VisitorTracker({ country, language }) {
     })
       .then(() => sessionStorage.setItem(SESSION_KEY, "1"))
       .catch(() => {});
+    } catch {
+      /* blocked storage */
+    }
   }, [country, language]);
 
   return null;
