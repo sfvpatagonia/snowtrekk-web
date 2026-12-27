@@ -1,4 +1,7 @@
 {
+  "opening": {
+    "skip": "Skip"
+  },
   "nav": {
     "search": "Search",
     "news": "News",

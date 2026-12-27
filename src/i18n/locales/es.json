@@ -1,4 +1,7 @@
 {
+  "opening": {
+    "skip": "Saltar"
+  },
   "nav": {
     "search": "Buscar",
     "news": "Noticias",
