@@ -23,8 +23,22 @@
 .st-dest > header :is(a, button, li):hover { color: var(--link); }
 @media (min-width: 640px) { .st-dest > header > nav { margin-left: auto; margin-right: 32px; } }
 .st-dest > header button[class*="opacity-60"] { opacity: 1; color: var(--tx2); }
-.st-dest > header + div { background: var(--soft); border-color: var(--ln); }
-.st-dest > header + div p { color: var(--tx); }
+.st-dest > .st-notice { background: var(--soft); border-color: var(--ln); }
+.st-dest > .st-notice p { color: var(--tx); }
+
+/* the header with the search box stays at the top; the service tabs stick below it */
+.st-dest { --stuck: 76px; }
+.st-dest > header { position: sticky; top: 0; z-index: 115; min-height: var(--stuck); }
+.st-dest > header > .st-search { flex: 1; max-width: 560px; margin-inline: 36px; }
+.st-dest > header button[aria-label="Close"], .st-dest > header .st-search button { color: var(--tx); }
+/* nothing scrolls into view under it (not scroll-padding: focusing the box would move the page) */
+.st-dest main * { scroll-margin-top: 84px; }
+.st-dest main .st-sec { scroll-margin-top: 140px; }
+@media (max-width: 1023px) {
+  .st-dest { --stuck: 64px; }
+  .st-dest > header { position: static; }
+  .st-dest > .st-search-row { position: sticky; top: 0; z-index: 115; padding: 6px clamp(20px, 4.5vw, 64px); background: var(--bg); }
+}
 
 /* shared Footer; its .fixed children are the suggestion tab (first) and the contact modal */
 :is(.st-dest, .st-explore) > footer { background: var(--bg); }
@@ -79,7 +93,7 @@ body:has(:is(.st-dest, .st-explore)):has(div.fixed.z-120) div:has(> button[aria-
 .st-gal img { width: 100%; height: clamp(200px, 27vw, 370px); object-fit: cover; border-radius: 6px; }
 .st-gal img:only-child { grid-column: 1 / -1; height: clamp(240px, 34vw, 500px); }
 
-.st-tabs { position: sticky; top: 0; z-index: 50; margin-top: 40px; background: var(--bg); border-bottom: 1px solid var(--ln); }
+.st-tabs { position: sticky; top: var(--stuck); z-index: 50; margin-top: 40px; background: var(--bg); border-bottom: 1px solid var(--ln); }
 .st-tabs > div { display: flex; overflow-x: auto; }
 .st-tabs button { min-height: 52px; padding: 0 16px; white-space: nowrap; font-size: 16px; font-weight: 600; color: var(--tx2); border-bottom: 3px solid transparent; cursor: pointer; }
 .st-tabs button[aria-current="true"] { color: var(--tx); border-color: var(--act); }
@@ -104,9 +118,9 @@ body:has(:is(.st-dest, .st-explore)):has(div.fixed.z-120) div:has(> button[aria-
 .st-groups { display: grid; gap: 48px 40px; align-items: start; margin-top: 44px; }
 .st-big { grid-template-columns: 1fr 1fr; }
 .st-small { grid-template-columns: repeat(3, 1fr); margin-top: 56px; }
-.st-groups img { width: 100%; object-fit: cover; border-radius: 6px; }
-.st-big img { height: 300px; }
-.st-small img { height: 220px; }
+.st-groups :is(img, .st-noph) { width: 100%; object-fit: cover; border-radius: 6px; }
+.st-big :is(img, .st-noph) { height: 300px; }
+.st-small :is(img, .st-noph) { height: 220px; }
 .st-groups h3 { margin: 18px 0 8px; font-size: 24px; line-height: 1.2; font-weight: 700; }
 .st-groups > div { min-width: 0; }
 .st-groups li > div:not(.st-row) { min-width: 0; margin-block: 8px; overflow: hidden; }
@@ -115,7 +129,7 @@ body:has(:is(.st-dest, .st-explore)):has(div.fixed.z-120) div:has(> button[aria-
 a.st-row:hover > span { color: var(--link); text-decoration: underline; }
 .st-row small { font-size: 16px; color: var(--tx2); white-space: nowrap; }
 .st-groups.st-two { grid-template-columns: 1fr 1fr; }
-.st-groups.st-even img { height: 240px; }
+.st-groups.st-even :is(img, .st-noph) { height: 240px; }
 .st-more { margin-top: 44px; }
 .st-more h3 { margin-bottom: 8px; font-size: 24px; line-height: 1.2; font-weight: 700; }
 .st-more ul { columns: 2; column-gap: 40px; }
@@ -148,9 +162,9 @@ a.st-row:hover > span { color: var(--link); text-decoration: underline; }
 .st-cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: 40px 24px; align-items: start; margin-top: 28px; }
 .st-card { grid-column: span 2; min-width: 0; }
 .st-card-lg { grid-column: span 3; }
-.st-card > img { width: 100%; height: 270px; margin-bottom: 18px; object-fit: cover; border-radius: 6px; }
-.st-card-lg > img { height: 400px; }
-.st-card > img.st-even { height: 240px; }
+.st-card > :is(img, .st-noph) { width: 100%; height: 270px; margin-bottom: 18px; object-fit: cover; border-radius: 6px; }
+.st-card-lg > :is(img, .st-noph) { height: 400px; }
+.st-card > :is(img, .st-noph).st-even { height: 240px; }
 .st-card h3 { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; font-size: 26px; line-height: 1.2; font-weight: 700; }
 .st-card h3 span { color: var(--warm); }
 .st-names { color: var(--tx2); }
@@ -169,7 +183,7 @@ a.st-row:hover > span { color: var(--link); text-decoration: underline; }
   .st-head .st-btn { width: 100%; }
   .st-head.st-long h1 { font-size: 40px; }
   .st-more ul { columns: 1; }
-  .st-groups img { height: 220px; }
+  .st-groups :is(img, .st-noph) { height: 220px; }
   .st-small { margin-top: 48px; }
 }
 
@@ -208,11 +222,12 @@ a.st-row:hover > span { color: var(--link); text-decoration: underline; }
 .stm-cell { display: contents; }
 .stm-card { min-width: 0; }
 .stm-card button { display: block; width: 100%; text-align: left; cursor: pointer; }
-.stm-card img { display: block; width: 100%; height: 150px; margin-bottom: 10px; object-fit: cover; border-radius: 6px; }
+.stm-card img { display: block; }
+.stm-card :is(img, .st-noph) { width: 100%; height: 150px; margin-bottom: 10px; object-fit: cover; border-radius: 6px; }
 .stm-name { display: block; font-size: 16px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
 .stm-count { display: block; margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--warm); }
 .stm-cell:last-child:nth-child(odd) .stm-card { grid-column: 1 / -1; }
-.stm-cell:last-child:nth-child(odd) img { height: 170px; }
+.stm-cell:last-child:nth-child(odd) :is(img, .st-noph) { height: 170px; }
 .stm-list { grid-column: 1 / -1; min-width: 0; }
 .stm-list li { border-bottom: 1px solid var(--ln); }
 .stm-list li > div:not(.st-row) { margin-block: 8px; overflow: hidden; }

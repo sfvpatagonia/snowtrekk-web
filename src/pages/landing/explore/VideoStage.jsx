@@ -41,9 +41,23 @@ export default function VideoStage({ url, nextUrl, photo, name, shouldRepeat, on
     el.play()?.catch(refused);
   }, [patch]);
 
+  // the search results pause the video; it goes on when they close
+  const searching = useRef(false);
+  useEffect(() => {
+    const onSearch = ({ detail }) => {
+      searching.current = detail;
+      const el = ref.current;
+      if (!el) return;
+      if (detail) el.pause();
+      else if (wantsPlay.current && !el.ended) play();
+    };
+    window.addEventListener("st-search", onSearch);
+    return () => window.removeEventListener("st-search", onSearch);
+  }, [play]);
+
   useEffect(() => {
     wantsPlay.current = false;
-    if (url && !reduced && !document.hidden) play();
+    if (url && !reduced && !document.hidden && !searching.current) play();
     else if (url && !reduced) wantsPlay.current = true;
   }, [url, reduced, play]);
 
@@ -53,7 +67,7 @@ export default function VideoStage({ url, nextUrl, photo, name, shouldRepeat, on
       const el = ref.current;
       if (!el) return;
       if (document.hidden) el.pause();
-      else if (wantsPlay.current && !el.ended) play();
+      else if (wantsPlay.current && !el.ended && !searching.current) play();
     };
     document.addEventListener("visibilitychange", onVisibility);
     return () => document.removeEventListener("visibilitychange", onVisibility);

@@ -1,5 +1,6 @@
 import BusinessRow from "./BusinessRow";
 import MoreList from "./MoreList";
+import Photo from "@/components/Photo";
 import { layoutGroups } from "./groupBusinesses";
 import useGroupLabel from "./useGroupLabel";
 
@@ -11,7 +12,7 @@ export default function BusinessGroups({ businesses, storeActivities }) {
 
   const renderGroup = (group) => (
     <div key={group.key}>
-      {group.photo && <img src={group.photo} alt="" loading="lazy" />}
+      <Photo src={group.photo} />
       <h3>{labelOf(group)}</h3>
       <ul>
         {group.businesses.map((business) => (

@@ -1,0 +1,305 @@
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useSelector } from "react-redux";
+import { useTranslation } from "react-i18next";
+import SearchIcon from "@mui/icons-material/Search";
+import CloseIcon from "@mui/icons-material/Close";
+import Photo from "@/components/Photo";
+import en from "@/i18n/locales/en.json";
+import es from "@/i18n/locales/es.json";
+import skiPasses from "@/skiPasses.json";
+import { buildIndex, search } from "./search";
+import "./search.css";
+
+const PAGE = 24;
+// both languages are searchable, whatever the page shows
+const COUNTRY_NAMES = Object.fromEntries(
+  Object.entries(es.countries).map(([key, name]) => [key, [key, en.countries?.[key], name].filter(Boolean)]),
+);
+
+const marked = () => Boolean(window.history.state?.stSearch);
+const announceSearch = (open) => window.dispatchEvent(new CustomEvent("st-search", { detail: open }));
+
+// The first 24 results, across the groups.
+const firstOf = (blocks, limit) => {
+  let left = limit;
+  return blocks
+    .map((b) => {
+      const items = b.items.slice(0, left);
+      left -= items.length;
+      return { ...b, items };
+    })
+    .filter((b) => b.items.length);
+};
+
+// With onClose it is the "Buscar" overlay of the other pages: closing removes it.
+export default function SearchBox({ autoFocus = false, onClose }) {
+  const { t } = useTranslation();
+  const id = useId();
+  const root = useRef(null);
+  const input = useRef(null);
+  const panel = useRef(null);
+  const darkMode = useSelector((state) => state.theme.darkMode);
+  const { destinations, status } = useSelector((state) => state.destinations);
+  const index = useMemo(() => buildIndex(destinations, skiPasses, COUNTRY_NAMES), [destinations]);
+  const [query, setQuery] = useState("");
+  const [shown, setShown] = useState(false);
+  const [limit, setLimit] = useState(PAGE);
+  const [active, setActive] = useState(-1);
+  const result = useMemo(() => search(index, skiPasses, query), [index, query]);
+  const open = shown && result !== null;
+  const ready = index.length > 0;
+
+  const blocks = open && ready ? firstOf(result.blocks, limit) : [];
+  const single = open && ready ? result.single : null;
+  const items = [...(single ? [single] : []), ...blocks.flatMap((b) => b.items)];
+  const hidden = open && ready ? result.blocks.reduce((n, b) => n + b.items.length, 0) - blocks.reduce((n, b) => n + b.items.length, 0) : 0;
+
+  const hide = () => {
+    setShown(false);
+    setActive(-1);
+    if (marked()) window.history.back();
+    onClose?.();
+  };
+  const hideRef = useRef(hide);
+  hideRef.current = hide;
+
+  // the phone's back button closes the results
+  useEffect(() => {
+    const onPop = () => {
+      if (marked()) return;
+      window.history.scrollRestoration = "auto";
+      setShown(false);
+      setActive(-1);
+      input.current?.blur();
+      onClose?.();
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, [onClose]);
+
+  useEffect(() => {
+    if (!open || marked()) return;
+    // the page stays where it is when the entry is popped
+    window.history.scrollRestoration = "manual";
+    window.history.pushState({ ...window.history.state, stSearch: true }, "");
+  }, [open]);
+
+  // the video waits while the results are open
+  useEffect(() => {
+    if (!open) return;
+    announceSearch(true);
+    return () => announceSearch(false);
+  }, [open]);
+
+  // a click outside; added late so the click that opened the overlay is not one
+  useEffect(() => {
+    if (!open && !onClose) return;
+    const onClick = (e) => {
+      if (!e.composedPath().includes(root.current)) hideRef.current();
+    };
+    const timer = setTimeout(() => document.addEventListener("click", onClick));
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("click", onClick);
+    };
+  }, [open, onClose]);
+
+  // the results fill the screen from the box down, wherever the box is
+  useEffect(() => {
+    if (!open) return;
+    const place = () => root.current?.style.setProperty("--top", `${root.current.getBoundingClientRect().bottom}px`);
+    place();
+    window.addEventListener("scroll", place, { passive: true });
+    window.addEventListener("resize", place);
+    return () => {
+      window.removeEventListener("scroll", place);
+      window.removeEventListener("resize", place);
+    };
+  }, [open]);
+
+  // the menu that opened it lets go of the focus a moment later
+  useEffect(() => {
+    if (!autoFocus) return;
+    const timer = setTimeout(() => input.current?.focus(), 50);
+    return () => clearTimeout(timer);
+  }, [autoFocus]);
+
+  useEffect(() => {
+    if (active >= 0) document.getElementById(`${id}-${active}`)?.scrollIntoView({ block: "nearest" });
+  }, [active, id]);
+
+  const change = (value) => {
+    setQuery(value);
+    setShown(true);
+    setLimit(PAGE);
+    setActive(-1);
+    panel.current?.scrollTo(0, 0);
+  };
+
+  const onKeyDown = (e) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      input.current.focus();
+      hide();
+    } else if (e.target !== input.current) return;
+    else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (!open) return setShown(true);
+      const step = e.key === "ArrowDown" ? 1 : -1;
+      if (items.length) setActive((a) => (a < 0 && step < 0 ? items.length - 1 : (a + step + items.length) % items.length));
+    } else if (e.key === "Enter") {
+      const target = active >= 0 ? active : items.length === 1 ? 0 : -1;
+      if (target >= 0) document.getElementById(`${id}-${target}`)?.click();
+    }
+  };
+
+  const country = (name) => (name ? t(`countries.${name}`, { defaultValue: name }) : "");
+  const number = (n) => t(`search.number.${n}`, { defaultValue: String(n) });
+  const count = (n) => t("search.count", { count: n });
+
+  const title = (tt) => {
+    if (tt.key === "pass")
+      return (
+        <>
+          {tt.names.join(", ")} <small>{t("search.season", { season: tt.season })}</small>
+        </>
+      );
+    if (!tt.name) return `${country(tt.country)}, ${count(tt.count)}`;
+    return (
+      <>
+        {tt.name}, {country(tt.country)} <small>{count(tt.count)}</small>
+      </>
+    );
+  };
+  const heading = (h) => {
+    if (h.key === "with") return t("search.with", { pass: skiPasses.passes[h.pass].name });
+    if (h.key === "also") return t("search.also", { name: h.name });
+    if (h.key === "area") return `${h.name}, ${country(h.country)}`;
+    return t(`search.${h.key}`);
+  };
+  const note = (n) => (n.key === "same" ? t("search.samePass", { n: number(n.count) }) : t("search.noPass", { count: n.count }));
+  const lines = (item, block) => {
+    let days = item.maxDays && t("search.upTo", { count: item.maxDays });
+    // after a country it goes in lower case: "Suiza, hasta 5 días"
+    if (days && block.showCountry) days = days[0].toLowerCase() + days.slice(1);
+    // grouped by pass: the days; anywhere else: the pass, in one line
+    if (block.days) {
+      const text = [block.showCountry && country(item.country), days].filter(Boolean).join(", ");
+      return text && <small>{text}</small>;
+    }
+    return (
+      <>
+        {block.showCountry && <small>{country(item.country)}</small>}
+        {item.pass && !block.note && <small className="st-pass">{skiPasses.passes[item.pass].name}</small>}
+      </>
+    );
+  };
+
+  let position = 0;
+  const option = (item, block, extra) => {
+    const at = position++;
+    return (
+      // eslint-disable-next-line react/jsx-no-target-blank -- internal page: noopener is enough
+      <a key={item.id} id={`${id}-${at}`} role="option" aria-selected={at === active} href={`/destination/${item.id}`} target="_blank" rel="noopener">
+        <Photo src={item.photo} />
+        <span>
+          <b>{item.name}</b>
+          {extra ?? lines(item, block)}
+        </span>
+      </a>
+    );
+  };
+
+  let status_ = "";
+  if (open && !ready) status_ = status === "failed" ? t("search.failed") : t("search.loading");
+  else if (open) status_ = result.total ? count(result.total) : t("search.empty");
+
+  return (
+    <div className="st-search" ref={root} data-tema={darkMode ? "noche" : "nieve"} onKeyDown={onKeyDown}>
+      {/* the pages that open it from "Buscar" do not load the type */}
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" />
+      <div className="st-search-field">
+        <SearchIcon aria-hidden="true" />
+        <input
+          ref={input}
+          type="text"
+          role="combobox"
+          aria-label={t("search.label")}
+          aria-expanded={open}
+          aria-controls={`${id}-list`}
+          aria-autocomplete="list"
+          aria-activedescendant={active >= 0 ? `${id}-${active}` : undefined}
+          placeholder={t("search.label")}
+          value={query}
+          autoFocus={autoFocus}
+          autoComplete="off"
+          autoCorrect="off"
+          spellCheck="false"
+          enterKeyHint="search"
+          onChange={(e) => change(e.target.value)}
+          onFocus={() => setShown(true)}
+          onClick={() => setShown(true)}
+        />
+        {(query || onClose) && (
+          <button
+            type="button"
+            aria-label={t("search.close")}
+            onClick={() => {
+              change("");
+              hide();
+              input.current.focus();
+            }}
+          >
+            <CloseIcon />
+          </button>
+        )}
+      </div>
+      <p className="st-search-sr" role="status">
+        {status_}
+      </p>
+      {open && (
+        <div className="st-search-shade">
+          <div className="st-search-panel" ref={panel}>
+            <div className="st-search-wrap">
+              {(!ready || !result.total) && <p className="st-search-none">{status_}</p>}
+              {ready && result.title && result.total > 0 && <h2 className="st-search-title">{title(result.title)}</h2>}
+              <div id={`${id}-list`} role="listbox" aria-label={t("search.results")}>
+                {single && (
+                  <div className="st-search-one" role="group" aria-label={single.name}>
+                    {option(single, null, (
+                      <>
+                        <small>{[single.area, country(single.country)].filter(Boolean).join(", ")}</small>
+                        {single.pass && <small className="st-pass">{skiPasses.passes[single.pass].name}</small>}
+                      </>
+                    ))}
+                  </div>
+                )}
+                {blocks.map((block, i) => (
+                  <div key={i} role="group" aria-labelledby={block.heading ? `${id}-h${i}` : undefined} className="st-search-group">
+                    {block.heading && (
+                      <div id={`${id}-h${i}`} role="presentation" className="st-search-heading">
+                        <b>
+                          {heading(block.heading)}
+                          {block.count && <small>{count(block.count)}</small>}
+                        </b>
+                        {block.note && <span>{note(block.note)}</span>}
+                      </div>
+                    )}
+                    <div role="presentation" className="st-search-grid">
+                      {block.items.map((item) => option(item, block))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+              {hidden > 0 && (
+                <button type="button" className="st-search-more" onClick={() => setLimit((n) => n + PAGE)}>
+                  {t("search.more")}
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

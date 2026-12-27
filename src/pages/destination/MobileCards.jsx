@@ -2,6 +2,7 @@ import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import BusinessRow from "./BusinessRow";
 import MoreList from "./MoreList";
+import Photo from "@/components/Photo";
 import { layoutGroups } from "./groupBusinesses";
 import useGroupLabel from "./useGroupLabel";
 
@@ -27,7 +28,7 @@ export default function MobileCards({ businesses, storeActivities }) {
                 aria-controls={group.key === openKey ? listId : undefined}
                 onClick={() => setOpenKey(group.key === openKey ? null : group.key)}
               >
-                {group.photo && <img src={group.photo} alt="" loading="lazy" />}
+                <Photo src={group.photo} />
                 <span className="stm-name">{labelOf(group)}</span>
                 <span className="stm-count">{t("destination.businessCount", { count: group.businesses.length })}</span>
               </button>

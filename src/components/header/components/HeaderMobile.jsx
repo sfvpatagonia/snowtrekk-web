@@ -10,7 +10,7 @@ import { changeTheme } from "@/redux/themeSlice";
 import defaultAvatar from "@/assets/bonfire.png";
 import LanguageSelector from "./LanguageSelector.jsx";
 
-export default function HeaderMobile({ setOpenCart, setOpenGuide }) {
+export default function HeaderMobile({ setOpenCart, onSearch }) {
   const { t } = useTranslation();
   const socketRef = useRef(null);
   const [unreadShopMessages, setUnreadShopMessages] = useState([]);
@@ -61,23 +61,28 @@ const URL = import.meta.env.VITE_API_URL.replace("/api", "");
         anchor="right"
         open={menuOpen}
         onClose={toggleDrawer(false)}
+        // the search box takes the focus when it opens from here
+        disableRestoreFocus={Boolean(onSearch)}
         classes={{
           paper: "mt-[60px] !right-4 !h-auto w-1/2",
         }}
       >
         <div className="flex flex-col gap-4 w.full items-center justify-start rounded-b-xl p-4 bg-main-50 dark:bg-main-950">
           <ul className="text-left w-full">
-            <li className="flex gap-2 w-full border-t border-main-600 dark:border-main-400 first:border-0 p-2">
-              <Link
-                onClick={() => {
-                  setOpenGuide(true);
-                  setMenuOpen(false);
-                }}
-                className="text-lg text-main-0 dark:text-main-1000 hover:text-main-600 dark:hover:text-main-400 duration-200 ease-in"
-              >
-                {t("nav.search")}
-              </Link>
-            </li>
+            {onSearch && (
+              <li className="flex gap-2 w-full border-t border-main-600 dark:border-main-400 first:border-0 p-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    onSearch();
+                  }}
+                  className="text-lg text-main-0 dark:text-main-1000 hover:text-main-600 dark:hover:text-main-400 duration-200 ease-in cursor-pointer"
+                >
+                  {t("nav.search")}
+                </button>
+              </li>
+            )}
             <li className="flex gap-2 w-full border-t border-main-600 dark:border-main-400 first:border-0 p-2">
               <Link
                 to="/news"

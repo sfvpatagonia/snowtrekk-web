@@ -16,6 +16,16 @@
 .x-user img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
 .x-burger, .x-menu { display: none; }
 
+/* the header with the search box stays at the top */
+.x-head { position: sticky; top: 0; z-index: 115; background: var(--bg); }
+.x-head > .x-wrap > .st-search { flex: 1; max-width: 560px; margin-inline: 36px; }
+.st-explore main * { scroll-margin-top: 84px; }
+/* too narrow for the header: the box has its own row, and only that row stays */
+@media (max-width: 1023px) {
+  .x-head { position: static; }
+  .x-search-row { position: sticky; top: 0; z-index: 115; padding: 6px clamp(20px, 4.5vw, 64px); background: var(--bg); }
+}
+
 /* video and services */
 .x-main { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 40px; padding-top: 12px; }
 .x-video { position: relative; align-self: start; aspect-ratio: 16 / 9; width: 100%; overflow: hidden; border-radius: 6px; background: var(--soft); }

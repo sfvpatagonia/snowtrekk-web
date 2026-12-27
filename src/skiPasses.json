@@ -1,0 +1,142 @@
+{
+  "season": "2026/27",
+  "checkedOn": "2026-12-27",
+  "passes": {
+    "epic": {
+      "name": "Epic Pass",
+      "source": "https://www.epicpass.com/region/partners.aspx"
+    },
+    "ikon": {
+      "name": "Ikon Pass",
+      "source": "https://www.ikonpass.com/en/shop-passes/ikon-pass"
+    }
+  },
+  "destinations": [
+    {
+      "id": "220631f3-e734-48be-a05b-eae10caa9e2a",
+      "name": "Vail",
+      "pass": "epic",
+      "maxDays": null
+    },
+    {
+      "id": "a80853e3-1603-400b-8510-ae4f620cf43c",
+      "name": "Beaver Creek",
+      "pass": "epic",
+      "maxDays": null
+    },
+    {
+      "id": "b8d2113a-067e-43ee-85bc-8beb2fd11ff5",
+      "name": "Breckenridge",
+      "pass": "epic",
+      "maxDays": null
+    },
+    {
+      "id": "c339772e-ffd1-4fa5-ab65-178a54837605",
+      "name": "Keystone",
+      "pass": "epic",
+      "maxDays": null
+    },
+    {
+      "id": "0e7753cc-b522-4d45-8fed-c29e1adfb196",
+      "name": "Park City",
+      "pass": "epic",
+      "maxDays": null
+    },
+    {
+      "id": "4851f967-8ed2-495c-a71f-186b2e982c17",
+      "name": "South Lake Tahoe",
+      "pass": "epic",
+      "maxDays": null
+    },
+    {
+      "id": "154f044c-6ad0-4f96-ace0-2f1dc5ee1b1d",
+      "name": "Whistler",
+      "pass": "epic",
+      "maxDays": null
+    },
+    {
+      "id": "9fa8a37b-bc41-43ed-9b24-de3df351dd1f",
+      "name": "Verbier",
+      "pass": "epic",
+      "maxDays": 5
+    },
+    {
+      "id": "e81015fa-4b87-4e47-9e95-3d5d857675ff",
+      "name": "Aspen",
+      "pass": "ikon",
+      "maxDays": 7
+    },
+    {
+      "id": "dc8d47a6-cc60-427a-8dd6-bed7aa6f6de7",
+      "name": "Copper Mountain",
+      "pass": "ikon",
+      "maxDays": null
+    },
+    {
+      "id": "57ce041f-26cb-4e05-b7cf-fb5d5844202e",
+      "name": "Steamboat",
+      "pass": "ikon",
+      "maxDays": null
+    },
+    {
+      "id": "90c649bf-0572-4704-a94d-567ba8f8c1c2",
+      "name": "Winter Park",
+      "pass": "ikon",
+      "maxDays": null
+    },
+    {
+      "id": "30ca9daf-91ab-4519-8b61-3b4f548ad487",
+      "name": "Mammoth Lakes",
+      "pass": "ikon",
+      "maxDays": null
+    },
+    {
+      "id": "4fb22431-e93c-4b18-96e6-3b1bab090752",
+      "name": "Mont-Tremblant",
+      "pass": "ikon",
+      "maxDays": null
+    },
+    {
+      "id": "1b3a063c-5af9-4dd8-b1c5-7b07eef01c14",
+      "name": "Big Sky",
+      "pass": "ikon",
+      "maxDays": 7
+    },
+    {
+      "id": "e1682b24-6970-4615-980a-6cf95de9d01b",
+      "name": "Jackson",
+      "pass": "ikon",
+      "maxDays": 7
+    },
+    {
+      "id": "3bf6eed9-70e7-4bf0-9f50-f90afe6d30ba",
+      "name": "Chamonix",
+      "pass": "ikon",
+      "maxDays": 7
+    },
+    {
+      "id": "408f319e-112a-4991-a937-bad86dabd78a",
+      "name": "Zermatt",
+      "pass": "ikon",
+      "maxDays": 7
+    },
+    {
+      "id": "a4478170-b0ad-40a8-b605-9f54b9b78f8e",
+      "name": "Kitzbühel",
+      "pass": "ikon",
+      "maxDays": 7
+    },
+    {
+      "id": "6e62f250-3074-418d-901c-05a2e80f7b1c",
+      "name": "Ischgl",
+      "pass": "ikon",
+      "maxDays": 7
+    },
+    {
+      "id": "e5e11185-9705-4462-ae8e-83af5a960ba0",
+      "name": "Valle Nevado",
+      "pass": "ikon",
+      "maxDays": 7
+    }
+  ]
+}
