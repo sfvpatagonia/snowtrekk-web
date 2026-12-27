@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import logo from "@/assets/logoST.png"; // LOGO PROVISORIO
 import defaultAvatar from "@/assets/bonfire.png";
 import { useDispatch, useSelector } from "react-redux";
@@ -12,10 +12,10 @@ import WbSunnyIcon from "@mui/icons-material/WbSunny";
 import DarkModeIcon from "@mui/icons-material/DarkMode";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import CartDrawer from "./components/CartDrawer";
-import { Badge } from "@mui/material";
+import { Badge, useMediaQuery } from "@mui/material";
 import NotificationButton from "./notificationButton/NotificationButton";
 import HeaderMobile from "./components/HeaderMobile.jsx";
-import DrawerGuide from "../DrawerGuide.jsx";
+import SearchBox from "../search/SearchBox.jsx";
 
 import { fetchDestinations } from "@/redux/destinationSlice";
 import { fetchAreas } from "@/redux/areaSlice";
@@ -39,7 +39,11 @@ const Header = () => {
   const location = useLocation();
   const [isMobile, setIsMobile] = useState(window.innerWidth < 600);
   const darkMode = useSelector((state) => state.theme.darkMode);
-  const [openGuide, setOpenGuide] = useState(false);
+  const [searching, setSearching] = useState(false);
+  const closeSearch = useCallback(() => setSearching(false), []);
+  // destination pages show the box all the time; the others open it from "Buscar"
+  const onDestination = location.pathname.startsWith("/destination/");
+  const narrow = useMediaQuery("(max-width:1023px)", { noSsr: true });
   const [openCart, setOpenCart] = useState(false);
   const dispatch = useDispatch();
 
@@ -133,15 +137,22 @@ const Header = () => {
         </Link>
       </div>
 
+      {onDestination && !narrow && <SearchBox />}
+
       {/* Nav principal */}
       <nav className="hidden sm:flex">
         <ul className="flex gap-5 items-baseline">
-          <li
-            className="text-[#f3f3f3] transition-all duration-300 text-[1.15em] relative cursor-pointer hover:text-[var(--color-500)]"
-            onClick={() => setOpenGuide(true)}
-          >
-            {t("nav.search")}
-          </li>
+          {!onDestination && (
+            <li>
+              <button
+                type="button"
+                className="text-[#f3f3f3] transition-all duration-300 text-[1.15em] relative cursor-pointer hover:text-[var(--color-500)]"
+                onClick={() => setSearching(true)}
+              >
+                {t("nav.search")}
+              </button>
+            </li>
+          )}
           <li>
             <Link
               to="/news"
@@ -207,19 +218,28 @@ const Header = () => {
         <NotificationButton />
       </div>
 
-      {/* Guide */}
-      {openGuide && <DrawerGuide open={openGuide} setOpen={setOpenGuide} />}
       {/* Header Mobile */}
       {isMobile && (
-        <HeaderMobile setOpenCart={setOpenCart} setOpenGuide={setOpenGuide} />
+        <HeaderMobile setOpenCart={setOpenCart} onSearch={onDestination ? undefined : () => setSearching(true)} />
       )}
 
       {/* Dropdown y Cart Drawer */}
       <CartDrawer open={openCart} setOpen={setOpenCart} />
       </header>
 
+      {onDestination && narrow && (
+        <div className="st-search-row">
+          <SearchBox />
+        </div>
+      )}
+      {searching && !onDestination && (
+        <div className="st-search-over">
+          <SearchBox autoFocus onClose={closeSearch} />
+        </div>
+      )}
+
       {/* Aviso temporal — la plataforma está en ajustes */}
-      <div className="w-full bg-[var(--color-500)]/10 border-b border-[var(--color-500)]/25 py-1.5 px-4 text-center">
+      <div className="st-notice w-full bg-[var(--color-500)]/10 border-b border-[var(--color-500)]/25 py-1.5 px-4 text-center">
         <p className="text-xs sm:text-sm text-[#333] dark:text-[#f3f3f3]">
           {t("notice.tuning")}
         </p>

@@ -8,7 +8,8 @@ import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
 import logo from "@/assets/logoST.png";
 import defaultAvatar from "@/assets/bonfire.png";
-import DrawerGuide from "@/components/DrawerGuide.jsx";
+import SearchBox from "@/components/search/SearchBox";
+import { useMediaQuery } from "@mui/material";
 import LanguageSelector from "@/components/header/components/LanguageSelector.jsx";
 import useSystemTheme from "@/hooks/useSystemTheme";
 import { changeTheme } from "@/redux/themeSlice";
@@ -37,10 +38,10 @@ export default function ExploreHeader() {
     Object.keys(SLICES).map((key) => state[key].status).join(),
   );
   const [menuOpen, setMenuOpen] = useState(false);
-  const [guideOpen, setGuideOpen] = useState(false);
+  const narrow = useMediaQuery("(max-width:1023px)", { noSsr: true });
   useSystemTheme();
 
-  // DrawerGuide reads these slices (and the service rows use the activity photos).
+  // The search reads the destinations; the service rows use the activity photos.
   useEffect(() => {
     statuses.split(",").forEach((status, i) => {
       if (status === "idle") dispatch(Object.values(SLICES)[i]());
@@ -49,15 +50,6 @@ export default function ExploreHeader() {
 
   const links = (
     <>
-      <button
-        type="button"
-        onClick={() => {
-          setMenuOpen(false);
-          setGuideOpen(true);
-        }}
-      >
-        {t("explore.destinations")}
-      </button>
       <Link to="/stores/register">{t("explore.business")}</Link>
       <LanguageSelector />
       <button
@@ -72,11 +64,13 @@ export default function ExploreHeader() {
   );
 
   return (
+    <>
     <header className="x-head">
       <div className="x-wrap">
         <Link to="/" className="x-logo">
           <img src={logo} alt="Snowtrekk" />
         </Link>
+        {!narrow && <SearchBox />}
         <nav>
           <div className="x-links">{links}</div>
           {user.id ? (
@@ -101,7 +95,13 @@ export default function ExploreHeader() {
         </nav>
       </div>
       {menuOpen && <div className="x-menu">{links}</div>}
-      {guideOpen && <DrawerGuide open={guideOpen} setOpen={setGuideOpen} />}
     </header>
+    {/* outside the header: on narrow screens only this row stays at the top */}
+    {narrow && (
+      <div className="x-search-row">
+        <SearchBox />
+      </div>
+    )}
+    </>
   );
 }

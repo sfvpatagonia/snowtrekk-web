@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import BusinessRow from "./BusinessRow";
 import ClientLeadCard from "@/components/ClientLeadCard";
 import MoreList from "./MoreList";
+import Photo from "@/components/Photo";
 import { businessLink, layoutGroups } from "./groupBusinesses";
 import useGroupLabel from "./useGroupLabel";
 
@@ -19,7 +20,7 @@ function Card({ group, large, even }) {
 
   return (
     <article className={large ? "st-card st-card-lg" : "st-card"}>
-      {group.photo && <img className={even ? "st-even" : undefined} src={group.photo} alt="" loading="lazy" />}
+      <Photo className={even ? "st-even" : ""} src={group.photo} />
       <h3>
         {labelOf(group)}
         <span>{count}</span>

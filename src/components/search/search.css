@@ -1,0 +1,77 @@
+/* The search box and its results. Own tokens: it also opens on pages without the Nieve/Noche styles. */
+.st-search {
+  --bg: #fff; --tx: #10202e; --tx2: #465867; --ln: #cdd8e1; --soft: #eaf1f6; --acc: #b5027a; --foc: #0a6cbf;
+  min-width: 0; font-family: Archivo, Arial, sans-serif; font-size: 17px; line-height: 1.45; text-align: left; color: var(--tx);
+}
+.st-search[data-tema="noche"] { --bg: #0b1626; --tx: #f3f6fa; --tx2: #b4c1d1; --ln: #2a3b50; --soft: #13233a; --acc: #ffc46b; --foc: #6db8ff; }
+.st-search :focus-visible { outline: 3px solid var(--foc); outline-offset: 3px; }
+.st-search-field { display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 4px 0 14px; border: 2px solid var(--tx); border-radius: 6px; background: var(--bg); }
+.st-search-field:focus-within { border-color: var(--foc); box-shadow: 0 0 0 2px var(--foc); }
+.st-search-field svg { flex: none; color: var(--tx); }
+.st-search .st-search-field input { flex: 1; min-width: 0; width: 100%; height: 100%; border: 0; outline: 0; padding: 0; background: none; color: var(--tx); font: inherit; font-weight: 500; }
+.st-search-field input::placeholder { color: var(--tx2); font-weight: 400; opacity: 1; }
+.st-search-field button { display: grid; place-items: center; min-width: 44px; height: 44px; cursor: pointer; }
+.st-search-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.st-search-shade { position: fixed; inset: var(--top, 76px) 0 0; z-index: 1; background: #0008; pointer-events: none; }
+.st-search-panel { max-height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 18px 0 34px; border-block: 1px solid var(--ln); background: var(--bg); box-shadow: 0 24px 50px #0008; pointer-events: auto; }
+.st-search-wrap { max-width: 1408px; margin-inline: auto; padding-inline: clamp(20px, 4.5vw, 64px); }
+.st-search-title, .st-search-heading b, .st-search-one b { font-stretch: 118%; font-weight: 700; letter-spacing: -0.02em; }
+.st-search .st-search-title { margin: 0 0 18px; font-size: 28px; line-height: 1.2; color: var(--tx); }
+.st-search-title small, .st-search-heading b small { display: inline-block; margin-left: 12px; color: var(--tx2); font-size: 18px; font-weight: 500; font-stretch: 100%; letter-spacing: 0; }
+.st-search-group { margin-bottom: 24px; }
+.st-search-group:last-child { margin-bottom: 0; }
+.st-search-heading { margin-bottom: 12px; }
+.st-search-heading b { display: block; font-size: 22px; }
+.st-search-heading > span { display: block; color: var(--tx2); font-size: 16px; }
+.st-search-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.st-search a[role="option"] { display: block; min-width: 0; color: var(--tx); border-radius: 6px; }
+.st-search a[aria-selected="true"] { outline: 3px solid var(--foc); outline-offset: 3px; }
+.st-search a[role="option"] > img, .st-search a[role="option"] > .st-noph { width: 100%; height: 128px; object-fit: cover; border-radius: 6px; }
+.st-search a[role="option"] > span:last-child { display: block; min-width: 0; }
+.st-search a b { display: block; margin-top: 8px; font-size: 17px; line-height: 1.25; overflow-wrap: anywhere; }
+.st-search a small { display: block; margin-top: 2px; color: var(--acc); font-size: 15px; font-weight: 600; }
+.st-search-one { margin-bottom: 26px; }
+.st-search .st-search-one a { display: grid; grid-template-columns: minmax(0, 380px) 1fr; gap: 24px; align-items: center; }
+.st-search .st-search-one a > img, .st-search .st-search-one a > .st-noph { height: 180px; outline: 3px solid var(--acc); }
+.st-search .st-search-one b { margin: 0; font-size: 30px; }
+.st-search .st-search-one small { margin-top: 4px; font-size: 17px; }
+.st-search-none { margin: 0; color: var(--tx2); }
+.st-search-more { display: flex; align-items: center; justify-content: center; min-height: 52px; margin: 24px auto 0; padding: 0 28px; border: 2px solid var(--tx); border-radius: 6px; font-weight: 600; cursor: pointer; }
+
+/* the chat button never covers a result */
+body:has(.st-search-shade) div:has(> button[aria-label="Abrir SnowtrekIA"]) { display: none; }
+
+.st-noph { display: grid; place-items: center; background: var(--soft); color: var(--tx2); }
+.st-noph svg { font-size: 40px; }
+
+/* "Buscar" on the other pages */
+.st-search-over { position: fixed; inset: 0 0 auto; z-index: 1150; }
+.st-search-over .st-search { padding: 12px max(20px, calc((100% - 560px) / 2)); background: var(--bg); box-shadow: 0 4px 20px #0006; }
+body:has(.st-search-over) { overflow: hidden; }
+
+@media (max-width: 720px) {
+  .st-search { font-size: 16px; }
+  .st-search-field { height: 52px; }
+  .st-search-shade { background: var(--bg); pointer-events: auto; }
+  .st-search-panel { height: 100%; padding: 4px 0 180px; border: 0; box-shadow: none; }
+  .st-search .st-search-title { margin: 4px 0 12px; font-size: 21px; }
+  .st-search-title small { display: block; margin: 2px 0 0; font-size: 15px; }
+  .st-search-group { margin-bottom: 14px; }
+  .st-search-heading { margin-bottom: 6px; }
+  .st-search-heading b { font-size: 19px; }
+  .st-search-heading b small { display: block; margin: 0; font-size: 15px; }
+  .st-search-heading > span { font-size: 14px; }
+  .st-search-grid { display: block; }
+  .st-search .st-search-grid a { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 14px; align-items: center; min-height: 66px; padding: 6px 0; border-top: 1px solid var(--ln); border-radius: 0; }
+  .st-search .st-search-grid a > img, .st-search .st-search-grid a > .st-noph { width: 72px; height: 54px; border-radius: 4px; }
+  .st-search .st-search-grid a b { margin: 0; }
+  .st-search a small { font-size: 14px; margin: 0; }
+  .st-search .st-search-grid a[aria-selected="true"] { outline-offset: -3px; }
+  .st-search .st-noph svg { font-size: 28px; }
+  .st-search-one { margin-bottom: 14px; }
+  .st-search .st-search-one a { grid-template-columns: 120px minmax(0, 1fr); gap: 14px; padding: 6px 3px; }
+  .st-search .st-search-one a > img, .st-search .st-search-one a > .st-noph { height: 88px; }
+  .st-search .st-search-one b { font-size: 20px; }
+  .st-search .st-search-one small { font-size: 14px; }
+}
