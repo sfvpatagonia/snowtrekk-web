@@ -17,7 +17,7 @@ export default function LandingNav({ regionData }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openGuide, setOpenGuide] = useState(false);
   const nav = regionData?.nav ?? { destinations: 'Destinations', business: 'For businesses', advertise: 'Advertising' };
-  const planLabel = regionData?.cta?.plan ?? 'Plan my trip';
+  const planLabel = regionData?.cta?.plan ?? 'Sign in';
 
   const user = useSelector((state) => state.user);
   const dispatch = useDispatch();
