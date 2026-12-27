@@ -19,21 +19,21 @@ export default function ActivitiesGuide() {
   }, []);
 
   return (
-    <section className="bg-main-50 dark:bg-main-950 rounded-lg xl:rounded-none xl:-mx-6 text-main-0 dark:text-main-1000">
+    <section className="rounded-lg">
       <div className="flex w-full flex-col  p-4 ">
-        <h2 className="text-center text-2xl font-bold text-main-600 dark:text-main-400 uppercase">
+        <h2 className="text-center text-2xl font-bold uppercase">
           No more limits
         </h2>
-        <p className="font-bold ">Explore what you want to do</p>
+        <p className="font-bold text-center text-[var(--tx2)]">Explore what you want to do</p>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-3  lg:grid-cols-5 w-full justify-center gap-6 px-20">
+      <div className="grid grid-cols-1 sm:grid-cols-3  lg:grid-cols-5 w-full justify-center gap-6 px-4 sm:px-20">
         {activities.map((activity, index) => (
           <Reveal key={index}>
             <Link
               key={activity.id}
               to={`/activity/${activity.id}`}
               className="group flex flex-col w-full items-center text-center 
-            font-bold text-main-500 transition-all duration-300 ease-in-out"
+            font-bold transition-all duration-300 ease-in-out"
             >
               <div
                 className="rounded-full overflow-hidden border-3 border-transparent 
@@ -49,8 +49,8 @@ export default function ActivitiesGuide() {
                 />
               </div>
               <p
-                className="mt-2 text-main-0 dark:text-main-1000 transition-colors duration-300 ease-in-out 
-              group-hover:text-main-400"
+                className="mt-2 transition-colors duration-300 ease-in-out 
+              group-hover:underline"
               >
                 {activity.name}
               </p>

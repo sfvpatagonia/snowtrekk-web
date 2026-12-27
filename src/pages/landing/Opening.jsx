@@ -45,7 +45,9 @@ function OpeningScreen({ target }) {
     } catch {
       /* blocked */
     }
-    const limit = setTimeout(fade, PAGE_LIMIT - FADE);
+    // counted from the moment the page opened, not from when the code arrived
+    const elapsed = performance.now() < PAGE_LIMIT ? performance.now() : 0;
+    const limit = setTimeout(fade, Math.max(PAGE_LIMIT - FADE - elapsed, 0));
     return () => clearTimeout(limit);
   }, [fade]);
 

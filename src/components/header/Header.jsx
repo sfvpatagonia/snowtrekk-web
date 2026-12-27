@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { changeTheme } from "@/redux/themeSlice";
+import useSystemTheme from "@/hooks/useSystemTheme";
 import LanguageSelector from "./components/LanguageSelector.jsx";
 // icons
 import WbSunnyIcon from "@mui/icons-material/WbSunny";
@@ -116,26 +117,7 @@ const Header = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  useEffect(() => {
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
-
-    if (darkMode !== null) {
-      return;
-    }
-
-    dispatch(changeTheme(prefersDark.matches));
-
-    const handleChange = (e) => {
-      dispatch(changeTheme(e.matches));
-    };
-
-    prefersDark.addEventListener("change", handleChange);
-    return () => prefersDark.removeEventListener("change", handleChange);
-    // runs once on mount to seed the theme from the OS preference and keep listening
-    // for OS-level changes; including `darkMode` would re-run this effect as soon as
-    // it's set and immediately tear down the change listener
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  useSystemTheme();
 
   return (
     <>

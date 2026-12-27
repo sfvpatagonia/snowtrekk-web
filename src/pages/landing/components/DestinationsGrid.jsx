@@ -41,11 +41,11 @@ export default function DestinationsGrid({ setDestinationOnSpotlight }) {
 
   return (
     <section className="flex flex-col gap-2 py-6">
-      <div className="flex w-full flex-col bg-main-100 dark:bg-main-900 rounded-lg p-4 ">
-        <h2 className="text-center text-2xl font-bold text-main-600 dark:text-main-400 uppercase">
+      <div className="flex w-full flex-col bg-[var(--soft)] rounded-lg p-4 ">
+        <h2 className="text-center text-2xl font-bold uppercase">
           Discover where your next adventure awaits
         </h2>
-        <p className="font-bold text-main-0 dark:text-main-1000">
+        <p className="font-bold text-center text-[var(--tx2)]">
           Check out our most popular destinations
         </p>
       </div>
