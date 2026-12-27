@@ -6,12 +6,17 @@ import PlayArrowIcon from "@mui/icons-material/PlayArrow";
 import logo from "@/assets/logoST.png";
 
 const START_LIMIT = 8000;
+const FAILED_PHOTO_TIME = 6000;
 
 // The photo of the place is always underneath: no frame is ever black or empty.
-export default function VideoStage({ url, nextUrl, photo, name, shouldRepeat, onNext }) {
+export default function VideoStage({ url, nextUrl, photo, name, shouldRepeat, onNext, total }) {
   const { t } = useTranslation();
   const ref = useRef(null);
   const wantsPlay = useRef(false);
+  const askedToPlay = useRef(false); // pressed play under reduced motion
+  const failedInARow = useRef(new Set());
+  const advance = useRef({});
+  advance.current = { shouldRepeat, onNext };
   const [reduced] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [hidden, setHidden] = useState(() => document.hidden);
   const [muted, setMuted] = useState(true);
@@ -64,6 +69,20 @@ export default function VideoStage({ url, nextUrl, photo, name, shouldRepeat, on
     return () => clearTimeout(timer);
   }, [url, reduced, hidden, current.ready, current.failed, current.blocked, patch]);
 
+  // A failed video: its photo for a while, then on to the next one. If all of
+  // them fail, stay on the photo. "Repeat" situations just wait.
+  useEffect(() => {
+    if (!current.failed || hidden || (reduced && !askedToPlay.current)) return;
+    failedInARow.current.add(url);
+    if (failedInARow.current.size >= total) return;
+    const timer = setInterval(() => {
+      if (advance.current.shouldRepeat()) return;
+      clearInterval(timer);
+      advance.current.onNext();
+    }, FAILED_PHOTO_TIME);
+    return () => clearInterval(timer);
+  }, [url, current.failed, hidden, reduced, total]);
+
   const playable = Boolean(url) && !current.failed;
   const visible = playable && current.ready;
   const vertical = playable && current.ratio < 1;
@@ -91,7 +110,10 @@ export default function VideoStage({ url, nextUrl, photo, name, shouldRepeat, on
           onLoadedMetadata={(e) =>
             patch({ ratio: e.currentTarget.videoWidth / e.currentTarget.videoHeight || undefined })
           }
-          onPlaying={() => patch({ ready: true, blocked: false })}
+          onPlaying={() => {
+            failedInARow.current.clear();
+            patch({ ready: true, blocked: false });
+          }}
           onTimeUpdate={(e) =>
             patch({ progress: e.currentTarget.currentTime / e.currentTarget.duration || 0 })
           }
@@ -119,7 +141,11 @@ export default function VideoStage({ url, nextUrl, photo, name, shouldRepeat, on
         </button>
       )}
       {playable && !current.ready && (reduced || current.blocked) && (
-        <button type="button" className="x-play" onClick={play} aria-label={t("explore.play")}>
+        <button type="button" className="x-play"
+          onClick={() => {
+            askedToPlay.current = true;
+            play();
+          }} aria-label={t("explore.play")}>
           <PlayArrowIcon fontSize="large" />
         </button>
       )}

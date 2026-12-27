@@ -1,5 +1,10 @@
 {
   "explore": {
+    "servicesTitle": "Featured services",
+    "destinationsTitle": "Find your next adventure",
+    "destinationsSubtitle": "Featured destinations",
+    "activitiesTitle": "What do you want to do?",
+    "activitiesSubtitle": "Choose an activity",
     "destinations": "Destinations",
     "business": "For businesses",
     "signIn": "Sign in",

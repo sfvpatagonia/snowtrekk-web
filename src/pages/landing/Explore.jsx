@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useSelector } from "react-redux";
+import { useTranslation } from "react-i18next";
 import Footer from "@/components/footer/Footer";
 import service from "@/services/service";
 import ServiceCard from "@/components/ServiceCard";
@@ -14,7 +15,19 @@ import useRegionLanguage from "./hooks/useRegionLanguage";
 import "../destination/destination.css";
 import "./explore/explore.css";
 
+// A featured service is only shown if its photo actually loads.
+const withPhoto = (svc) =>
+  new Promise((resolve) => {
+    const url = svc.Images?.[0]?.url;
+    if (!url) return resolve(null);
+    const img = new Image();
+    img.onload = () => resolve(svc);
+    img.onerror = () => resolve(null);
+    img.src = url;
+  });
+
 const Explore = () => {
+  const { t } = useTranslation();
   const [services, setServices] = useState([]);
   const [destinationOnSpotlight, setDestinationOnSpotlight] = useState(null);
   const [hasSeen, setHasSeen] = useState(false);
@@ -35,7 +48,10 @@ const Explore = () => {
         // getServicesByDestination 404s (no `body`) when a destination has
         // zero services — same empty-state shape as a genuinely empty list.
         const featuredServices = data?.body?.services;
-        if (!cancelled) setServices(Array.isArray(featuredServices) ? featuredServices : []);
+        const list = Array.isArray(featuredServices) ? featuredServices : [];
+        return Promise.all(list.map(withPhoto)).then((shown) => {
+          if (!cancelled) setServices(shown.filter(Boolean));
+        });
       })
       .catch(() => {
         if (!cancelled) setServices([]);
@@ -59,7 +75,7 @@ const Explore = () => {
           {services.length > 0 && (
             <Reveal>
               <section className="flex flex-col gap-6 py-6">
-                <h2 className="text-center text-2xl font-bold uppercase">Our most popular services</h2>
+                <h2 className="text-center text-2xl font-bold uppercase">{t("explore.servicesTitle")}</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 place-items-center py-2">
                   {services.map((svc) => (
                     <div

@@ -1,11 +1,13 @@
 ﻿import { useEffect, useMemo } from "react";
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import PlaceCard from "./PlaceCard";
 import { getFeaturedDestination } from "../../../services/destinations";
 import Reveal from "../../../components/RevealWrapper";
 
 export default function DestinationsGrid({ setDestinationOnSpotlight }) {
+  const { t } = useTranslation();
   const [destinations, setDestinations] = useState([]);
   const [searchParams] = useSearchParams();
   const destino = searchParams.get("destino");
@@ -43,10 +45,10 @@ export default function DestinationsGrid({ setDestinationOnSpotlight }) {
     <section className="flex flex-col gap-2 py-6">
       <div className="flex w-full flex-col bg-[var(--soft)] rounded-lg p-4 ">
         <h2 className="text-center text-2xl font-bold uppercase">
-          Discover where your next adventure awaits
+          {t("explore.destinationsTitle")}
         </h2>
         <p className="font-bold text-center text-[var(--tx2)]">
-          Check out our most popular destinations
+          {t("explore.destinationsSubtitle")}
         </p>
       </div>
 

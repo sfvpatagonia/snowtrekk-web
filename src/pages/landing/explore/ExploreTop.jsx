@@ -134,6 +134,7 @@ export default function ExploreTop({ onSeenChange }) {
           name={name}
           shouldRepeat={insidePanel}
           onNext={data.playlist.length > 1 ? goNext : () => {}}
+          total={data.playlist.length}
         />
         <ServicesPanel
           id={id}
