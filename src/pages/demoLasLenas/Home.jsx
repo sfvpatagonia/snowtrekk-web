@@ -106,12 +106,12 @@ export default function Home() {
             <div>
               <h3>{s("groomer")}</h3>
               <p>{s("groomerText")}</p>
-              <span className="lld-soon">{s("soon")}</span>
+              <Link to="/laslenas/pisanieve">{s("openCab")}</Link>
             </div>
             <div>
               <h3>{s("chief")}</h3>
               <p>{s("chiefText")}</p>
-              <span className="lld-soon">{s("soon")}</span>
+              <Link to="/laslenas/pistas">{s("seeReport")}</Link>
             </div>
           </div>
         </div>

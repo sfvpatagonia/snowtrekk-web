@@ -160,3 +160,29 @@ export const STORES = {
       data.slopes.length === SLOPE_NAMES.length && data.slopes.every((s) => typeof s.name === "string" && Number.isFinite(s.changedAt)),
   },
 };
+
+// Snow groomer simulation. The operator reports work; only the slope manager opens or closes.
+export const WORK = { pending: "Pendiente", working: "En trabajo", winch: "Malacate puesto", done: "Terminada" };
+export const MACHINES = ["Máquina 1", "Máquina 2", "Máquina 3"];
+export const HAZARDS = ["Piedra", "Poca nieve", "Hielo", "Otro"];
+export const isBlocked = (slope) => slope.work === "working" || slope.work === "winch";
+
+const changeSlope = (mountain, slopeId, changes, entry) => ({
+  ...mountain,
+  slopes: mountain.slopes.map((s) => (s.id === slopeId ? { ...s, ...changes } : s)),
+  log: [...mountain.log, { ...entry, slopeId }],
+});
+
+export function setWork(mountain, slopeId, work, machine, now) {
+  const slope = mountain.slopes.find((s) => s.id === slopeId);
+  if (!slope || !WORK[work] || slope.work === work) return mountain;
+  // a slope with work or the winch on it closes by itself
+  const open = isBlocked({ work }) ? false : slope.open;
+  return changeSlope(mountain, slopeId, { work, machine, open, changedAt: now }, { at: now, machine, what: work });
+}
+
+export function setOpen(mountain, slopeId, open, now) {
+  const slope = mountain.slopes.find((s) => s.id === slopeId);
+  if (!slope || slope.open === open || (open && isBlocked(slope))) return mountain;
+  return changeSlope(mountain, slopeId, { open, changedAt: now }, { at: now, machine: "", what: open ? "open" : "closed" });
+}

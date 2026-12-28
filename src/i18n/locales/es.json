@@ -40,7 +40,8 @@
     "groomerText": "Pistas, malacate y peligros, con botones grandes para la cabina.",
     "chief": "Jefe de Pistas",
     "chiefText": "Qué se pisó en la noche y qué quedó pendiente.",
-    "soon": "Próxima pantalla de esta demostración",
+    "openCab": "Abrir la cabina",
+    "seeReport": "Ver el parte",
     "form": {
       "title": "Registrarme",
       "intro": "Tus datos una sola vez, para que el centro te conozca cuando volvés.",

@@ -40,7 +40,8 @@
     "groomerText": "Slopes, winch and hazards, with large buttons for the cab.",
     "chief": "Slope manager",
     "chiefText": "What was groomed overnight and what is pending.",
-    "soon": "Next screen of this demo",
+    "openCab": "Open the cab",
+    "seeReport": "See the report",
     "form": {
       "title": "Sign up",
       "intro": "Your details once, so the resort knows you when you come back.",

@@ -38,3 +38,18 @@ for (const bad of ["=1+1", "+1", "-1", "@x"]) assert.ok(toCsv([{ ...a, name: bad
 assert.ok(!STORES.clients.valid({}) && !STORES.clients.valid([null]) && STORES.clients.valid(clients));
 assert.ok(!STORES.mountain.valid({ slopes: [], hazards: [], log: [] }) && STORES.mountain.valid(STORES.mountain.seed(today)));
 console.log("logic ok");
+
+const { setWork, setOpen, seedMountain } = await import("./logic.js");
+const slope = (m, id) => m.slopes.find((s) => s.id === id);
+let m = seedMountain(today);
+m = setWork(m, "venus", "winch", "Máquina 2", 1);
+assert.equal(slope(m, "venus").open, false, "the winch closes an open slope");
+assert.equal(setOpen(m, "venus", true, 2), m, "cannot open with the winch on");
+m = setWork(m, "venus", "working", "Máquina 2", 3);
+assert.equal(setOpen(m, "venus", true, 4), m, "cannot open while working");
+m = setWork(m, "venus", "done", "Máquina 2", 5);
+assert.equal(slope(m, "venus").open, false, "done does not open");
+m = setOpen(m, "venus", true, 6);
+assert.equal(slope(m, "venus").open, true);
+assert.deepEqual(m.log.slice(-4).map((e) => e.what), ["winch", "working", "done", "open"]);
+console.log("mountain ok");

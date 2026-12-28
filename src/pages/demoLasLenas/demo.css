@@ -13,7 +13,7 @@ body:has(.lld) div:has(> button[aria-label="Abrir SnowtrekIA"]) { display: none;
 .lld-strip :focus-visible { outline-color: var(--bg); }
 
 .lld h1 { line-height: 1.1; overflow-wrap: anywhere; }
-.lld-panel > h1, .lld-narrow > h1 { font-size: clamp(34px, 5vw, 56px); padding-block: 24px 12px; }
+.lld-panel h1, .lld-narrow h1 { font-size: clamp(34px, 5vw, 56px); padding-block: 24px 12px; }
 .lld h3 { margin: 28px 0 8px; font-size: 22px; line-height: 1.2; font-weight: 700; }
 .lld-two { display: grid; grid-template-columns: 1fr 1.15fr; gap: 32px 64px; align-items: start; }
 .lld-note { margin-top: 16px; font-size: 16px; color: var(--tx2); }
@@ -21,7 +21,6 @@ body:has(.lld) div:has(> button[aria-label="Abrir SnowtrekIA"]) { display: none;
 .lld-cols a { display: inline-flex; align-items: center; min-height: 44px; }
 .lld-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 48px; margin-top: 16px; }
 .lld-cols p { margin-bottom: 8px; color: var(--tx2); }
-.lld-soon { font-weight: 600; font-size: 16px; }
 .lld-team { margin-top: clamp(56px, 7vw, 104px); padding-block: clamp(44px, 5vw, 72px); background: var(--soft); }
 .lld main:has(> .lld-team:last-child) { padding-bottom: 0; }
 
@@ -77,4 +76,29 @@ body:has(.lld) div:has(> button[aria-label="Abrir SnowtrekIA"]) { display: none;
   .lld-list li > button { grid-template-columns: minmax(0, 1fr); }
   .lld-strip button { width: 100%; }
   .lld-confirm, .lld-confirm > span { width: 100%; }
+}
+
+/* snow groomer simulation */
+.lld-warning { display: grid; gap: 4px; margin-block: 12px 20px; padding: 12px 16px; border: 2px solid var(--warn); border-radius: 6px; font-size: 16px; }
+.lld-cab { max-width: 900px; }
+.lld-cab > h1 { font-size: 34px; padding-top: 20px; }
+.lld-cab fieldset { margin-bottom: 16px; }
+.lld-cab .lld-form fieldset { margin: 0; }
+.lld-pad { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.lld .lld-cab :is(.lld-btn, .st-btn, .st-more-link, input) { min-height: 72px; }
+.lld-cab .lld-btn { font-size: 19px; }
+.lld-cab .lld-asking { border-color: var(--warn); border-width: 4px; }
+.lld .lld-panel h2 { margin-top: 40px; font-size: clamp(26px, 3vw, 38px); }
+.lld-notice { border: 3px solid var(--warn); }
+.lld-notice b { font-size: 22px; }
+.lld-report li { padding-block: 4px; border-bottom: 1px solid var(--ln); }
+
+@media print {
+  .lld, .lld[data-tema="noche"] { --bg: #fff; --tx: #000; --tx2: #222; --ln: #999; min-height: 0; }
+  body:has(.lld) { background: #fff !important; }
+  .lld > :is(header, .st-notice, .st-search-row, .st-search-over), .lld-strip, .lld-foot, .lld-noprint, body:has(.lld) .cookie-banner { display: none !important; }
+  .lld main { padding: 0; font-size: 12pt; }
+  .lld .lld-report { margin: 0; }
+  .lld .lld-report > h2 { margin-top: 0; }
+  .lld-report li { break-inside: avoid; }
 }

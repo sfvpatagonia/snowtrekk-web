@@ -7,6 +7,8 @@ import NotFound from "../notFound/NotFound";
 import Home from "./Home";
 import Signup from "./Signup";
 import Panel from "./Panel";
+import Cab from "./Cab";
+import Slopes from "./Slopes";
 import { resetDemo } from "./useDemo";
 import "../destination/destination.css";
 import "./demo.css";
@@ -89,6 +91,8 @@ export default function Demo() {
       <Route index element={<Screen><Home /></Screen>} />
       <Route path="registro" element={<Screen><Signup /></Screen>} />
       <Route path="panel" element={<Screen spanish><Panel /></Screen>} />
+      <Route path="pisanieve" element={<Screen spanish night header={false}><Cab /></Screen>} />
+      <Route path="pistas" element={<Screen spanish><Slopes /></Screen>} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
