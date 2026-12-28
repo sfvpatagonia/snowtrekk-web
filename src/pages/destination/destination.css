@@ -237,3 +237,58 @@ a.st-row:hover > span { color: var(--link); text-decoration: underline; }
 .stm-rail img { flex: none; width: 250px; height: 170px; object-fit: cover; border-radius: 6px; }
 .stm-rail img:only-child { width: 100%; }
 .stm-story .st-story { margin-top: 16px; }
+
+/* lodging, evening and wine route (GuideSections) */
+.st-guide > .st-h2 { margin-bottom: 0; }
+.st-places { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; margin-top: 24px; }
+.st-places li { border-top: 1px solid var(--ln); }
+.st-places a { display: block; padding-block: 18px; }
+.st-places :is(b, span:not(.sr-only)), .st-zones li li :is(b, span:not(.sr-only)) { display: block; }
+.st-places b { font-size: 22px; line-height: 1.25; }
+.st-places span { margin-top: 3px; font-size: 17px; color: var(--tx2); }
+.st-places span.st-strong { font-weight: 500; color: var(--tx); }
+.st-places a:hover b, .st-zones a:hover b { color: var(--link); text-decoration: underline; }
+.st-note { margin-top: 26px; font-size: 16px; color: var(--tx2); }
+.st-note a { font-weight: 600; color: var(--link); text-decoration: underline; }
+.st-evening { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: start; margin-top: 28px; }
+.st-evening img { width: 100%; height: 430px; object-fit: cover; border-radius: 6px; }
+.st-evening .st-places { grid-template-columns: 1fr; margin-top: 0; }
+.st-wine { margin-top: clamp(40px, 5vw, 72px); padding-bottom: 64px; background: var(--soft); }
+.st-zones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 28px; margin-top: 26px; }
+.st-zones h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; font-size: 24px; line-height: 1.2; font-weight: 700; }
+.st-zones h3 span { font-size: 16px; font-weight: 600; color: var(--warm, var(--act)); white-space: nowrap; }
+.st-zones li li { border-top: 1px solid var(--ln); }
+.st-zones a { display: block; padding-block: 14px; }
+.st-zones b { font-size: 18px; }
+.st-zones li li span { font-size: 16px; line-height: 1.35; color: var(--tx2); }
+.st-actions { display: flex; gap: 12px; }
+.st-btn.st-btn-o { background: none; border: 2px solid var(--tx); color: var(--tx); }
+
+.st-count { margin-top: 12px; font-size: 20px; color: var(--tx2); }
+.st-stay li { display: flex; align-items: center; gap: 16px; }
+.st-stay li > a:first-child { flex: 1; min-width: 0; }
+.st-places a.st-ask { flex: none; min-height: 44px; padding: 9px 16px; border: 2px solid var(--tx); border-radius: 6px; font-size: 16px; font-weight: 600; line-height: 1.25; }
+.st-places a.st-ask:hover { color: var(--link); border-color: var(--link); }
+
+@media (max-width: 720px) {
+  .st-count { margin-top: 5px; font-size: 15px; }
+  .st-places a.st-ask { padding: 11px 12px; font-size: 15px; }
+  .st-places, .st-evening, .st-zones { grid-template-columns: 1fr; }
+  .st-dest .st-guide > h2 { font-size: 23px; }
+  .st-places { column-gap: 0; margin-top: 14px; }
+  .st-places a { padding-block: 13px; }
+  .st-places b { font-size: 18px; }
+  .st-places span { margin-top: 2px; font-size: 15px; }
+  .st-evening { gap: 12px; margin-top: 14px; }
+  .st-evening img { height: 200px; }
+  .st-wine { padding-bottom: 28px; }
+  .st-zones { gap: 28px; }
+  .st-zones h3 { font-size: 20px; }
+  .st-zones h3 span { font-size: 15px; }
+  .st-zones a { padding-block: 11px; }
+  .st-zones b { font-size: 16px; }
+  .st-zones li li span { font-size: 15px; }
+  .st-note { font-size: 15px; }
+  .st-actions { width: 100%; }
+  .st-btn.st-btn-o { display: none; }
+}

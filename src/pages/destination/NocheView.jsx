@@ -1,10 +1,11 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import About from "./About";
+import { HeadActions } from "./GuideSections";
 import NocheCards from "./NocheCards";
 import MobileCards from "./MobileCards";
 import { useMediaQuery } from "@mui/material";
-import { groupBusinesses } from "./groupBusinesses";
+import { groupBusinesses, staysLine } from "./groupBusinesses";
 
 // Focal point overrides so the subject of a cover photo stays visible.
 const SKIER_PHOTO = "1749592400573-ski-school-chamonix.jpg";
@@ -23,6 +24,9 @@ export default function NocheView({
   clearFilter,
   serviceSections,
   sectionRef,
+  stay,
+  stayCount,
+  afterSkiing,
 }) {
   const { t } = useTranslation();
   const mobile = useMediaQuery("(max-width:720px)", { noSsr: true });
@@ -31,7 +35,10 @@ export default function NocheView({
   const count = allBusinesses.length;
   const longName = (name?.length ?? 0) > 14;
   const showFilter = filterActive || groupBusinesses(allBusinesses).length > 6;
-  const meta = [country, count > 0 && t("destination.mountainBusinesses", { count })].filter(Boolean).join(", ");
+  const businessLine = stayCount
+    ? staysLine(t, stayCount, count)
+    : count > 0 && t("destination.mountainBusinesses", { count });
+  const meta = [country, businessLine].filter(Boolean).join(", ");
   const whatToDo = mobile ? t("destination.whatToDoShort") : t("destination.whatToDo", { name });
   const photos = gallery.map((img, index) => (
     <img key={img.url} src={img.url} alt={`${name} ${index + 2}`} loading="lazy" />
@@ -64,14 +71,18 @@ export default function NocheView({
           )}
           <div className={`st-w st-head${longName ? " st-long" : ""}`} style={{ "--len": name?.length }}>
             <div>{heading}</div>
-            {count > 0 && (
-              <a className="st-btn" href="#providers">
-                {t("destination.choose")}
-              </a>
-            )}
+            <HeadActions hasStay={Boolean(stay)}>
+              {count > 0 && (
+                <a className="st-btn" href="#providers">
+                  {t("destination.choose")}
+                </a>
+              )}
+            </HeadActions>
           </div>
         </>
       )}
+
+      {stay}
 
       <section id="providers" ref={sectionRef} className={mobile ? "st-w st-sec stm-what" : "st-w st-sec st-what"}>
         <h2 className="st-t st-h2 st-fit" style={{ "--chars": whatToDo.length }}>
@@ -107,6 +118,8 @@ export default function NocheView({
       </section>
 
       {serviceSections}
+
+      {afterSkiing}
 
       {(gallery.length > 0 || description) &&
         (mobile ? (

@@ -1,0 +1,270 @@
+{
+  "checkedOn": "2026-12-27",
+  "destinations": {
+    "32b885ba-d707-4d04-85bc-ed99ada336d7": {
+      "name": "Las Leñas",
+      "stay": {
+        "bookingSite": "https://laslenas.com/",
+        "items": [
+          {
+            "id": "piscis",
+            "name": {
+              "es": "Hotel Piscis",
+              "en": "Hotel Piscis"
+            },
+            "offers": {
+              "es": "Spa, piscina interior y exterior",
+              "en": "Spa, indoor and outdoor pools"
+            },
+            "capacity": {
+              "es": "90 habitaciones y 8 suites",
+              "en": "90 rooms and 8 suites"
+            },
+            "url": "https://laslenas.com/alojamientos/hotel-piscis/"
+          },
+          {
+            "id": "virgo",
+            "name": {
+              "es": "Hotel Virgo",
+              "en": "Hotel Virgo"
+            },
+            "offers": {
+              "es": "Spa, piscina interior y exterior",
+              "en": "Spa, indoor and outdoor pools"
+            },
+            "capacity": {
+              "es": "97 habitaciones y 3 suites",
+              "en": "97 rooms and 3 suites"
+            },
+            "url": "https://laslenas.com/alojamientos/hotel-virgo/"
+          },
+          {
+            "id": "aries",
+            "name": {
+              "es": "Hotel Aries",
+              "en": "Hotel Aries"
+            },
+            "offers": {
+              "es": "Spa, piscina exterior, kids club",
+              "en": "Spa, outdoor pool, kids club"
+            },
+            "capacity": {
+              "es": "100 habitaciones y 4 suites",
+              "en": "100 rooms and 4 suites"
+            },
+            "url": "https://laslenas.com/alojamientos/hotel-aries/"
+          },
+          {
+            "id": "acuario",
+            "name": {
+              "es": "Hotel Acuario",
+              "en": "Hotel Acuario"
+            },
+            "offers": {
+              "es": "Chico, al pie de las pistas",
+              "en": "Small, at the foot of the slopes"
+            },
+            "capacity": {
+              "es": "40 habitaciones, 2 dúplex y 1 suite",
+              "en": "40 rooms, 2 duplexes and 1 suite"
+            },
+            "url": "https://laslenas.com/alojamientos/acuario/"
+          },
+          {
+            "id": "escorpio",
+            "name": {
+              "es": "Hotel Escorpio",
+              "en": "Hotel Escorpio"
+            },
+            "offers": {
+              "es": "El primer hotel de Las Leñas",
+              "en": "The first hotel in Las Leñas"
+            },
+            "capacity": {
+              "es": "47 habitaciones y 2 departamentos",
+              "en": "47 rooms and 2 apartments"
+            },
+            "url": "https://laslenas.com/alojamientos/hotel-escorpio/"
+          },
+          {
+            "id": "hostel",
+            "name": {
+              "es": "Hostel Las Leñas",
+              "en": "Hostel Las Leñas"
+            },
+            "offers": {
+              "es": "Cocina compartida, lockers",
+              "en": "Shared kitchen, lockers"
+            },
+            "capacity": {
+              "es": "72 camas",
+              "en": "72 beds"
+            },
+            "url": "https://laslenas.com/alojamientos/hotel-hostel/"
+          },
+          {
+            "id": "aparts",
+            "name": {
+              "es": "Departamentos y aparts",
+              "en": "Apartments"
+            },
+            "offers": {
+              "es": "Géminis, Club de la Nieve, Cirrus y más",
+              "en": "Géminis, Club de la Nieve, Cirrus and more"
+            },
+            "capacity": {
+              "es": "Para 2 a 8 personas",
+              "en": "For 2 to 8 people"
+            },
+            "url": "https://laslenas.com/alojamientos/hotel-aparts/"
+          }
+        ],
+        "booking": {
+          "email": "reservas@laslenas.com",
+          "phone": "+54 11 4819-6060",
+          "source": "https://laslenas.com/compra-y-reserva-solo-por-canales-oficiales/",
+          "checkedOn": "2026-12-28"
+        }
+      },
+      "evening": {
+        "photo": "https://snowtrek.s3.us-east-2.amazonaws.com/images/1749939250489-view-night-lenas.jpg",
+        "items": [
+          {
+            "id": "virgo",
+            "title": {
+              "es": "Vinos y sushi",
+              "en": "Wine and sushi"
+            },
+            "offers": {
+              "es": "Wine bar, cava y sushi bar",
+              "en": "Wine bar, cellar and sushi bar"
+            },
+            "place": "Hotel Virgo",
+            "url": "https://laslenas.com/alojamientos/hotel-virgo/"
+          },
+          {
+            "id": "piscis",
+            "title": {
+              "es": "Cena",
+              "en": "Dinner"
+            },
+            "offers": {
+              "es": "La Trattoria y Cuatro Estaciones",
+              "en": "La Trattoria and Cuatro Estaciones"
+            },
+            "place": "Hotel Piscis",
+            "url": "https://laslenas.com/alojamientos/hotel-piscis/"
+          },
+          {
+            "id": "aries",
+            "title": {
+              "es": "Piano y ventanales",
+              "en": "Piano and big windows"
+            },
+            "offers": {
+              "es": "Lobby bar",
+              "en": "Lobby bar"
+            },
+            "place": "Hotel Aries",
+            "url": "https://laslenas.com/alojamientos/hotel-aries/"
+          },
+          {
+            "id": "acuario",
+            "title": {
+              "es": "Una copa",
+              "en": "A drink"
+            },
+            "offers": {
+              "es": "Lobby bar, después de la cena",
+              "en": "Lobby bar, after dinner"
+            },
+            "place": "Hotel Acuario",
+            "url": "https://laslenas.com/alojamientos/acuario/"
+          }
+        ]
+      },
+      "wineRoute": {
+        "zones": [
+          {
+            "id": "san-rafael",
+            "name": "San Rafael",
+            "driveTime": {
+              "es": "2 h 40",
+              "en": "2 h 40 min"
+            },
+            "wineries": [
+              {
+                "name": "Bodegas Bianchi",
+                "offers": {
+                  "es": "Visita, degustación y picadas",
+                  "en": "Tour, tasting and snack boards"
+                },
+                "url": "https://www.bodegasbianchi.com.ar/pages/san-rafael"
+              },
+              {
+                "name": "Algodon Wine Estates",
+                "offers": {
+                  "es": "Degustación y restaurante",
+                  "en": "Tasting and restaurant"
+                },
+                "url": "https://www.algodonwineestates.com/winery/"
+              }
+            ]
+          },
+          {
+            "id": "valle-de-uco",
+            "name": "Valle de Uco",
+            "driveTime": {
+              "es": "desde 3 h 15",
+              "en": "from 3 h 15 min"
+            },
+            "wineries": [
+              {
+                "name": "Zuccardi Valle de Uco",
+                "offers": {
+                  "es": "Visita, degustación y restaurante Piedra Infinita",
+                  "en": "Tour, tasting and Piedra Infinita restaurant"
+                },
+                "url": "https://zuccardiwines.com/es/turismo/"
+              },
+              {
+                "name": "Andeluna",
+                "offers": {
+                  "es": "Degustación y restaurante",
+                  "en": "Tasting and restaurant"
+                },
+                "url": "https://www.andeluna.com.ar/es/"
+              }
+            ]
+          },
+          {
+            "id": "lujan-de-cuyo",
+            "name": "Luján de Cuyo",
+            "driveTime": {
+              "es": "unas 4 h",
+              "en": "about 4 h"
+            },
+            "wineries": [
+              {
+                "name": "Lagarde",
+                "offers": {
+                  "es": "Visita, degustación y restaurante Fogón",
+                  "en": "Tour, tasting and Fogón restaurant"
+                },
+                "url": "https://lagarde.com.ar/visitas-degustaciones/"
+              },
+              {
+                "name": "Catena Zapata",
+                "offers": {
+                  "es": "Degustación y restaurante Angélica",
+                  "en": "Tasting and Angélica restaurant"
+                },
+                "url": "https://www.catenazapata.com"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -32,10 +32,21 @@ const toHref = (raw) => {
   return /^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(url) ? `https://${url}` : null;
 };
 
+// Marks links to the resort so it can see in its statistics that the visit came from Snowtrekk.
+export function withSource(href) {
+  if (!URL.canParse(href)) return href;
+  const url = new URL(href);
+  if (url.hostname.replace(/^www\./, "") !== "laslenas.com") return href;
+  url.searchParams.set("utm_source", "snowtrekk");
+  url.searchParams.set("utm_medium", "referral");
+  url.searchParams.set("utm_campaign", "las-lenas");
+  return url.href;
+}
+
 export function businessLink(business) {
   for (const [field, type] of [["instagram", "Instagram"], ["facebook", "Facebook"], ["website", "website"]]) {
     const href = toHref(business[field]);
-    if (href) return { href, type };
+    if (href) return { href: withSource(href), type };
   }
   return null;
 }
@@ -67,3 +78,9 @@ export function layoutGroups(businesses, storeActivities, { schoolsFirst = false
     ? { groups: groups.filter((group) => group.businesses.length > 1), more: singles }
     : { groups, more: [] };
 }
+
+export const staysLine = (t, stays, businesses) =>
+  t("destination.staysAndBusinesses", {
+    stays: t("destination.placesToStay", { count: stays }),
+    businesses: t("destination.businessCount", { count: businesses }),
+  });
