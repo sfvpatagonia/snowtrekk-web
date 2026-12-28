@@ -264,7 +264,15 @@ a.st-row:hover > span { color: var(--link); text-decoration: underline; }
 .st-actions { display: flex; gap: 12px; }
 .st-btn.st-btn-o { background: none; border: 2px solid var(--tx); color: var(--tx); }
 
+.st-count { margin-top: 12px; font-size: 20px; color: var(--tx2); }
+.st-stay li { display: flex; align-items: center; gap: 16px; }
+.st-stay li > a:first-child { flex: 1; min-width: 0; }
+.st-places a.st-ask { flex: none; min-height: 44px; padding: 9px 16px; border: 2px solid var(--tx); border-radius: 6px; font-size: 16px; font-weight: 600; line-height: 1.25; }
+.st-places a.st-ask:hover { color: var(--link); border-color: var(--link); }
+
 @media (max-width: 720px) {
+  .st-count { margin-top: 5px; font-size: 15px; }
+  .st-places a.st-ask { padding: 11px 12px; font-size: 15px; }
   .st-places, .st-evening, .st-zones { grid-template-columns: 1fr; }
   .st-dest .st-guide > h2 { font-size: 23px; }
   .st-places { column-gap: 0; margin-top: 14px; }

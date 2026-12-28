@@ -118,7 +118,13 @@
             },
             "url": "https://laslenas.com/alojamientos/hotel-aparts/"
           }
-        ]
+        ],
+        "booking": {
+          "email": "reservas@laslenas.com",
+          "phone": "+54 11 4819-6060",
+          "source": "https://laslenas.com/compra-y-reserva-solo-por-canales-oficiales/",
+          "checkedOn": "2026-12-28"
+        }
       },
       "evening": {
         "photo": "https://snowtrek.s3.us-east-2.amazonaws.com/images/1749939250489-view-night-lenas.jpg",

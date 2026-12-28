@@ -12,9 +12,10 @@ import { useTranslation } from "react-i18next";
 import DestinationFilter from "./destination/DestinationFilter";
 import BusinessGroups from "./destination/BusinessGroups";
 import NocheView from "./destination/NocheView";
-import { countryOf, splitLead } from "./destination/groupBusinesses";
+import { countryOf, splitLead, staysLine } from "./destination/groupBusinesses";
 import "./destination/destination.css";
 import { Evening, HeadActions, Stay, WineRoute } from "./destination/GuideSections";
+import { isPlaceholderService } from "./destination/isPlaceholderService";
 import guiaDestino from "../guiaDestino.json";
 import { getDestinationById } from "@/services/destinations";
 
@@ -39,6 +40,7 @@ const DestinationGuide = () => {
   const [ads, setAds] = useState([]);
   const [mostViewed, setMostViewed] = useState([]);
   const [bestScored, setBestScored] = useState(null);
+  const [emptiedTabs, setEmptiedTabs] = useState([]);
 
   // ======================================================
   // Refs para secciones: usamos un object-ref estable
@@ -104,10 +106,17 @@ const DestinationGuide = () => {
         const servicesResult =
           await service.getServicesByDestinationId(destination);
         if (servicesResult.ok) {
-          setServices(servicesResult.body.services ?? []);
-          setAds(servicesResult.body.ads ?? []);
-          setMostViewed(servicesResult.body.mostViewed ?? []);
-          setBestScored(servicesResult.body.bestRated?.[0] ?? null);
+          const emptied = [];
+          const real = (tab, list = []) => {
+            const kept = list.filter((item) => !isPlaceholderService(item));
+            if (list.length && !kept.length) emptied.push(tab);
+            return kept;
+          };
+          setServices(real("services", servicesResult.body.services));
+          setAds(real("recommends", servicesResult.body.ads));
+          setMostViewed(real("trending", servicesResult.body.mostViewed));
+          setBestScored(real("community", servicesResult.body.bestRated)[0] ?? null);
+          setEmptiedTabs(emptied);
         }
       } catch (err) {
         console.error(err);
@@ -303,7 +312,7 @@ const DestinationGuide = () => {
               { id: "community", label: t("destination.tabCommunity") },
               { id: "services", label: t("destination.tabServices") },
               { id: "providers", label: t("destination.tabProviders") },
-            ].map((tab) => (
+            ].filter((tab) => !emptiedTabs.includes(tab.id)).map((tab) => (
               <button
                 key={tab.id}
                 type="button"
@@ -428,6 +437,7 @@ const DestinationGuide = () => {
                   {country && ` / ${t(`countries.${country}`, { defaultValue: country })}`}
                 </p>
                 <h1 className="st-t">{name}</h1>
+                {extra && <p className="st-count">{staysLine(t, extra.stay.items.length, count)}</p>}
               </div>
               <HeadActions hasStay={Boolean(extra)}>
                 {count > 0 && (

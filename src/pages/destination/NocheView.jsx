@@ -5,7 +5,7 @@ import { HeadActions } from "./GuideSections";
 import NocheCards from "./NocheCards";
 import MobileCards from "./MobileCards";
 import { useMediaQuery } from "@mui/material";
-import { groupBusinesses } from "./groupBusinesses";
+import { groupBusinesses, staysLine } from "./groupBusinesses";
 
 // Focal point overrides so the subject of a cover photo stays visible.
 const SKIER_PHOTO = "1749592400573-ski-school-chamonix.jpg";
@@ -36,10 +36,7 @@ export default function NocheView({
   const longName = (name?.length ?? 0) > 14;
   const showFilter = filterActive || groupBusinesses(allBusinesses).length > 6;
   const businessLine = stayCount
-    ? t("destination.staysAndBusinesses", {
-        stays: t("destination.placesToStay", { count: stayCount }),
-        businesses: t("destination.businessCount", { count }),
-      })
+    ? staysLine(t, stayCount, count)
     : count > 0 && t("destination.mountainBusinesses", { count });
   const meta = [country, businessLine].filter(Boolean).join(", ");
   const whatToDo = mobile ? t("destination.whatToDoShort") : t("destination.whatToDo", { name });
