@@ -61,7 +61,11 @@ function Screen({ spanish, night, header = true, children }) {
       <main key={round}>{children}</main>
       <div className="lld-foot">
         <div className="st-w">
-          <span>{(spanish ? i18n.getFixedT("es") : t)("demoLasLenas.footer")}</span>
+          <span>
+            {(spanish ? i18n.getFixedT("es") : t)("demoLasLenas.footer")}
+            <br />
+            {(spanish ? i18n.getFixedT("es") : t)("demoLasLenas.counter")}
+          </span>
           <span>© Snowtrekk</span>
         </div>
       </div>

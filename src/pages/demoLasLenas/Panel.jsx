@@ -1,13 +1,12 @@
-import { useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { EVENTS, FIELDS, FILTERS, LANGS, LEVELS, ORIGINS, findDuplicates, iso, merge, newId, normalizeName, toCsv } from "./logic";
+import { EVENTS, FIELDS, FILTERS, LANGS, LEVELS, ORIGINS, dmy, findDuplicates, followUp, iso, merge, newId, normalizeName, toCsv } from "./logic";
 import useDemo from "./useDemo";
 
 // Panel for the ski area's staff. Spanish only.
 const OPTIONS = { lang: LANGS, level: LEVELS, origin: Object.fromEntries(ORIGINS.map((o) => [o, o])) };
 const show = (client, field) =>
   field === "promo" ? (client.promo ? "Sí" : "No") : (OPTIONS[field]?.[client[field]] ?? client[field]) || "—";
-const date = (value) => value.split("-").reverse().join("/");
 const contact = (c) => c.email || c.phone || "sin contacto";
 
 function Select({ label, value, onChange, options, all }) {
@@ -36,7 +35,7 @@ function Edit({ client, onSave, onCancel }) {
   };
   return (
     <form className="lld-form lld-narrow" onSubmit={submit} noValidate>
-      <h2 className="st-t st-h2">{client.id ? "Editar cliente" : "Nuevo cliente"}</h2>
+      <h2 className="st-t st-h2" tabIndex={-1}>{client.id ? "Editar cliente" : "Nuevo cliente"}</h2>
       {["name", "email", "phone"].map((key) => (
         <label key={key}>
           {FIELDS[key]}
@@ -70,27 +69,14 @@ function File({ client, onEvent, onEdit, onDelete, onBack }) {
   return (
     <div>
       <button type="button" className="st-more-link" onClick={onBack}>← Volver a la lista</button>
-      <h2 className="st-t st-h2 lld-break">{client.name}</h2>
-      <dl className="lld-data">
-        {Object.entries(FIELDS).filter(([key]) => key !== "name").map(([key, label]) => (
-          <div key={key}>
-            <dt>{label}</dt>
-            <dd>{show(client, key)}</dd>
-          </div>
-        ))}
-      </dl>
-      <p className="lld-note">La ubicación solo se ve si la persona la comparte con Track. No forma parte de esta demostración.</p>
-      <div className="lld-row">
-        <button type="button" className="lld-btn" onClick={onEdit}>Editar</button>
-        <button type="button" className="lld-btn" onClick={onDelete}>Borrar</button>
-      </div>
+      <h2 className="st-t st-h2 lld-break" tabIndex={-1}>{client.name}</h2>
       <h3>Seguimiento</h3>
       <ol className="lld-timeline">
         {[...client.events].sort((a, b) => a.date.localeCompare(b.date)).map((event, i) => (
           <li key={i}>
             <time dateTime={event.date}>
-              {date(event.date)}
-              {event.end && event.end !== event.date && ` al ${date(event.end)}`}
+              {dmy(event.date)}
+              {event.end && event.end !== event.date && ` al ${dmy(event.end)}`}
             </time>
             <b>{EVENTS[event.type] ?? event.type}</b>
             {event.note && <span>{event.note}</span>}
@@ -109,6 +95,20 @@ function File({ client, onEvent, onEdit, onDelete, onBack }) {
         </label>
         <button type="submit" className="st-btn">Agregar al seguimiento</button>
       </form>
+      <h3>Datos</h3>
+      <dl className="lld-data">
+        {Object.entries(FIELDS).filter(([key]) => key !== "name").map(([key, label]) => (
+          <div key={key}>
+            <dt>{label}</dt>
+            <dd>{show(client, key)}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="lld-note">La ubicación solo se ve si la persona la comparte con Track. No forma parte de esta demostración.</p>
+      <div className="lld-row">
+        <button type="button" className="lld-btn" onClick={onEdit}>Editar</button>
+        <button type="button" className="lld-btn" onClick={onDelete}>Borrar</button>
+      </div>
     </div>
   );
 }
@@ -167,7 +167,29 @@ export default function Panel() {
       : sort === "level" ? Object.keys(LEVELS).indexOf(a.level) - Object.keys(LEVELS).indexOf(b.level) || a.name.localeCompare(b.name)
       : a.name.localeCompare(b.name),
     );
-  const pairs = findDuplicates(clients);
+  const pairs = useMemo(() => findDuplicates(clients), [clients]);
+
+  // every change of view starts at its heading; back on the list, at the client that was open
+  const root = useRef(null);
+  const shownView = useRef("list:");
+  const openId = useRef(null);
+  useEffect(() => {
+    const key = `${view.name}:${view.id ?? ""}`;
+    if (key === shownView.current) return;
+    shownView.current = key;
+    if (view.id) openId.current = view.id;
+    let target;
+    if (view.name === "list") {
+      target = openId.current && root.current.querySelector(`[data-id="${CSS.escape(openId.current)}"]`);
+      openId.current = null;
+    }
+    if (target) target.scrollIntoView({ block: "center", behavior: "instant" });
+    else {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      target = root.current.querySelector(view.name === "list" ? "h1" : "h2");
+    }
+    target?.focus({ preventScroll: true });
+  }, [view]);
   const client = clients.find((c) => c.id === view.id);
   const list = () => setView({ name: "list" });
   const change = (id, fn) => update((all) => all.map((c) => (c.id === id ? fn(c) : c)));
@@ -219,7 +241,7 @@ export default function Panel() {
     body = (
       <div>
         <button type="button" className="st-more-link" onClick={list}>← Volver a la lista</button>
-        <h2 className="st-t st-h2">Posibles repetidos</h2>
+        <h2 className="st-t st-h2" tabIndex={-1}>Posibles repetidos</h2>
         {pairs.length === 0 && <p>No quedan repetidos.</p>}
         <ul className="lld-cards">
           {pairs.map((pair) => (
@@ -236,7 +258,7 @@ export default function Panel() {
     body = (
       <div>
         <button type="button" className="st-more-link" onClick={list}>← Volver a la lista</button>
-        <h2 className="st-t st-h2">Contactar por una promoción</h2>
+        <h2 className="st-t st-h2" tabIndex={-1}>Contactar por una promoción</h2>
         {view.done !== undefined && <p role="status">Se anotó el contacto en {view.done} fichas. No se envió nada.</p>}
         <p>
           De los {shown.length} clientes de la lista, {accepted.length} aceptaron promociones. Los demás no aparecen.
@@ -284,10 +306,11 @@ export default function Panel() {
         <ul className="lld-list">
           {shown.map((c) => (
             <li key={c.id}>
-              <button type="button" onClick={() => setView({ name: "file", id: c.id })}>
+              <button type="button" data-id={c.id} onClick={() => setView({ name: "file", id: c.id })}>
                 <b className="lld-break">{c.name}</b>
                 <span className="lld-break">{contact(c)}</span>
                 <span>{LEVELS[c.level]} · {LANGS[c.lang]} · {c.origin}</span>
+                <span className="lld-next">{followUp(c, today)}</span>
               </button>
             </li>
           ))}
@@ -296,8 +319,8 @@ export default function Panel() {
     );
 
   return (
-    <div className="st-w lld-panel">
-      <h1 className="st-t">Clientes</h1>
+    <div className="st-w lld-panel" ref={root}>
+      <h1 className="st-t" tabIndex={-1}>Clientes</h1>
       {deleted && (
         <p className="lld-undo" role="status">
           <span className="lld-break">Se borró a {deleted.name}.</span>

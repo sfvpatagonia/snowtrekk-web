@@ -51,19 +51,36 @@ export const normalizeName = (name) =>
 const email = (c) => (c.email ?? "").trim().toLowerCase();
 const phone = (c) => (c.phone ?? "").replace(/\D/g, "");
 
-export function findDuplicates(clients) {
+export function findDuplicates(clients, limit = 200) {
+  const keys = clients.map((c) => [email(c), phone(c), normalizeName(c.name)]);
   const pairs = [];
-  clients.forEach((a, i) =>
-    clients.slice(i + 1).forEach((b) => {
-      const why = [
-        email(a) && email(a) === email(b) && "mismo correo",
-        phone(a).length >= 6 && phone(a) === phone(b) && "mismo teléfono",
-        normalizeName(a.name) === normalizeName(b.name) && "mismo nombre",
-      ].filter(Boolean);
-      if (why.length) pairs.push({ a, b, why });
-    }),
-  );
+  // ponytail: compares every pair and stops at `limit`; group by key if a registry ever gets much bigger
+  for (let i = 0; i < clients.length && pairs.length < limit; i++)
+    for (let j = i + 1; j < clients.length && pairs.length < limit; j++) {
+      const [mail, tel, name] = keys[i];
+      const [mail2, tel2, name2] = keys[j];
+      const sameMail = mail !== "" && mail === mail2;
+      const sameTel = tel.length >= 6 && tel === tel2;
+      if (!sameMail && !sameTel && name !== name2) continue;
+      const why = [sameMail && "mismo correo", sameTel && "mismo teléfono", name === name2 && "mismo nombre"].filter(Boolean);
+      pairs.push({ a: clients[i], b: clients[j], why });
+    }
   return pairs;
+}
+
+export const dmy = (value) => value.split("-").reverse().join("/");
+
+// What the list shows for a client: the next planned visit or, without one, the latest thing that happened.
+export function followUp({ events }, today) {
+  const now = iso(today);
+  const sorted = [...events].sort((a, b) => a.date.localeCompare(b.date));
+  const next = sorted.find((e) => e.type === "planned" && e.date > now);
+  if (next) return `Próxima visita: ${dmy(next.date)}`;
+  const here = sorted.findLast((e) => e.type === "planned" && e.date <= now && (e.end || e.date) >= now);
+  if (here) return `Está ahora, hasta el ${dmy(here.end || here.date)}`;
+  // a plan whose dates passed is not something that happened
+  const last = sorted.findLast((e) => e.type !== "planned" && e.date <= now);
+  return last ? `${EVENTS[last.type]}: ${dmy(last.date)}` : "";
 }
 
 export const FIELDS = { name: "Nombre", email: "Correo", phone: "Teléfono", lang: "Idioma", level: "Nivel", origin: "Origen", promo: "Acepta promociones" };
@@ -100,6 +117,18 @@ export function seedClients(today) {
     if (i % 5 === 2) events.push(july(season - 1), { ...july(season), type: "returned" });
     if (i % 5 === 3) events.push(july(season - 1), { type: "contacted", date: `${season}-04-10`, note: "Aviso de apertura" });
     if (i % 5 === 4) events.push(july(season));
+    // six clients with a full story, so the follow-up can be seen
+    if (i % 5 === 0 && i < 30) {
+      const next = events.pop();
+      events[0].note = "Dejó sus datos para recibir novedades";
+      events.push(
+        { ...july(season - 1), type: "planned", note: "Pidió fechas para julio" },
+        { ...july(season - 1), note: "Primera semana en el centro" },
+        { type: "contacted", date: `${season}-04-10`, note: "Aviso de apertura de temporada" },
+        { ...july(season), type: "returned", note: "Volvió con su familia" },
+        { ...next, note: "Confirmó las fechas por correo" },
+      );
+    }
     return {
       id: `seed-${i + 1}`,
       name,
@@ -144,20 +173,31 @@ export function seedMountain(today) {
   return { slopes, hazards: [], log };
 }
 
+// Stored data can be edited by hand: anything with an unexpected shape is replaced by the sample data.
 const isObject = (value) => Boolean(value) && typeof value === "object";
+const strings = (object, keys) => keys.every((k) => typeof object[k] === "string");
+const oneOf = (object, value) => typeof value === "string" && Object.hasOwn(object, value);
+const optional = (value) => value === undefined || typeof value === "string";
+const isDate = (value) => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value);
+
+const validEvent = (e) => isObject(e) && oneOf(EVENTS, e.type) && isDate(e.date) && (e.end === undefined || e.end === "" || isDate(e.end)) && optional(e.note);
+const validClient = (c) =>
+  isObject(c) && strings(c, ["id", "name", "email", "phone", "origin"]) && oneOf(LANGS, c.lang) && oneOf(LEVELS, c.level) &&
+  typeof c.promo === "boolean" && Array.isArray(c.events) && c.events.every(validEvent);
 
 export const STORES = {
   clients: {
     seed: seedClients,
-    valid: (data) =>
-      Array.isArray(data) &&
-      data.every((c) => isObject(c) && typeof c.id === "string" && typeof c.name === "string" && Array.isArray(c.events) && c.events.every((e) => isObject(e) && typeof e.date === "string")),
+    valid: (data) => Array.isArray(data) && data.every(validClient),
   },
   mountain: {
     seed: seedMountain,
     valid: (data) =>
       isObject(data) && ["slopes", "hazards", "log"].every((k) => Array.isArray(data[k]) && data[k].every(isObject)) &&
-      data.slopes.length === SLOPE_NAMES.length && data.slopes.every((s) => typeof s.name === "string" && Number.isFinite(s.changedAt)),
+      data.slopes.length === SLOPE_NAMES.length &&
+      data.slopes.every((s) => strings(s, ["id", "name", "machine"]) && typeof s.open === "boolean" && oneOf(WORK, s.work) && Number.isFinite(s.changedAt)) &&
+      data.hazards.every((h) => strings(h, ["id", "slopeId", "type", "note", "machine"]) && Number.isFinite(h.at)) &&
+      data.log.every((e) => strings(e, ["slopeId", "machine", "what"]) && (oneOf(WORK, e.what) || e.what === "open" || e.what === "closed") && Number.isFinite(e.at)),
   },
 };
 
