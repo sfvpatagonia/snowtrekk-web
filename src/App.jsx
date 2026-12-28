@@ -4,7 +4,7 @@ import "./App.css";
 import ActivityGuide from "./pages/ActivityGuide";
 import DestinationGuide from "./pages/DestinationGuide";
 import { useSelector } from "react-redux";
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import Service from "./pages/service/Service";
 import Admin from "./pages/admin/Admin";
 import RegionGuide from "./pages/RegionGuide";
@@ -57,6 +57,9 @@ function HiddenOnOpening({ children }) {
   return useLocation().pathname === "/" ? null : children;
 }
 
+// Las Leñas demo: its own chunk, not linked from the site.
+const LasLenasDemo = lazy(() => import("./pages/demoLasLenas/Demo"));
+
 function App() {
   const darkMode = useSelector((state) => state.theme.darkMode);
 
@@ -95,6 +98,7 @@ function App() {
           <ConsentPreferencesModal />
         </HiddenOnOpening>
         <Routes>
+          <Route path="/laslenas/*" element={<Suspense fallback={null}><LasLenasDemo /></Suspense>} />
           <Route element={<AdminRoute />}>
             <Route path="/admin" Component={Admin} />
           </Route>
