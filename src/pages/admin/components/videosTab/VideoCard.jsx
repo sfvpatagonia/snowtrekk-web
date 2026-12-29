@@ -115,10 +115,10 @@ export default function VideoCard({ video, destination, position, visibleCount, 
             <>
               {/* aria-disabled keeps the keyboard focus on the button */}
               <button type="button" className="button text-xs aria-disabled:opacity-40" aria-disabled={position === 1} onClick={() => position > 1 && onMove(video.id, -1)}>
-                Subir
+                Mover antes
               </button>
               <button type="button" className="button text-xs aria-disabled:opacity-40" aria-disabled={position === visibleCount} onClick={() => position < visibleCount && onMove(video.id, 1)}>
-                Bajar
+                Mover después
               </button>
             </>
           )}
