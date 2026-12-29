@@ -1,3 +1,5 @@
+import { withSource } from "./guideData";
+
 const GROUPS = [
   ["rental", "Ski Rental", ["Ski Rental", "Snowboard Rental", "Nordic Rental", "Rental Gear", "Ski Clothing Rental", "Clothing Rental", "Snow Shop", "Sports Shop", "Shop Sports", "Mountain Shop", "Snowboard Shop", "Clothing Shop", "Ski Snow Store"]],
   ["school", "Ski School", ["Ski-Snowboard Schools", "Ski School", "Snowboard School", "Nordic Ski School", "Snow Sports School", "Ski Instructor", "Ski-Snowboard Instructor", "Ski-Snowboard Academy"]],
@@ -31,17 +33,6 @@ const toHref = (raw) => {
   if (/^https?:\/\//i.test(url)) return url;
   return /^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(url) ? `https://${url}` : null;
 };
-
-// Marks links to the resort so it can see in its statistics that the visit came from Snowtrekk.
-export function withSource(href) {
-  if (!URL.canParse(href)) return href;
-  const url = new URL(href);
-  if (url.hostname.replace(/^www\./, "") !== "laslenas.com") return href;
-  url.searchParams.set("utm_source", "snowtrekk");
-  url.searchParams.set("utm_medium", "referral");
-  url.searchParams.set("utm_campaign", "las-lenas");
-  return url.href;
-}
 
 export function businessLink(business) {
   for (const [field, type] of [["instagram", "Instagram"], ["facebook", "Facebook"], ["website", "website"]]) {

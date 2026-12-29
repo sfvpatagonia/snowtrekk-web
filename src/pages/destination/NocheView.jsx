@@ -24,9 +24,12 @@ export default function NocheView({
   clearFilter,
   serviceSections,
   sectionRef,
-  stay,
+  before,
   stayCount,
-  afterSkiing,
+  after,
+  actions,
+  caption,
+  coverPosition,
 }) {
   const { t } = useTranslation();
   const mobile = useMediaQuery("(max-width:720px)", { noSsr: true });
@@ -35,10 +38,15 @@ export default function NocheView({
   const count = allBusinesses.length;
   const longName = (name?.length ?? 0) > 14;
   const showFilter = filterActive || groupBusinesses(allBusinesses).length > 6;
-  const businessLine = stayCount
+  let businessLine = stayCount
     ? staysLine(t, stayCount, count)
     : count > 0 && t("destination.mountainBusinesses", { count });
-  const meta = [country, businessLine].filter(Boolean).join(", ");
+  // with buttons of its own in the head, the count is the way to the businesses
+  const linked = !stayCount && actions.length > 0 && Boolean(businessLine);
+  if (linked) businessLine = <a href="#providers">{businessLine}</a>;
+  // one string when there is no link: split text nodes render a pixel differently
+  const meta = linked ? [country && `${country}, `, businessLine] : [country, businessLine].filter(Boolean).join(", ");
+  const coverStyle = coverPosition ? { objectPosition: coverPosition } : undefined;
   const whatToDo = mobile ? t("destination.whatToDoShort") : t("destination.whatToDo", { name });
   const photos = gallery.map((img, index) => (
     <img key={img.url} src={img.url} alt={`${name} ${index + 2}`} loading="lazy" />
@@ -47,7 +55,7 @@ export default function NocheView({
   const heading = (
     <>
       <h1 className="st-t">{name}</h1>
-      {meta && <p className="st-meta">{meta}</p>}
+      {(country || businessLine) && <p className="st-meta">{meta}</p>}
     </>
   );
 
@@ -58,20 +66,21 @@ export default function NocheView({
           <div className="st-w stm-head">{heading}</div>
           {cover && (
             <div className={isSkier ? "stm-photo stm-skier" : "stm-photo"}>
-              <img src={cover.url} alt={name} />
+              <img style={coverStyle} src={cover.url} alt={name} />
             </div>
           )}
+          {cover && caption && <p className="st-w st-caption">{caption}</p>}
         </>
       ) : (
         <>
           {cover && (
-            <div className="st-top">
-              <img className={isSkier ? "st-skier" : undefined} src={cover.url} alt={name} />
+            <div className={caption ? "st-top st-captioned" : "st-top"}>
+              <img className={isSkier ? "st-skier" : undefined} style={coverStyle} src={cover.url} alt={name} />
             </div>
           )}
-          <div className={`st-w st-head${longName ? " st-long" : ""}`} style={{ "--len": name?.length }}>
+          <div className={`st-w st-head${longName ? " st-long" : ""}${actions.length ? " st-acted" : ""}`} style={{ "--len": name?.length }}>
             <div>{heading}</div>
-            <HeadActions hasStay={Boolean(stay)}>
+            <HeadActions actions={actions} hasStay={Boolean(stayCount)}>
               {count > 0 && (
                 <a className="st-btn" href="#providers">
                   {t("destination.choose")}
@@ -79,10 +88,11 @@ export default function NocheView({
               )}
             </HeadActions>
           </div>
+          {cover && caption && <p className="st-w st-caption">{caption}</p>}
         </>
       )}
 
-      {stay}
+      {before}
 
       <section id="providers" ref={sectionRef} className={mobile ? "st-w st-sec stm-what" : "st-w st-sec st-what"}>
         <h2 className="st-t st-h2 st-fit" style={{ "--chars": whatToDo.length }}>
@@ -119,7 +129,7 @@ export default function NocheView({
 
       {serviceSections}
 
-      {afterSkiing}
+      {after}
 
       {(gallery.length > 0 || description) &&
         (mobile ? (

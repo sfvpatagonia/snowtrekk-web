@@ -1,9 +1,10 @@
 import { useTranslation } from "react-i18next";
-import { withSource } from "./groupBusinesses";
+import { withSource } from "./guideData";
+import useText from "./guideText";
 
-// Lodging, evening and wine route of a destination; the data comes from guiaDestino.json.
+// Head buttons, lodging and evening of a destination; the data comes from guiaDestino.json.
 
-function ExternalLink({ href, children }) {
+export function ExternalLink({ href, children }) {
   const { t } = useTranslation();
   const site = new URL(href).hostname.replace(/^www\./, "");
   return (
@@ -14,16 +15,11 @@ function ExternalLink({ href, children }) {
   );
 }
 
-const useText = () => {
-  const { i18n } = useTranslation();
-  return (value) => value[i18n.resolvedLanguage] ?? value.en;
-};
-
-function Head({ id, title, sub }) {
+export function Head({ id, title, sub }) {
   return (
     <>
       <h2 id={`${id}-title`} className="st-t st-h2">{title}</h2>
-      <p className="st-sub">{sub}</p>
+      {sub && <p className="st-sub">{sub}</p>}
     </>
   );
 }
@@ -51,9 +47,20 @@ function AskToBook({ name, place, email }) {
   );
 }
 
-// Destinations without a guide keep their single button, untouched.
-export function HeadActions({ hasStay, children }) {
+// Buttons from the data replace the usual ones (`children` plus "choose where to sleep").
+export function HeadActions({ actions, hasStay, children }) {
   const { t } = useTranslation();
+  const text = useText();
+  if (actions.length)
+    return (
+      <div className="st-actions st-own">
+        {actions.map((action, index) => (
+          <a key={action.to} className={index ? "st-btn st-btn-o" : "st-btn"} href={`#${action.to}`}>
+            {text(action.label)}
+          </a>
+        ))}
+      </div>
+    );
   if (!hasStay) return children;
   return (
     <div className="st-actions">
@@ -68,23 +75,27 @@ export function HeadActions({ hasStay, children }) {
 export function Stay({ name, stay }) {
   const { t } = useTranslation();
   const text = useText();
+  const { booking } = stay;
   return (
     <section id="dormir" className="st-w st-sec st-guide" aria-labelledby="dormir-title">
-      <Head id="dormir" title={t("destination.stayTitle")} sub={t("destination.staySub", { name })} />
+      <Head id="dormir" title={t("destination.stayTitle")} sub={text(stay.subtitle)} />
       <ul className="st-places st-stay">
         {stay.items.map((item) => (
           <li key={item.id}>
             <ExternalLink href={item.url}>
               <b>{text(item.name)}</b> <span>{text(item.offers)}</span> <span className="st-strong">{text(item.capacity)}</span>
             </ExternalLink>
-            <AskToBook name={name} place={text(item.name)} email={stay.booking.email} />
+            {booking && <AskToBook name={name} place={text(item.name)} email={booking.email} />}
           </li>
         ))}
       </ul>
-      <p className="st-note">
-        {t("destination.stayNote", { name })} <a href={`mailto:${stay.booking.email}`}>{stay.booking.email}</a>{" "}
-        {t("destination.or")} <a href={`tel:${stay.booking.phone.replace(/[^+\d]/g, "")}`}>{stay.booking.phone}</a>
-      </p>
+      {booking && (
+        <p className="st-note">
+          {text(stay.note)} <a href={`mailto:${booking.email}`}>{booking.email}</a> {t("destination.or")}{" "}
+          <a href={`tel:${booking.phone.replace(/[^+\d]/g, "")}`}>{booking.phone}</a>
+        </p>
+      )}
+      {!booking && stay.note && <p className="st-note">{text(stay.note)}</p>}
     </section>
   );
 }
@@ -94,9 +105,9 @@ export function Evening({ name, evening }) {
   const text = useText();
   return (
     <section id="noche" className="st-w st-sec st-guide" aria-labelledby="noche-title">
-      <Head id="noche" title={t("destination.eveningTitle")} sub={t("destination.eveningSub", { name })} />
-      <div className="st-evening">
-        <img src={evening.photo} alt={t("destination.eveningPhoto", { name })} loading="lazy" />
+      <Head id="noche" title={t("destination.eveningTitle")} sub={text(evening.subtitle)} />
+      <div className={evening.photo ? "st-evening" : "st-evening st-nophoto"}>
+        {evening.photo && <img src={evening.photo} alt={t("destination.eveningPhoto", { name })} loading="lazy" />}
         <ul className="st-places">
           {evening.items.map((item) => (
             <li key={item.id}>
@@ -108,36 +119,5 @@ export function Evening({ name, evening }) {
         </ul>
       </div>
     </section>
-  );
-}
-
-export function WineRoute({ name, wineRoute }) {
-  const { t } = useTranslation();
-  const text = useText();
-  return (
-    <div className="st-wine">
-      <section id="vino" className="st-w st-sec st-guide" aria-labelledby="vino-title">
-        <Head id="vino" title={t("destination.wineTitle")} sub={t("destination.wineSub")} />
-        <ul className="st-zones">
-          {wineRoute.zones.map((zone) => (
-            <li key={zone.id}>
-              <h3>
-                {zone.name} <span>{text(zone.driveTime)}</span>
-              </h3>
-              <ul>
-                {zone.wineries.map((winery) => (
-                  <li key={winery.name}>
-                    <ExternalLink href={winery.url}>
-                      <b>{winery.name}</b> <span>{text(winery.offers)}</span>
-                    </ExternalLink>
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ul>
-        <p className="st-note">{t("destination.wineNote", { name })}</p>
-      </section>
-    </div>
   );
 }
