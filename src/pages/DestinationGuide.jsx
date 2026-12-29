@@ -14,6 +14,10 @@ import BusinessGroups from "./destination/BusinessGroups";
 import NocheView from "./destination/NocheView";
 import { countryOf, joinActivities, splitLead, staysLine } from "./destination/groupBusinesses";
 import "./destination/destination.css";
+import { useMediaQuery } from "@mui/material";
+import HeroVideo from "./destination/HeroVideo";
+import VideoHead from "./destination/VideoHead";
+import useDestinationVideo from "./destination/useDestinationVideo";
 import { Evening, HeadActions, Stay } from "./destination/GuideSections";
 import GuideExtras from "./destination/GuideExtras";
 import { readGuide } from "./destination/guideData";
@@ -33,6 +37,8 @@ const DestinationGuide = () => {
   const storeActivities = useSelector((state) => state.activities.activities);
   const { t } = useTranslation();
   const text = useText();
+  const mobile = useMediaQuery("(max-width:720px)", { noSsr: true });
+  const [video, dropVideo] = useDestinationVideo(destination);
 
   const [currentDestination, setCurrentDestination] = useState(null);
   const [clientLeads, setClientLeads] = useState([]);
@@ -306,6 +312,50 @@ const DestinationGuide = () => {
   const longName = (name?.length ?? 0) > 14;
   const sidePhoto = Boolean(description) && gallery.length === 1;
 
+  const countryName = country && t(`countries.${country}`, { defaultValue: country });
+  const hero = cover && video;
+  // a vertical video stands beside the head, which then takes the first sentence with it
+  const beside = Boolean(hero) && !mobile && hero.vertical;
+  const aboutLead = beside ? null : lead;
+  const media = hero && (
+    <HeroVideo
+      key={hero.url}
+      url={hero.url}
+      photo={cover.url}
+      name={name}
+      position={coverPosition && { objectPosition: coverPosition }}
+      className={
+        mobile ? `st-video-m${hero.vertical ? " st-tall" : ""}` : beside ? "st-video-tall" : darkMode ? "st-video-top" : "st-video-hero"
+      }
+      caption={text(caption)}
+      captionClass={beside ? "st-caption" : "st-w st-caption"}
+      onFail={dropVideo}
+    />
+  );
+  const videoHead = hero && (
+    <VideoHead
+      className={mobile ? "st-w st-head st-videohead" : "st-split-text"}
+      crumb={!mobile && `${t("destination.crumb")}${countryName ? ` / ${countryName}` : ""}`}
+      name={name}
+      meta={{ country: countryName, stayCount: stayData?.count, count, actions }}
+      first={!mobile && lead}
+      actions={actions}
+      hasStay={Boolean(stayData)}
+    >
+      {count > 0 && (
+        <a className="st-btn" href="#providers">
+          {darkMode ? t("destination.choose") : t("destination.seeBusinesses", { count })}
+        </a>
+      )}
+    </VideoHead>
+  );
+  const split = beside && (
+    <div className="st-w st-split">
+      {videoHead}
+      {media}
+    </div>
+  );
+
   const filter = (
     <DestinationFilter
       activities={activities}
@@ -424,10 +474,12 @@ const DestinationGuide = () => {
         {darkMode ? (
           <NocheView
             name={name}
-            country={country && t(`countries.${country}`, { defaultValue: country })}
+            country={countryName}
+            media={media}
+            split={split}
             cover={cover}
             gallery={gallery}
-            description={description}
+            description={beside && lead ? rest : description}
             allBusinesses={clientLeads}
             businesses={filteredClientLeads}
             storeActivities={storeActivities}
@@ -445,46 +497,58 @@ const DestinationGuide = () => {
           />
         ) : (
           <>
-            <div
-              className={`st-w st-head${longName ? " st-long" : ""}${actions.length ? " st-acted" : ""}`}
-              style={{ "--len": name?.length }}
-            >
-              <div>
-                <p className="st-crumb">
-                  {t("destination.crumb")}
-                  {country && ` / ${t(`countries.${country}`, { defaultValue: country })}`}
-                </p>
-                <h1 className="st-t">{name}</h1>
-                {stayData && <p className="st-count">{staysLine(t, stayData.count, count)}</p>}
-                {/* the buttons of the data take the place of "see the businesses" */}
-                {!stayData && actions.length > 0 && count > 0 && (
-                  <p className="st-count">
-                    <a href="#providers">{t("destination.businessCount", { count })}</a>
-                  </p>
+            {split || (
+              <>
+                {hero && mobile ? (
+                  videoHead
+                ) : (
+                  <div
+                    className={`st-w st-head${longName ? " st-long" : ""}${actions.length ? " st-acted" : ""}`}
+                    style={{ "--len": name?.length }}
+                  >
+                    <div>
+                      <p className="st-crumb">
+                        {t("destination.crumb")}
+                        {country && ` / ${t(`countries.${country}`, { defaultValue: country })}`}
+                      </p>
+                      <h1 className="st-t">{name}</h1>
+                      {stayData && <p className="st-count">{staysLine(t, stayData.count, count)}</p>}
+                      {/* the buttons of the data take the place of "see the businesses" */}
+                      {!stayData && actions.length > 0 && count > 0 && (
+                        <p className="st-count">
+                          <a href="#providers">{t("destination.businessCount", { count })}</a>
+                        </p>
+                      )}
+                    </div>
+                    <HeadActions actions={actions} hasStay={Boolean(stayData)}>
+                      {count > 0 && (
+                        <a className="st-btn" href="#providers">
+                          {t("destination.seeBusinesses", { count })}
+                        </a>
+                      )}
+                    </HeadActions>
+                  </div>
                 )}
-              </div>
-              <HeadActions actions={actions} hasStay={Boolean(stayData)}>
-                {count > 0 && (
-                  <a className="st-btn" href="#providers">
-                    {t("destination.seeBusinesses", { count })}
-                  </a>
-                )}
-              </HeadActions>
-            </div>
 
-            {cover && (
-              <img
-                className={caption ? "st-hero st-captioned" : "st-hero"}
-                style={coverPosition && { objectPosition: coverPosition }}
-                src={cover.url}
-                alt={name}
-              />
+                {media || (
+                  <>
+                  {cover && (
+                    <img
+                      className={caption ? "st-hero st-captioned" : "st-hero"}
+                      style={coverPosition && { objectPosition: coverPosition }}
+                      src={cover.url}
+                      alt={name}
+                    />
+                  )}
+                  {cover && caption && <p className="st-w st-caption">{text(caption)}</p>}
+                  </>
+                )}
+              </>
             )}
-            {cover && caption && <p className="st-w st-caption">{text(caption)}</p>}
 
-            {description && (
-              <section className={`st-w st-about${sidePhoto ? ` st-side${lead && rest ? " st-three" : ""}` : ""}`}>
-                {lead && <p className="st-t st-lead">{lead}</p>}
+            {(aboutLead || rest || sidePhoto) && (
+              <section className={`st-w st-about${sidePhoto ? ` st-side${aboutLead && rest ? " st-three" : ""}` : ""}`}>
+                {aboutLead && <p className="st-t st-lead">{aboutLead}</p>}
                 {rest && <p className="st-rest">{rest}</p>}
                 {sidePhoto && <img src={gallery[0].url} alt={`${name} 2`} />}
               </section>

@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import { withSource } from "./guideData";
 import useText from "./guideText";
+import { staysLine } from "./groupBusinesses";
 
 // Head buttons, lodging and evening of a destination; the data comes from guiaDestino.json.
 
@@ -73,6 +74,18 @@ const linked = (note) =>
       part
     ),
   );
+
+// "Country, what there is to sleep in and do". With buttons of its own in the head,
+// the count is the way to the businesses.
+export function HeadMeta({ country, stayCount, count, actions }) {
+  const { t } = useTranslation();
+  let line = stayCount ? staysLine(t, stayCount, count) : count > 0 && t("destination.mountainBusinesses", { count });
+  if (!country && !line) return null;
+  const linked = !stayCount && actions.length > 0 && Boolean(line);
+  if (linked) line = <a href="#providers">{line}</a>;
+  // one string when there is no link: split text nodes render a pixel differently
+  return <p className="st-meta">{linked ? [country && `${country}, `, line] : [country, line].filter(Boolean).join(", ")}</p>;
+}
 
 // Buttons from the data replace the usual ones (`children` plus "choose where to sleep").
 export function HeadActions({ actions, hasStay, children }) {
