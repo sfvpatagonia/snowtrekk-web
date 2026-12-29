@@ -3,6 +3,7 @@
   "destinations": {
     "32b885ba-d707-4d04-85bc-ed99ada336d7": {
       "name": "Las Leñas",
+      "descriptionEs": "Las Leñas es uno de los centros de ski y snowboard más importantes de la Argentina y de América. Está en el valle del mismo nombre, en el sur de la provincia de Mendoza, al noroeste del departamento de Malargüe y dentro de la cordillera de los Andes. Por tierra se llega desde Buenos Aires por la RN 188, desde Córdoba y Rosario por la RN 40, y desde Mendoza por la ruta provincial 222.\nPor avión, por el Aeropuerto Internacional de Malargüe y el Aeropuerto Nacional de San Rafael.",
       "outbound": {
         "host": "laslenas.com",
         "campaign": "las-lenas"
@@ -328,6 +329,7 @@
     },
     "e3c5e18f-ad71-491a-9123-1cd0b2e498b8": {
       "name": "Mendoza",
+      "descriptionEs": "La ciudad de Mendoza está en el oeste de la Argentina y es la capital de la provincia del mismo nombre. Se encuentra en la llanura, al este de la cordillera de los Andes, y es una de las ciudades más importantes del país. De acá sale la mayoría de los servicios turísticos hacia distintos puntos de la provincia, sobre todo a la montaña y a las bodegas. Tiene una oferta hotelera amplia, desde hostels hasta hoteles de cinco estrellas. También se celebra acá la Fiesta Nacional de la Vendimia, la fiesta anual de la cosecha de la uva para hacer vino.",
       "coverPosition": "50% 25%",
       "coverCaption": {
         "es": "El Aconcagua, a 185 km de la ciudad de Mendoza. En la misma ruta está el Puente del Inca, que en invierno se visita si el clima lo permite.",

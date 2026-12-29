@@ -24,6 +24,7 @@ export function readGuide(id) {
     extrasFirst: guide.extrasFirst,
     caption: guide.coverCaption,
     coverPosition: guide.coverPosition,
+    descriptionEs: guide.descriptionEs,
   };
 }
 

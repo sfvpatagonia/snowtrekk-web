@@ -33,6 +33,7 @@ const unique = (list, path) => {
 for (const [id, guide] of Object.entries(destinations)) {
   const at = guide.name ?? id;
   walk(guide, at);
+  if ("descriptionEs" in guide && !guide.descriptionEs?.trim?.()) errors.push(`${at}: descriptionEs must be a non-empty string`);
   const extras = guide.extras ?? [];
   const sections = [guide.stay && { id: "dormir" }, guide.evening && { id: "noche" }, ...extras, { id: "providers" }].filter(Boolean);
   // ids are unique among the sections of the page and inside each list

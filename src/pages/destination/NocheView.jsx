@@ -63,7 +63,10 @@ export default function NocheView({
     <>
       {mobile ? (
         <>
-          <div className="st-w stm-head">{heading}</div>
+          <div className="st-w stm-head">
+            {heading}
+            {actions.length > 0 && <HeadActions actions={actions} />}
+          </div>
           {cover && (
             <div className={isSkier ? "stm-photo stm-skier" : "stm-photo"}>
               <img style={coverStyle} src={cover.url} alt={name} />

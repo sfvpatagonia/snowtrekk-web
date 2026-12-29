@@ -12,7 +12,7 @@ import { useTranslation } from "react-i18next";
 import DestinationFilter from "./destination/DestinationFilter";
 import BusinessGroups from "./destination/BusinessGroups";
 import NocheView from "./destination/NocheView";
-import { countryOf, splitLead, staysLine } from "./destination/groupBusinesses";
+import { countryOf, joinActivities, splitLead, staysLine } from "./destination/groupBusinesses";
 import "./destination/destination.css";
 import { Evening, HeadActions, Stay } from "./destination/GuideSections";
 import GuideExtras from "./destination/GuideExtras";
@@ -61,6 +61,8 @@ const DestinationGuide = () => {
   };
 
   const [activeTab, setActiveTab] = useState("recommends");
+  // ids of activities that were joined into another one
+  const joinedIds = useRef(new Map());
 
   useEffect(() => {
     getDestinationById(destination)
@@ -96,11 +98,13 @@ const DestinationGuide = () => {
           // name for this page, kept for the rest of the component/its
           // children (ClientLeadCard etc. still read `clientLeads`/
           // `clientActivities`/`clientDestinations`, aliased by the backend).
-          setClientLeads(result.body.brands ?? []);
+          const joined = joinActivities(result.body.brands ?? [], result.body.activities ?? []);
+          joinedIds.current = joined.ids;
+          setClientLeads(joined.businesses);
           // "Activities Provided" dropdown reads alphabetically — the backend
           // sorts this list by usage count, not name, for other consumers.
           setActivities(
-            [...(result.body.activities ?? [])].sort((a, b) =>
+            joined.activities.sort((a, b) =>
               ACTIVITY_NAME_COLLATOR.compare(a.name ?? "", b.name ?? ""),
             ),
           );
@@ -265,7 +269,7 @@ const DestinationGuide = () => {
     const id = guide.selectedActivity;
     if (loading || !id || appliedActivity.current === id) return;
     appliedActivity.current = id;
-    handleActivitySelection(id);
+    handleActivitySelection(joinedIds.current.get(id) ?? id);
   }, [loading, guide.selectedActivity]);
 
   // Sections exist only after the data arrives, so the browser cannot jump to them itself.
@@ -278,7 +282,7 @@ const DestinationGuide = () => {
 
   const name = currentDestination?.name;
   const country = countryOf(currentDestination);
-  const { stay: stayData, evening, extras, actions, extrasFirst, caption, coverPosition } = readGuide(destination);
+  const { stay: stayData, evening, extras, actions, extrasFirst, caption, coverPosition, descriptionEs } = readGuide(destination);
   // the evening photo is shown once, in its own section
   const [cover, ...gallery] = (currentDestination?.Images ?? []).filter((img) => img.url !== evening?.photo);
   const blocks = extras.length > 0 && <GuideExtras extras={extras} businesses={clientLeads} />;
@@ -295,7 +299,8 @@ const DestinationGuide = () => {
       {!extrasFirst && blocks}
     </>
   );
-  const description = currentDestination?.description?.trim();
+  // the database description is in English; the data may bring the Spanish one
+  const description = text({ es: descriptionEs, en: currentDestination?.description })?.trim();
   const [lead, rest] = description ? splitLead(description) : [];
   const count = clientLeads.length;
   const longName = (name?.length ?? 0) > 14;

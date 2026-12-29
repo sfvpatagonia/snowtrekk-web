@@ -8,7 +8,34 @@ const GROUPS = [
   ["dog", "Dog Sledding", ["Dog Sledding"]],
 ];
 
-const groupOf = (activity) => {
+// activities with the same Spanish name count as one
+const SAME = { "Mountain Expedition": "Expeditions" };
+
+export function joinActivities(businesses, activities) {
+  const ids = new Map();
+  for (const activity of activities) {
+    const target = activities.find((a) => a.name === SAME[activity.name]);
+    if (target) ids.set(activity.id, target.id);
+  }
+  if (!ids.size) return { businesses, activities: [...activities], ids };
+  const byId = new Map(activities.map((a) => [a.id, a]));
+  const joined = businesses.map((business) => {
+    const own = (business.clientActivities ?? []).map((a) => byId.get(ids.get(a.id)) ?? a);
+    return { ...business, clientActivities: [...new Map(own.map((a) => [a.id, a])).values()] };
+  });
+  const targets = new Set(ids.values());
+  const countOf = (id) => joined.filter((b) => b.clientActivities.some((a) => a.id === id)).length;
+  return {
+    businesses: joined,
+    activities: activities
+      .filter((a) => !ids.has(a.id))
+      .map((a) => (targets.has(a.id) ? { ...a, count: countOf(a.id) } : a)),
+    ids,
+  };
+}
+
+const groupOf = (name) => {
+  const activity = SAME[name] ?? name;
   if (!activity) return { key: "other", labelKey: "other" };
   const known = GROUPS.find(([, , names]) => names.includes(activity));
   return known
