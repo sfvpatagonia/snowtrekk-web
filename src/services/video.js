@@ -50,9 +50,9 @@ async function getVideosPaginated(page = 1, limit = 2, idDestination = null) {
 }
 
 // Crear video
-async function createVideo(formData) {
+async function createVideo(formData, config) {
   try {
-    const response = await api.post(`/video/`, formData);
+    const response = await api.post(`/video/`, formData, config);
     return response.data;
   } catch (error) {
     console.error("Network error:", error);
@@ -61,9 +61,9 @@ async function createVideo(formData) {
 }
 
 // Actualizar video
-async function updateVideo(id, formData) {
+async function updateVideo(id, formData, config) {
   try {
-    const response = await api.put(`/video/${id}`, formData);
+    const response = await api.put(`/video/${id}`, formData, config);
     return response.data;
   } catch (error) {
     console.error("Network error:", error);
@@ -92,7 +92,23 @@ async function reorderDestinations(destinationId, newOrder) {
   }
 }
 
+// Ordenar los videos visibles de un destino
+async function orderVideos(idDestination, ids) {
+  try {
+    const response = await api.put(`/video/destination/${idDestination}/order`, { ids });
+    return response.data;
+  } catch (error) {
+    console.error("Network error:", error);
+    return error.response?.data || { ok: false, message: "Network error" };
+  }
+}
+
+// El archivo guardado (admin), entero o por partes. Devuelve la respuesta; lanza si falla.
+const getVideoFile = (id, config) => api.get(`/video/${id}/file`, config);
+
 export default {
+  orderVideos,
+  getVideoFile,
   getAllVideos,
   getVideoById,
   getVideosByDestination,

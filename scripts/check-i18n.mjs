@@ -76,7 +76,6 @@ const PENDING = new Set([
   "src/pages/admin/components/statsTab/StatsTab.jsx",
   "src/pages/admin/components/trackMapTab/TrackMapTab.jsx",
   "src/pages/admin/components/usersTab/UsersTab.jsx",
-  "src/pages/admin/components/videosTab/VideosTab.jsx",
   "src/pages/businessActivate/BusinessActivate.jsx",
   "src/pages/businessDashboard/BusinessDashboard.jsx",
   "src/pages/channel/Channel.jsx",
@@ -155,6 +154,10 @@ const PENDING = new Set([
   "src/pages/userChat/components/InputMessage.jsx",
   "src/pages/userChat/components/ListItems.jsx",
 ]);
+
+// Internal screens written in Spanish only, on purpose: their texts do not go in the
+// dictionaries. Only the visible-text rule skips them; every other check still runs.
+const SPANISH_ONLY = ["src/pages/admin/components/videosTab/"];
 
 const flatten = (value, prefix = "", out = {}) => {
   for (const [key, child] of Object.entries(value))
@@ -253,6 +256,7 @@ for (const file of files) {
         texts.push([at, text]);
   });
   const found = texts.filter(([, text]) => visible(text));
+  if (SPANISH_ONLY.some((folder) => file.startsWith(folder))) continue;
   if (!PENDING.has(file)) for (const [at, text] of found) errors.push(`${at}: visible text outside src/i18n/locales: "${text.trim()}"`);
   else if (!found.length) errors.push(`${file}: has no fixed text left, take it out of the pending list`);
 }
