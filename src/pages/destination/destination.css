@@ -83,6 +83,8 @@ body:has(:is(.st-dest, .st-explore)):has(div.fixed.z-120) div:has(> button[aria-
 .st-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 48px; padding-block: 12px 36px; }
 .st-crumb { margin-bottom: 10px; font-size: 16px; color: var(--tx2); }
 .st-head h1 { font-size: clamp(48px, 7vw, 100px); line-height: 1; overflow-wrap: anywhere; }
+/* Japanese titles break between phrases, not in the middle of a word */
+.st-dest :is(h1, h2):lang(ja) { word-break: auto-phrase; }
 .st-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border-radius: 6px; background: var(--act); color: #fff; font-size: 17px; font-weight: 600; cursor: pointer; }
 .st-hero { display: block; width: 100%; height: clamp(280px, 38vw, 560px); object-fit: cover; object-position: 50% 45%; }
 .st-about { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px 64px; align-items: start; padding-top: clamp(40px, 5vw, 72px); }
