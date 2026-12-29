@@ -124,8 +124,11 @@
     "watching": "Watching now",
     "seen": "Already seen",
     "seenBar": "Destinations you saw",
-    "previous": "Previous",
-    "next": "Next",
+    "previous": "Previous destinations",
+    "previousVideo": "Previous video",
+    "nextVideo": "Next video",
+    "videoOf": "Video {{n}} of {{total}}",
+    "next": "More destinations",
     "businesses_one": "1 business: {{names}}",
     "businesses_other": "{{count}} businesses: {{names}}"
   },

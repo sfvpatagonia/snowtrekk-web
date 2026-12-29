@@ -8,7 +8,7 @@ import { getDestinationById, getFeaturedDestination } from "@/services/destinati
 import { countryOf } from "@/pages/destination/groupBusinesses";
 import VideoStage from "./VideoStage";
 import ServicesPanel from "./ServicesPanel";
-import { buildPlaylist } from "./playlist";
+import { buildPlaylist, step } from "./playlist";
 
 const SEEN_KEY = "st_seen_destinations";
 
@@ -30,6 +30,7 @@ export default function ExploreTop({ onSeenChange }) {
   const [current, setCurrent] = useState(null); // { id, n: video number within the destination }
   const [open, setOpen] = useState({});
   const [seen, setSeen] = useState(readSeen);
+  const [arrowed, setArrowed] = useState(0); // arrow presses; 0 after any other change
   const panelRef = useRef(null);
   const railRef = useRef(null);
   const requested = useRef(new Set());
@@ -68,6 +69,16 @@ export default function ExploreTop({ onSeenChange }) {
 
   useEffect(() => onSeenChange(seen.length > 0), [seen.length, onSeenChange]);
 
+  // after an arrow, show the destination in "more destinations" without moving the page
+  useEffect(() => {
+    const rail = railRef.current;
+    const item = arrowed && rail?.querySelector("[aria-current]");
+    if (!item) return;
+    const view = rail.getBoundingClientRect();
+    const box = item.getBoundingClientRect();
+    if (box.left < view.left || box.right > view.right) rail.scrollBy({ left: box.left - view.left - 6, behavior: "smooth" });
+  }, [arrowed, id]);
+
   if (!data || !id) {
     return (
       <section className="x-wrap x-main">
@@ -82,10 +93,13 @@ export default function ExploreTop({ onSeenChange }) {
   const videos = data.videos[id] ?? [];
   const video = videos[(current?.id === id ? current.n : 0) % videos.length];
   const at = data.playlist.indexOf(video);
-  const next = at < 0 ? null : data.playlist[(at + 1) % data.playlist.length];
+  const next = video ? step(data.playlist, video, 1) : null;
   const openKey = open.id === id ? open.key : null;
 
+  const show = (target) => setCurrent({ id: target.idDestination, n: data.videos[target.idDestination].indexOf(target) });
+
   const choose = (key) => {
+    setArrowed(0);
     setCurrent({ id: key, n: 0 });
     setOpen({});
     setSearchParams(
@@ -100,7 +114,13 @@ export default function ExploreTop({ onSeenChange }) {
 
   const goNext = () => {
     if (!next) return;
-    setCurrent({ id: next.idDestination, n: data.videos[next.idDestination].indexOf(next) });
+    setArrowed(0);
+    show(next);
+  };
+
+  const goStep = (direction) => {
+    setArrowed((count) => count + 1);
+    show(step(data.playlist, video, direction));
   };
 
   const insidePanel = () => {
@@ -135,6 +155,9 @@ export default function ExploreTop({ onSeenChange }) {
           shouldRepeat={insidePanel}
           onNext={data.playlist.length > 1 ? goNext : () => {}}
           total={data.playlist.length}
+          position={at + 1}
+          onStep={goStep}
+          announce={arrowed > 0}
         />
         <ServicesPanel
           id={id}

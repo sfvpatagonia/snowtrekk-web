@@ -1,3 +1,11 @@
+// The video before (-1) or after (1) this one, going round at both ends.
+// Without a current video: the first one forward, the last one backward.
+export function step(playlist, video, direction) {
+  const at = playlist.indexOf(video);
+  if (at < 0) return playlist.at(direction > 0 ? 0 : -1) ?? null;
+  return playlist[(at + direction + playlist.length) % playlist.length];
+}
+
 // Videos in the admin's order (destination, then video; order 0 is hidden), and the
 // carousel: featured destinations with a video in that order, then the rest.
 export function buildPlaylist(videos, featured) {

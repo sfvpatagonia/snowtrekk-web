@@ -3,13 +3,15 @@ import { useTranslation } from "react-i18next";
 import VolumeOffIcon from "@mui/icons-material/VolumeOff";
 import VolumeUpIcon from "@mui/icons-material/VolumeUp";
 import PlayArrowIcon from "@mui/icons-material/PlayArrow";
+import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import logo from "@/assets/logoST.png";
 
 const START_LIMIT = 8000;
 const FAILED_PHOTO_TIME = 6000;
 
 // The photo of the place is always underneath: no frame is ever black or empty.
-export default function VideoStage({ url, nextUrl, photo, name, shouldRepeat, onNext, total }) {
+export default function VideoStage({ url, nextUrl, photo, name, shouldRepeat, onNext, total, position, onStep, announce }) {
   const { t } = useTranslation();
   const ref = useRef(null);
   const wantsPlay = useRef(false);
@@ -56,6 +58,8 @@ export default function VideoStage({ url, nextUrl, photo, name, shouldRepeat, on
   }, [play]);
 
   useEffect(() => {
+    // a video seen before starts over: nothing of its last visit still holds
+    setState({ url: null });
     wantsPlay.current = false;
     if (url && !reduced && !document.hidden && !searching.current) play();
     else if (url && !reduced) wantsPlay.current = true;
@@ -101,6 +105,7 @@ export default function VideoStage({ url, nextUrl, photo, name, shouldRepeat, on
   const visible = playable && current.ready;
   const vertical = playable && current.ratio < 1;
   const contain = current.ratio && (current.ratio < 1.6 || current.ratio > 1.95);
+  const count = total > 1 && position > 0 ? t("explore.videoOf", { n: position, total }) : null;
 
   return (
     <div className={vertical ? "x-video x-vert" : "x-video"}>
@@ -168,6 +173,28 @@ export default function VideoStage({ url, nextUrl, photo, name, shouldRepeat, on
           <i style={{ width: `${Math.min(current.progress ?? 0, 1) * 100}%` }} />
         </div>
       )}
+      {total > 1 && (
+        <>
+          <button type="button" className="x-step x-prev" onClick={() => onStep(-1)} aria-label={t("explore.previousVideo")}>
+            <ChevronLeftIcon />
+          </button>
+          <button type="button" className="x-step x-next" onClick={() => onStep(1)} aria-label={t("explore.nextVideo")}>
+            <ChevronRightIcon />
+          </button>
+        </>
+      )}
+      {count && (
+        <p className="x-count">
+          <span aria-hidden="true">
+            {position} / {total}
+          </span>
+          <span className="x-sr">{count}</span>
+        </p>
+      )}
+      {/* spoken only after an arrow, never on the automatic advance */}
+      <p className="x-sr" aria-live="polite">
+        {announce && count ? `${count}, ${name}` : ""}
+      </p>
       {nextUrl && nextUrl !== url && <video key={nextUrl} src={nextUrl} preload="metadata" muted hidden />}
     </div>
   );
