@@ -3,7 +3,31 @@
   "destinations": {
     "32b885ba-d707-4d04-85bc-ed99ada336d7": {
       "name": "Las Leñas",
+      "descriptionEs": "Las Leñas es uno de los centros de ski y snowboard más importantes de la Argentina y de América. Está en el valle del mismo nombre, en el sur de la provincia de Mendoza, al noroeste del departamento de Malargüe y dentro de la cordillera de los Andes. Por tierra se llega desde Buenos Aires por la RN 188, desde Córdoba y Rosario por la RN 40, y desde Mendoza por la ruta provincial 222.\nPor avión, por el Aeropuerto Internacional de Malargüe y el Aeropuerto Nacional de San Rafael.",
+      "outbound": {
+        "host": "laslenas.com",
+        "campaign": "las-lenas"
+      },
       "stay": {
+        "subtitle": {
+          "es": "Todo dentro del complejo de Las Leñas.",
+          "en": "All inside the Las Leñas resort."
+        },
+        "note": {
+          "es": "La reserva se hace directo con Las Leñas:",
+          "en": "You book directly with Las Leñas:"
+        },
+        "checkedOn": "2026-12-27",
+        "sources": [
+          "https://laslenas.com/alojamientos/hotel-piscis/",
+          "https://laslenas.com/alojamientos/hotel-virgo/",
+          "https://laslenas.com/alojamientos/hotel-aries/",
+          "https://laslenas.com/alojamientos/acuario/",
+          "https://laslenas.com/alojamientos/hotel-escorpio/",
+          "https://laslenas.com/alojamientos/hotel-hostel/",
+          "https://laslenas.com/alojamientos/hotel-aparts/",
+          "https://laslenas.com/compra-y-reserva-solo-por-canales-oficiales/"
+        ],
         "bookingSite": "https://laslenas.com/",
         "items": [
           {
@@ -127,6 +151,17 @@
         }
       },
       "evening": {
+        "subtitle": {
+          "es": "A la noche, sin salir de Las Leñas.",
+          "en": "In the evening, without leaving Las Leñas."
+        },
+        "checkedOn": "2026-12-27",
+        "sources": [
+          "https://laslenas.com/alojamientos/hotel-virgo/",
+          "https://laslenas.com/alojamientos/hotel-piscis/",
+          "https://laslenas.com/alojamientos/hotel-aries/",
+          "https://laslenas.com/alojamientos/acuario/"
+        ],
         "photo": "https://snowtrek.s3.us-east-2.amazonaws.com/images/1749939250489-view-night-lenas.jpg",
         "items": [
           {
@@ -183,88 +218,498 @@
           }
         ]
       },
-      "wineRoute": {
-        "zones": [
-          {
-            "id": "san-rafael",
-            "name": "San Rafael",
-            "driveTime": {
-              "es": "2 h 40",
-              "en": "2 h 40 min"
-            },
-            "wineries": [
-              {
-                "name": "Bodegas Bianchi",
-                "offers": {
-                  "es": "Visita, degustación y picadas",
-                  "en": "Tour, tasting and snack boards"
-                },
-                "url": "https://www.bodegasbianchi.com.ar/pages/san-rafael"
-              },
-              {
-                "name": "Algodon Wine Estates",
-                "offers": {
-                  "es": "Degustación y restaurante",
-                  "en": "Tasting and restaurant"
-                },
-                "url": "https://www.algodonwineestates.com/winery/"
-              }
-            ]
+      "extras": [
+        {
+          "id": "vino",
+          "type": "zones",
+          "title": {
+            "es": "Sumá la ruta del vino",
+            "en": "Add the wine route"
           },
-          {
-            "id": "valle-de-uco",
-            "name": "Valle de Uco",
-            "driveTime": {
-              "es": "desde 3 h 15",
-              "en": "from 3 h 15 min"
-            },
-            "wineries": [
-              {
-                "name": "Zuccardi Valle de Uco",
-                "offers": {
-                  "es": "Visita, degustación y restaurante Piedra Infinita",
-                  "en": "Tour, tasting and Piedra Infinita restaurant"
-                },
-                "url": "https://zuccardiwines.com/es/turismo/"
-              },
-              {
-                "name": "Andeluna",
-                "offers": {
-                  "es": "Degustación y restaurante",
-                  "en": "Tasting and restaurant"
-                },
-                "url": "https://www.andeluna.com.ar/es/"
-              }
-            ]
+          "subtitle": {
+            "es": "Uno o dos días más, a la ida o a la vuelta.",
+            "en": "One or two more days, on the way there or back."
           },
-          {
-            "id": "lujan-de-cuyo",
-            "name": "Luján de Cuyo",
-            "driveTime": {
-              "es": "unas 4 h",
-              "en": "about 4 h"
-            },
-            "wineries": [
-              {
-                "name": "Lagarde",
-                "offers": {
-                  "es": "Visita, degustación y restaurante Fogón",
-                  "en": "Tour, tasting and Fogón restaurant"
-                },
-                "url": "https://lagarde.com.ar/visitas-degustaciones/"
+          "note": {
+            "es": "Tiempo en auto desde Las Leñas, con la ruta despejada; con nieve lleva más. Conviene reservar en cada bodega.",
+            "en": "Driving time from Las Leñas on a clear road; snow makes it longer. We suggest booking at each winery."
+          },
+          "checkedOn": "2026-12-27",
+          "sources": [
+            "https://www.bodegasbianchi.com.ar/pages/san-rafael",
+            "https://www.algodonwineestates.com/winery/",
+            "https://zuccardiwines.com/es/turismo/",
+            "https://www.andeluna.com.ar/es/",
+            "https://lagarde.com.ar/visitas-degustaciones/",
+            "https://www.argentina.travel/enoturismo/bodega-catena-zapata",
+            "https://www.ruta0.com/"
+          ],
+          "zones": [
+            {
+              "id": "san-rafael",
+              "name": "San Rafael",
+              "driveTime": {
+                "es": "2 h 40",
+                "en": "2 h 40 min"
               },
-              {
-                "name": "Catena Zapata",
-                "offers": {
-                  "es": "Degustación y restaurante Angélica",
-                  "en": "Tasting and Angélica restaurant"
+              "wineries": [
+                {
+                  "name": "Bodegas Bianchi",
+                  "offers": {
+                    "es": "Visita, degustación y picadas",
+                    "en": "Tour, tasting and snack boards"
+                  },
+                  "url": "https://www.bodegasbianchi.com.ar/pages/san-rafael"
                 },
-                "url": "https://www.catenazapata.com"
-              }
-            ]
-          }
+                {
+                  "name": "Algodon Wine Estates",
+                  "offers": {
+                    "es": "Degustación y restaurante",
+                    "en": "Tasting and restaurant"
+                  },
+                  "url": "https://www.algodonwineestates.com/winery/"
+                }
+              ]
+            },
+            {
+              "id": "valle-de-uco",
+              "name": "Valle de Uco",
+              "driveTime": {
+                "es": "desde 3 h 15",
+                "en": "from 3 h 15 min"
+              },
+              "wineries": [
+                {
+                  "name": "Zuccardi Valle de Uco",
+                  "offers": {
+                    "es": "Visita, degustación y restaurante Piedra Infinita",
+                    "en": "Tour, tasting and Piedra Infinita restaurant"
+                  },
+                  "url": "https://zuccardiwines.com/es/turismo/"
+                },
+                {
+                  "name": "Andeluna",
+                  "offers": {
+                    "es": "Degustación y restaurante",
+                    "en": "Tasting and restaurant"
+                  },
+                  "url": "https://www.andeluna.com.ar/es/"
+                }
+              ]
+            },
+            {
+              "id": "lujan-de-cuyo",
+              "name": "Luján de Cuyo",
+              "driveTime": {
+                "es": "unas 4 h",
+                "en": "about 4 h"
+              },
+              "wineries": [
+                {
+                  "name": "Lagarde",
+                  "offers": {
+                    "es": "Visita, degustación y restaurante Fogón",
+                    "en": "Tour, tasting and Fogón restaurant"
+                  },
+                  "url": "https://lagarde.com.ar/visitas-degustaciones/"
+                },
+                {
+                  "name": "Catena Zapata",
+                  "offers": {
+                    "es": "Degustación y restaurante Angélica",
+                    "en": "Tasting and Angélica restaurant"
+                  },
+                  "url": "https://www.catenazapata.com"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "e3c5e18f-ad71-491a-9123-1cd0b2e498b8": {
+      "name": "Mendoza",
+      "descriptionEs": "La ciudad de Mendoza está en el oeste de la Argentina y es la capital de la provincia del mismo nombre. Se encuentra en la llanura, al este de la cordillera de los Andes, y es una de las ciudades más importantes del país. De acá sale la mayoría de los servicios turísticos hacia distintos puntos de la provincia, sobre todo a la montaña y a las bodegas. Tiene una oferta hotelera amplia, desde hostels hasta hoteles de cinco estrellas. También se celebra acá la Fiesta Nacional de la Vendimia, la fiesta anual de la cosecha de la uva para hacer vino.",
+      "coverPosition": "50% 25%",
+      "coverCaption": {
+        "es": "El Aconcagua, a 185 km de la ciudad de Mendoza. En la misma ruta está el Puente del Inca, que en invierno se visita si el clima lo permite.",
+        "en": "Aconcagua, 185 km from the city of Mendoza. Puente del Inca is on the same road; in winter you can visit it if the weather allows.",
+        "checkedOn": "2026-12-27",
+        "sources": [
+          "https://www.mendoza.gov.ar/prensa/turismo-low-cost-y-accesible-13-destinos-naturales-para-descubrir-en-mendoza/",
+          "https://www.mendoza.gov.ar/prensa/areas-naturales-protegidas-una-opcion-para-las-vacaciones-de-invierno-en-mendoza/"
         ]
-      }
+      },
+      "actions": [
+        {
+          "to": "cabalgata",
+          "label": {
+            "es": "Cruzar los Andes",
+            "en": "Cross the Andes"
+          }
+        },
+        {
+          "to": "lugares",
+          "label": {
+            "es": "Ver más lugares",
+            "en": "See more places"
+          }
+        }
+      ],
+      "extrasFirst": true,
+      "extras": [
+        {
+          "id": "cabalgata",
+          "type": "journey",
+          "checkedOn": "2026-12-27",
+          "sources": [
+            "https://www.timeout.com/es/buenos-aires/manzano-adventure-cruce-de-los-andes-caballo-mendoza-chile",
+            "https://www.lanacion.com.ar/salud/como-son-las-salidas-para-cruzar-la-cordillera-de-los-andes-a-caballo-nid23022025/",
+            "https://www.losandes.com.ar/sociedad/tras-los-pasos-san-martin-el-andino-club-tunuyan-se-entrena-un-nuevo-cruce-los-andes-n5966368"
+          ],
+          "title": {
+            "es": "Cruzá los Andes a caballo",
+            "en": "Cross the Andes on horseback"
+          },
+          "subtitle": {
+            "es": "De Mendoza a Chile por la montaña, por uno de los pasos que usó el Ejército de los Andes en 1817.",
+            "en": "From Mendoza to Chile through the mountains, over one of the passes the Army of the Andes used in 1817."
+          },
+          "facts": [
+            {
+              "label": {
+                "es": "Cuándo",
+                "en": "When"
+              },
+              "value": {
+                "es": "Verano, de fines de diciembre a principios de abril",
+                "en": "Summer, from late December to early April"
+              }
+            },
+            {
+              "label": {
+                "es": "Cuánto dura",
+                "en": "How long"
+              },
+              "value": {
+                "es": "De 5 a 7 días",
+                "en": "5 to 7 days"
+              }
+            },
+            {
+              "label": {
+                "es": "Hace falta",
+                "en": "You need"
+              },
+              "value": {
+                "es": "Buen estado físico. Saber montar, no",
+                "en": "Good fitness. No riding experience"
+              }
+            },
+            {
+              "label": {
+                "es": "Altura",
+                "en": "Altitude"
+              },
+              "value": {
+                "es": "Hasta 4.300 m",
+                "en": "Up to 4,300 m"
+              }
+            }
+          ],
+          "organizersTitle": {
+            "es": "Quiénes lo organizan",
+            "en": "Who runs it"
+          },
+          "organizers": [
+            {
+              "name": "Manzano Adventure",
+              "text": {
+                "es": "A caballo, desde Manzano Histórico",
+                "en": "On horseback, from Manzano Histórico"
+              }
+            },
+            {
+              "name": "Andino Club Tunuyán",
+              "text": {
+                "es": "A pie y a caballo, una expedición por verano",
+                "en": "On foot and on horseback, one expedition each summer"
+              },
+              "businessName": "Andino Club Tunuyán"
+            }
+          ],
+          "note": {
+            "es": "El recorrido y las fechas cambian según el organizador. Consultale antes de viajar.",
+            "en": "Route and dates depend on the organizer. Ask them before you travel."
+          },
+          "stops": [
+            {
+              "name": "Manzano Histórico, Tunuyán",
+              "text": {
+                "es": "La salida, en el Valle de Uco",
+                "en": "The start, in the Uco Valley"
+              }
+            },
+            {
+              "name": "Yaretas",
+              "text": {
+                "es": "Primer campamento, 3.500 m",
+                "en": "First camp, 3,500 m"
+              }
+            },
+            {
+              "name": "Portillo Argentino",
+              "text": {
+                "es": "El punto más alto, 4.300 m",
+                "en": "The highest point, 4,300 m"
+              }
+            },
+            {
+              "name": "Real de la Cruz",
+              "text": {
+                "es": "El refugio, entre las dos cordilleras",
+                "en": "The hut, between the two ranges"
+              }
+            },
+            {
+              "name": "Paso Piuquenes",
+              "text": {
+                "es": "El límite con Chile, 4.040 m",
+                "en": "The border with Chile, 4,040 m"
+              }
+            },
+            {
+              "name": "San Gabriel, Chile",
+              "text": {
+                "es": "La llegada, en el Cajón del Maipo",
+                "en": "The finish, in Cajón del Maipo"
+              }
+            }
+          ]
+        },
+        {
+          "id": "san-martin",
+          "type": "timeline",
+          "checkedOn": "2026-12-27",
+          "sources": [
+            "https://www.casarosada.gob.ar/international/latest-news/51151-209th-anniversary-of-the-crossing-of-the-andes"
+          ],
+          "title": {
+            "es": "La ruta de San Martín",
+            "en": "The San Martín route"
+          },
+          "paragraphs": [
+            {
+              "es": "En enero de 1817 salieron de Mendoza unos 4.000 soldados y 1.400 auxiliares, con cerca de 10.000 mulas y 1.600 caballos. Cruzaron por seis pasos a la vez para confundir al enemigo.",
+              "en": "In January 1817 some 4,000 soldiers and 1,400 auxiliaries left Mendoza with about 10,000 mules and 1,600 horses. They crossed six passes at once to confuse the enemy."
+            },
+            {
+              "es": "Estos lugares cuentan cómo se preparó, y casi todos se pueden visitar.",
+              "en": "These places tell how it was prepared, and you can visit almost all of them."
+            }
+          ],
+          "items": [
+            {
+              "when": {
+                "es": "1812",
+                "en": "1812"
+              },
+              "name": {
+                "es": "Buenos Aires",
+                "en": "Buenos Aires"
+              },
+              "text": {
+                "es": "San Martín empieza a formar a los Granaderos en Retiro.",
+                "en": "San Martín starts training the Grenadiers in Retiro."
+              },
+              "today": {
+                "es": "Hoy: Plaza San Martín",
+                "en": "Today: Plaza San Martín"
+              },
+              "sources": [
+                "https://turismo.buenosaires.gob.ar/es/article/pasaporte-nacional-sanmartiniano"
+              ]
+            },
+            {
+              "when": {
+                "es": "Tradición",
+                "en": "Tradition"
+              },
+              "name": {
+                "es": "San Isidro",
+                "en": "San Isidro"
+              },
+              "text": {
+                "es": "Se cuenta que planeó el cruce con Pueyrredón bajo el algarrobo de su quinta.",
+                "en": "The story goes that he planned the crossing with Pueyrredón under the carob tree of his country house."
+              },
+              "today": {
+                "es": "Hoy: Museo Pueyrredón",
+                "en": "Today: Pueyrredón Museum"
+              },
+              "sources": [
+                "https://www.lanacion.com.ar/revista-lugares/museo-pueyrredon-la-quinta-con-vista-al-rio-que-fue-testigo-de-amores-prohibidos-y-de-hechos-nid28022023/"
+              ]
+            },
+            {
+              "when": {
+                "es": "Julio de 1816",
+                "en": "July 1816"
+              },
+              "name": {
+                "es": "Córdoba",
+                "en": "Córdoba"
+              },
+              "text": {
+                "es": "Se reúne con Pueyrredón, ya Director Supremo, para acordar la campaña.",
+                "en": "He meets Pueyrredón, by then Supreme Director, to agree on the campaign."
+              },
+              "today": {
+                "es": "Hoy: una placa, la casa no existe más",
+                "en": "Today: a plaque, the house is gone"
+              },
+              "sources": [
+                "https://www.cadena3.com/noticia/historia/cordoba-y-una-reunion-secreta-que-cambio-america_404343",
+                "https://www.losandes.com.ar/la-misteriosa-reunion-en-cordoba"
+              ]
+            },
+            {
+              "when": {
+                "es": "1816",
+                "en": "1816"
+              },
+              "name": {
+                "es": "El Plumerillo, Mendoza",
+                "en": "El Plumerillo, Mendoza"
+              },
+              "text": {
+                "es": "El campamento donde se entrenó el Ejército de los Andes.",
+                "en": "The camp where the Army of the Andes trained."
+              },
+              "today": {
+                "es": "Hoy: reconstrucción del campamento",
+                "en": "Today: a reconstruction of the camp"
+              },
+              "sources": [
+                "https://www.sitioandino.com.ar/sociedad/a-15-minutos-del-centro-mendoza-te-encontraras-la-historia-desconocida-del-general-san-martin-n5666881"
+              ]
+            },
+            {
+              "when": {
+                "es": "1817 y 1823",
+                "en": "1817 and 1823"
+              },
+              "name": {
+                "es": "Manzano Histórico",
+                "en": "Manzano Histórico"
+              },
+              "text": {
+                "es": "Por el Portillo cruzó una columna chica. San Martín descansó acá en 1823.",
+                "en": "A small column crossed by the Portillo pass. San Martín rested here in 1823."
+              },
+              "today": {
+                "es": "Hoy: monumento, museos y la cabalgata",
+                "en": "Today: monument, museums and the ride"
+              },
+              "sources": [
+                "https://www.losandes.com.ar/confundiendo-al-enemigo-por-el-camino-del-portillo/",
+                "https://www.argentina.gob.ar/viaja-por-argentina/que-hacer/seguir-los-pasos-del-general-san-martin"
+              ]
+            },
+            {
+              "when": {
+                "es": "12 de febrero de 1817",
+                "en": "12 February 1817"
+              },
+              "name": {
+                "es": "Chacabuco, Chile",
+                "en": "Chacabuco, Chile"
+              },
+              "text": {
+                "es": "La victoria que abrió el camino a la libertad de Chile y, después, a la del Perú.",
+                "en": "The victory that opened the way to the freedom of Chile and, later, of Peru."
+              },
+              "today": {
+                "es": "San Martín había cruzado por Los Patos, San Juan",
+                "en": "San Martín had crossed by Los Patos, San Juan"
+              },
+              "sources": [
+                "https://www.memoriachilena.gob.cl/602/w3-article-93422.html",
+                "https://www.mendoza.gov.ar/prensa/200-anos-de-la-partida-de-san-martin-hacia-chile-y-las-6-rutas-del-cruce-de-los-andes/"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lugares",
+          "type": "places",
+          "checkedOn": "2026-12-27",
+          "sources": [
+            "https://www.mendoza.gov.ar/prensa/turismo-low-cost-y-accesible-13-destinos-naturales-para-descubrir-en-mendoza/",
+            "https://www.mendoza.gov.ar/prensa/areas-naturales-protegidas-una-opcion-para-las-vacaciones-de-invierno-en-mendoza/"
+          ],
+          "title": {
+            "es": "Más lugares de Mendoza",
+            "en": "More places in Mendoza"
+          },
+          "items": [
+            {
+              "name": {
+                "es": "La Payunia",
+                "en": "La Payunia"
+              },
+              "text": {
+                "es": "Volcanes, campos de lava negra y manadas de guanacos.",
+                "en": "Volcanoes, black lava fields and herds of guanacos."
+              },
+              "detail": {
+                "es": "A 90 km de Malargüe. Siempre con guía.",
+                "en": "90 km from Malargüe. Always with a guide."
+              },
+              "photo": "https://snowtrek.s3.us-east-2.amazonaws.com/images/1718059673459-payunia-malargue.jpg",
+              "sources": [
+                "https://www.sitioandino.com.ar/turismo/los-secretos-mejor-guardados-malargue-los-lugares-que-sorprenden-todos-n5718597"
+              ]
+            },
+            {
+              "name": {
+                "es": "Castillos de Pincheira",
+                "en": "Castillos de Pincheira"
+              },
+              "text": {
+                "es": "Paredes de roca como murallas, para caminar o andar a caballo.",
+                "en": "Rock walls like ramparts, for walking or horse riding."
+              },
+              "detail": {
+                "es": "A 30 km de Malargüe. Todo el año.",
+                "en": "30 km from Malargüe. All year round."
+              },
+              "photo": "https://snowtrek.s3.us-east-2.amazonaws.com/images/1718059696228-castill-pinch.jpg",
+              "sources": [
+                "https://www.mendoza.gov.ar/prensa/areas-naturales-protegidas-una-opcion-para-las-vacaciones-de-invierno-en-mendoza/"
+              ]
+            },
+            {
+              "name": {
+                "es": "Los Reyunos y Cañón del Atuel",
+                "en": "Los Reyunos and Atuel Canyon"
+              },
+              "text": {
+                "es": "Lagos entre rocas de colores, para navegar y caminar.",
+                "en": "Lakes among coloured rocks, for boating and walking."
+              },
+              "detail": {
+                "es": "A unos 35 km de San Rafael.",
+                "en": "About 35 km from San Rafael."
+              },
+              "photo": "https://snowtrek.s3.us-east-2.amazonaws.com/images/1717624214149-los-reyunos-el-elefante.jpg",
+              "sources": [
+                "https://www.interpatagonia.com/sanrafael/que-hacer-en-san-rafael-canon-lagos-y-vino.html"
+              ]
+            }
+          ]
+        }
+      ]
     }
   }
 }

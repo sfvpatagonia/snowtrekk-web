@@ -12,11 +12,13 @@ import { useTranslation } from "react-i18next";
 import DestinationFilter from "./destination/DestinationFilter";
 import BusinessGroups from "./destination/BusinessGroups";
 import NocheView from "./destination/NocheView";
-import { countryOf, splitLead, staysLine } from "./destination/groupBusinesses";
+import { countryOf, joinActivities, splitLead, staysLine } from "./destination/groupBusinesses";
 import "./destination/destination.css";
-import { Evening, HeadActions, Stay, WineRoute } from "./destination/GuideSections";
+import { Evening, HeadActions, Stay } from "./destination/GuideSections";
+import GuideExtras from "./destination/GuideExtras";
+import { readGuide } from "./destination/guideData";
+import useText from "./destination/guideText";
 import { isPlaceholderService } from "./destination/isPlaceholderService";
-import guiaDestino from "../guiaDestino.json";
 import { getDestinationById } from "@/services/destinations";
 
 const DEBUG_SCROLLSPY = false; // poner true para ver logs
@@ -30,6 +32,7 @@ const DestinationGuide = () => {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const storeActivities = useSelector((state) => state.activities.activities);
   const { t } = useTranslation();
+  const text = useText();
 
   const [currentDestination, setCurrentDestination] = useState(null);
   const [clientLeads, setClientLeads] = useState([]);
@@ -58,6 +61,8 @@ const DestinationGuide = () => {
   };
 
   const [activeTab, setActiveTab] = useState("recommends");
+  // ids of activities that were joined into another one
+  const joinedIds = useRef(new Map());
 
   useEffect(() => {
     getDestinationById(destination)
@@ -93,11 +98,13 @@ const DestinationGuide = () => {
           // name for this page, kept for the rest of the component/its
           // children (ClientLeadCard etc. still read `clientLeads`/
           // `clientActivities`/`clientDestinations`, aliased by the backend).
-          setClientLeads(result.body.brands ?? []);
+          const joined = joinActivities(result.body.brands ?? [], result.body.activities ?? []);
+          joinedIds.current = joined.ids;
+          setClientLeads(joined.businesses);
           // "Activities Provided" dropdown reads alphabetically — the backend
           // sorts this list by usage count, not name, for other consumers.
           setActivities(
-            [...(result.body.activities ?? [])].sort((a, b) =>
+            joined.activities.sort((a, b) =>
               ACTIVITY_NAME_COLLATOR.compare(a.name ?? "", b.name ?? ""),
             ),
           );
@@ -262,30 +269,38 @@ const DestinationGuide = () => {
     const id = guide.selectedActivity;
     if (loading || !id || appliedActivity.current === id) return;
     appliedActivity.current = id;
-    handleActivitySelection(id);
+    handleActivitySelection(joinedIds.current.get(id) ?? id);
   }, [loading, guide.selectedActivity]);
 
-  // #dormir, #noche and #vino exist only after the data arrives, so the browser cannot jump there itself.
+  // Sections exist only after the data arrives, so the browser cannot jump to them itself.
   useEffect(() => {
     const id = window.location.hash.slice(1);
-    if (!loading && ["dormir", "noche", "vino"].includes(id)) document.getElementById(id)?.scrollIntoView();
+    if (!loading && id) document.getElementById(id)?.scrollIntoView();
   }, [loading]);
 
   if (loading) return <LoadingComponent />;
 
   const name = currentDestination?.name;
   const country = countryOf(currentDestination);
-  const extra = guiaDestino.destinations[destination];
+  const { stay: stayData, evening, extras, actions, extrasFirst, caption, coverPosition, descriptionEs } = readGuide(destination);
   // the evening photo is shown once, in its own section
-  const [cover, ...gallery] = (currentDestination?.Images ?? []).filter((img) => img.url !== extra?.evening.photo);
-  const stay = extra && <Stay name={name} stay={extra.stay} />;
-  const afterSkiing = extra && (
+  const [cover, ...gallery] = (currentDestination?.Images ?? []).filter((img) => img.url !== evening?.photo);
+  const blocks = extras.length > 0 && <GuideExtras extras={extras} businesses={clientLeads} />;
+  // lodging, plus the extras of a destination that puts them ahead of its businesses
+  const beforeBusinesses = (
     <>
-      <Evening name={name} evening={extra.evening} />
-      <WineRoute name={name} wineRoute={extra.wineRoute} />
+      {stayData && <Stay name={name} stay={stayData} />}
+      {extrasFirst && blocks}
     </>
   );
-  const description = currentDestination?.description?.trim();
+  const afterBusinesses = (
+    <>
+      {evening && <Evening name={name} evening={evening} />}
+      {!extrasFirst && blocks}
+    </>
+  );
+  // the database description is in English; the data may bring the Spanish one
+  const description = text({ es: descriptionEs, en: currentDestination?.description })?.trim();
   const [lead, rest] = description ? splitLead(description) : [];
   const count = clientLeads.length;
   const longName = (name?.length ?? 0) > 14;
@@ -421,14 +436,17 @@ const DestinationGuide = () => {
             clearFilter={() => setSelectedActivities([])}
             serviceSections={serviceSections}
             sectionRef={setSectionRef("providers")}
-            stay={stay}
-            stayCount={extra?.stay.items.length}
-            afterSkiing={afterSkiing}
+            before={beforeBusinesses}
+            stayCount={stayData?.items.length}
+            after={afterBusinesses}
+            actions={actions}
+            caption={text(caption)}
+            coverPosition={coverPosition}
           />
         ) : (
           <>
             <div
-              className={`st-w st-head${longName ? " st-long" : ""}`}
+              className={`st-w st-head${longName ? " st-long" : ""}${actions.length ? " st-acted" : ""}`}
               style={{ "--len": name?.length }}
             >
               <div>
@@ -437,9 +455,15 @@ const DestinationGuide = () => {
                   {country && ` / ${t(`countries.${country}`, { defaultValue: country })}`}
                 </p>
                 <h1 className="st-t">{name}</h1>
-                {extra && <p className="st-count">{staysLine(t, extra.stay.items.length, count)}</p>}
+                {stayData && <p className="st-count">{staysLine(t, stayData.items.length, count)}</p>}
+                {/* the buttons of the data take the place of "see the businesses" */}
+                {!stayData && actions.length > 0 && count > 0 && (
+                  <p className="st-count">
+                    <a href="#providers">{t("destination.businessCount", { count })}</a>
+                  </p>
+                )}
               </div>
-              <HeadActions hasStay={Boolean(extra)}>
+              <HeadActions actions={actions} hasStay={Boolean(stayData)}>
                 {count > 0 && (
                   <a className="st-btn" href="#providers">
                     {t("destination.seeBusinesses", { count })}
@@ -448,7 +472,15 @@ const DestinationGuide = () => {
               </HeadActions>
             </div>
 
-            {cover && <img className="st-hero" src={cover.url} alt={name} />}
+            {cover && (
+              <img
+                className={caption ? "st-hero st-captioned" : "st-hero"}
+                style={coverPosition && { objectPosition: coverPosition }}
+                src={cover.url}
+                alt={name}
+              />
+            )}
+            {cover && caption && <p className="st-w st-caption">{text(caption)}</p>}
 
             {description && (
               <section className={`st-w st-about${sidePhoto ? ` st-side${lead && rest ? " st-three" : ""}` : ""}`}>
@@ -466,7 +498,7 @@ const DestinationGuide = () => {
               </div>
             )}
 
-            {stay}
+            {beforeBusinesses}
 
             {serviceSections}
 
@@ -499,7 +531,7 @@ const DestinationGuide = () => {
               )}
             </section>
 
-            {afterSkiing}
+            {afterBusinesses}
           </>
         )}
       </main>

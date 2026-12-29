@@ -1,3 +1,5 @@
+import { withSource } from "./guideData";
+
 const GROUPS = [
   ["rental", "Ski Rental", ["Ski Rental", "Snowboard Rental", "Nordic Rental", "Rental Gear", "Ski Clothing Rental", "Clothing Rental", "Snow Shop", "Sports Shop", "Shop Sports", "Mountain Shop", "Snowboard Shop", "Clothing Shop", "Ski Snow Store"]],
   ["school", "Ski School", ["Ski-Snowboard Schools", "Ski School", "Snowboard School", "Nordic Ski School", "Snow Sports School", "Ski Instructor", "Ski-Snowboard Instructor", "Ski-Snowboard Academy"]],
@@ -6,7 +8,34 @@ const GROUPS = [
   ["dog", "Dog Sledding", ["Dog Sledding"]],
 ];
 
-const groupOf = (activity) => {
+// activities with the same Spanish name count as one
+const SAME = { "Mountain Expedition": "Expeditions" };
+
+export function joinActivities(businesses, activities) {
+  const ids = new Map();
+  for (const activity of activities) {
+    const target = activities.find((a) => a.name === SAME[activity.name]);
+    if (target) ids.set(activity.id, target.id);
+  }
+  if (!ids.size) return { businesses, activities: [...activities], ids };
+  const byId = new Map(activities.map((a) => [a.id, a]));
+  const joined = businesses.map((business) => {
+    const own = (business.clientActivities ?? []).map((a) => byId.get(ids.get(a.id)) ?? a);
+    return { ...business, clientActivities: [...new Map(own.map((a) => [a.id, a])).values()] };
+  });
+  const targets = new Set(ids.values());
+  const countOf = (id) => joined.filter((b) => b.clientActivities.some((a) => a.id === id)).length;
+  return {
+    businesses: joined,
+    activities: activities
+      .filter((a) => !ids.has(a.id))
+      .map((a) => (targets.has(a.id) ? { ...a, count: countOf(a.id) } : a)),
+    ids,
+  };
+}
+
+const groupOf = (name) => {
+  const activity = SAME[name] ?? name;
   if (!activity) return { key: "other", labelKey: "other" };
   const known = GROUPS.find(([, , names]) => names.includes(activity));
   return known
@@ -31,17 +60,6 @@ const toHref = (raw) => {
   if (/^https?:\/\//i.test(url)) return url;
   return /^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(url) ? `https://${url}` : null;
 };
-
-// Marks links to the resort so it can see in its statistics that the visit came from Snowtrekk.
-export function withSource(href) {
-  if (!URL.canParse(href)) return href;
-  const url = new URL(href);
-  if (url.hostname.replace(/^www\./, "") !== "laslenas.com") return href;
-  url.searchParams.set("utm_source", "snowtrekk");
-  url.searchParams.set("utm_medium", "referral");
-  url.searchParams.set("utm_campaign", "las-lenas");
-  return url.href;
-}
 
 export function businessLink(business) {
   for (const [field, type] of [["instagram", "Instagram"], ["facebook", "Facebook"], ["website", "website"]]) {
