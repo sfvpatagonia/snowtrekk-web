@@ -12,7 +12,8 @@ export default function HeroVideo({ url, photo, name, position, className, capti
   const { t } = useTranslation();
   const boxRef = useRef(null);
   const [away, setAway] = useState(false);
-  const { ref, muted, current, patch, play, pause, toggleSound } = useAutoVideo(url, { saveData: true, away });
+  // no start limit: once the video has taken the photo's place, slowness does not move the page back
+  const { ref, muted, current, patch, play, pause, toggleSound } = useAutoVideo(url, { saveData: true, away, startLimit: 0 });
 
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => setAway(!entry.isIntersecting));

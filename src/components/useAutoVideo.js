@@ -4,7 +4,7 @@ const START_LIMIT = 8000;
 
 // A muted video that starts on its own: autoplay refused, sound, hidden tab, search box and
 // reduced motion. `saveData` also waits for the visitor under data saver; `away` is out of view.
-export default function useAutoVideo(url, { saveData = false, away = false } = {}) {
+export default function useAutoVideo(url, { saveData = false, away = false, startLimit = START_LIMIT } = {}) {
   const ref = useRef(null);
   const wantsPlay = useRef(false);
   const awayRef = useRef(away);
@@ -77,14 +77,14 @@ export default function useAutoVideo(url, { saveData = false, away = false } = {
   }, [resume]);
 
   useEffect(() => {
-    if (!url || reduced || hidden || away || current.ready || current.failed || current.blocked) return;
+    if (!startLimit || !url || reduced || hidden || away || current.ready || current.failed || current.blocked) return;
     const timer = setTimeout(() => {
       wantsPlay.current = false;
       ref.current?.pause();
       patch({ failed: true });
-    }, START_LIMIT);
+    }, startLimit);
     return () => clearTimeout(timer);
-  }, [url, reduced, hidden, away, current.ready, current.failed, current.blocked, patch]);
+  }, [startLimit, url, reduced, hidden, away, current.ready, current.failed, current.blocked, patch]);
 
   const pause = () => {
     wantsPlay.current = false;
