@@ -38,7 +38,6 @@ const DestinationGuide = () => {
   const { t } = useTranslation();
   const text = useText();
   const mobile = useMediaQuery("(max-width:720px)", { noSsr: true });
-  const [video, dropVideo] = useDestinationVideo(destination);
 
   const [currentDestination, setCurrentDestination] = useState(null);
   const [clientLeads, setClientLeads] = useState([]);
@@ -50,6 +49,11 @@ const DestinationGuide = () => {
   const [mostViewed, setMostViewed] = useState([]);
   const [bestScored, setBestScored] = useState(null);
   const [emptiedTabs, setEmptiedTabs] = useState([]);
+
+  // on mobile what follows sits right under the photo: the video's room is kept from the first paint
+  const reserve = mobile;
+  const [video, dropVideo, listed] = useDestinationVideo(destination, reserve);
+  const waiting = loading || (reserve && listed === undefined);
 
   // ======================================================
   // Refs para secciones: usamos un object-ref estable
@@ -273,18 +277,18 @@ const DestinationGuide = () => {
   const appliedActivity = useRef(null);
   useEffect(() => {
     const id = guide.selectedActivity;
-    if (loading || !id || appliedActivity.current === id) return;
+    if (waiting || !id || appliedActivity.current === id) return;
     appliedActivity.current = id;
     handleActivitySelection(joinedIds.current.get(id) ?? id);
-  }, [loading, guide.selectedActivity]);
+  }, [waiting, guide.selectedActivity]);
 
   // Sections exist only after the data arrives, so the browser cannot jump to them itself.
   useEffect(() => {
     const id = window.location.hash.slice(1);
-    if (!loading && id) document.getElementById(id)?.scrollIntoView();
-  }, [loading]);
+    if (!waiting && id) document.getElementById(id)?.scrollIntoView();
+  }, [waiting]);
 
-  if (loading) return <LoadingComponent />;
+  if (waiting) return <LoadingComponent />;
 
   const name = currentDestination?.name;
   const country = countryOf(currentDestination);
@@ -332,7 +336,16 @@ const DestinationGuide = () => {
       onFail={dropVideo}
     />
   );
-  const videoHead = hero && (
+  // the same box as HeroVideo, with the photo, until the video is there (or if it never is)
+  const room = !media && reserve && listed && cover && (
+    <div className="st-video-wrap">
+      <div className={`st-video st-video-m${listed.vertical ? " st-tall" : ""}`}>
+        <img src={cover.url} alt={name} style={coverPosition && { objectPosition: coverPosition }} />
+      </div>
+      {text(caption) && <p className="st-w st-caption">{text(caption)}</p>}
+    </div>
+  );
+  const videoHead = (hero || room) && (
     <VideoHead
       className={mobile ? "st-w st-head st-videohead" : "st-split-text"}
       crumb={!mobile && `${t("destination.crumb")}${countryName ? ` / ${countryName}` : ""}`}
@@ -475,7 +488,7 @@ const DestinationGuide = () => {
           <NocheView
             name={name}
             country={countryName}
-            media={media}
+            media={media || room}
             split={split}
             cover={cover}
             gallery={gallery}
@@ -499,7 +512,7 @@ const DestinationGuide = () => {
           <>
             {split || (
               <>
-                {hero && mobile ? (
+                {(hero || room) && mobile ? (
                   videoHead
                 ) : (
                   <div
@@ -530,7 +543,7 @@ const DestinationGuide = () => {
                   </div>
                 )}
 
-                {media || (
+                {media || room || (
                   <>
                   {cover && (
                     <img
