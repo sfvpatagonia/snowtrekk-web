@@ -369,3 +369,37 @@ a.st-row:hover > span { color: var(--link); text-decoration: underline; }
   .st-cardsline ul { grid-template-columns: 1fr; gap: 26px; }
   .st-cardsline img { height: 200px; }
 }
+
+/* video at the top, over the photo (HeroVideo) */
+.st-video { position: relative; overflow: hidden; background: var(--soft); }
+.st-video > :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.st-video > video { transition: opacity .4s; }
+.st-video-hero { height: clamp(280px, 38vw, 560px); }
+.st-video-top { height: min(66vh, 620px); }
+.st-video-top > :is(img, video) { object-position: 50% 60%; mask-image: linear-gradient(#000 calc(100% - 90px), transparent); }
+.st-video-tall { width: 100%; aspect-ratio: 4 / 5; border-radius: 6px; }
+.st-video-m { width: 100%; aspect-ratio: 16 / 9; }
+.st-video-m.st-tall { aspect-ratio: 4 / 5; }
+.st-video-buttons { position: absolute; left: 14px; bottom: 14px; display: flex; gap: 8px; }
+.st-video-buttons button { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0 12px; border-radius: 6px; background: #10202e; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
+/* white ring on a dark one: visible over any video */
+.st-video-buttons button:focus-visible { outline: 3px solid #fff; outline-offset: 0; box-shadow: 0 0 0 6px #10202e; }
+
+/* a vertical video stands beside the head; it gets smaller before the page gets wider */
+.st-split { display: grid; grid-template-columns: minmax(0, 1fr) min(calc(min(78vh, 700px) * .8), 50%); gap: clamp(24px, 5vw, 64px); align-items: center; padding-top: 12px; }
+.st-split-text { container-type: inline-size; min-width: 0; }
+/* --word is the longest word of the name, which must not break */
+.st-split h1 { font-size: min(clamp(48px, 6.6vw, 94px), calc(100cqi / var(--word) / .75)); line-height: 1; }
+.st-split .st-meta { margin-top: 16px; }
+:is(.st-split, .st-videohead) .st-meta { color: var(--warm, var(--act)); }
+.st-first { max-width: 24em; margin-top: 28px; font-size: 24px; font-weight: 500; line-height: 1.35; }
+.st-split-text > :is(.st-btn, .st-actions) { margin-top: 32px; }
+.st-split .st-actions { flex-wrap: wrap; }
+
+@media (max-width: 720px) {
+  .st-head.st-videohead h1 { font-size: 38px; }
+  .st-head.st-videohead { padding-bottom: 14px; }
+  .st-videohead .st-meta { margin-top: 6px; font-size: 17px; }
+  .st-video-buttons { left: 12px; bottom: 12px; }
+  .st-video-buttons span { display: none; }
+}

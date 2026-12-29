@@ -147,6 +147,7 @@
     "book": "Reservar",
     "bookAt": "Reservar en {{place}}, en su página",
     "whatsappAt": "Escribir por WhatsApp a {{place}}",
+    "pauseVideo": "Pausar video",
     "ask": "Pedir reserva",
     "askAt": "Pedir reserva en {{place}}, por correo a {{name}}",
     "mailSubject": "Consulta de reserva: {{place}}",

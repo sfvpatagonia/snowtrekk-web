@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import About from "./About";
-import { HeadActions } from "./GuideSections";
+import { HeadActions, HeadMeta } from "./GuideSections";
 import NocheCards from "./NocheCards";
 import MobileCards from "./MobileCards";
 import { useMediaQuery } from "@mui/material";
-import { groupBusinesses, staysLine } from "./groupBusinesses";
+import { groupBusinesses } from "./groupBusinesses";
 
 // Focal point overrides so the subject of a cover photo stays visible.
 const SKIER_PHOTO = "1749592400573-ski-school-chamonix.jpg";
@@ -30,6 +30,8 @@ export default function NocheView({
   actions,
   caption,
   coverPosition,
+  media,
+  split,
 }) {
   const { t } = useTranslation();
   const mobile = useMediaQuery("(max-width:720px)", { noSsr: true });
@@ -38,14 +40,6 @@ export default function NocheView({
   const count = allBusinesses.length;
   const longName = (name?.length ?? 0) > 14;
   const showFilter = filterActive || groupBusinesses(allBusinesses).length > 6;
-  let businessLine = stayCount
-    ? staysLine(t, stayCount, count)
-    : count > 0 && t("destination.mountainBusinesses", { count });
-  // with buttons of its own in the head, the count is the way to the businesses
-  const linked = !stayCount && actions.length > 0 && Boolean(businessLine);
-  if (linked) businessLine = <a href="#providers">{businessLine}</a>;
-  // one string when there is no link: split text nodes render a pixel differently
-  const meta = linked ? [country && `${country}, `, businessLine] : [country, businessLine].filter(Boolean).join(", ");
   const coverStyle = coverPosition ? { objectPosition: coverPosition } : undefined;
   const whatToDo = mobile ? t("destination.whatToDoShort") : t("destination.whatToDo", { name });
   const photos = gallery.map((img, index) => (
@@ -55,7 +49,7 @@ export default function NocheView({
   const heading = (
     <>
       <h1 className="st-t">{name}</h1>
-      {(country || businessLine) && <p className="st-meta">{meta}</p>}
+      <HeadMeta country={country} stayCount={stayCount} count={count} actions={actions} />
     </>
   );
 
@@ -67,20 +61,24 @@ export default function NocheView({
             {heading}
             {actions.length > 0 && <HeadActions actions={actions} />}
           </div>
-          {cover && (
-            <div className={isSkier ? "stm-photo stm-skier" : "stm-photo"}>
-              <img style={coverStyle} src={cover.url} alt={name} />
-            </div>
-          )}
-          {cover && caption && <p className="st-w st-caption">{caption}</p>}
+          {media ||
+            (cover && (
+              <>
+                <div className={isSkier ? "stm-photo stm-skier" : "stm-photo"}>
+                  <img style={coverStyle} src={cover.url} alt={name} />
+                </div>
+                {caption && <p className="st-w st-caption">{caption}</p>}
+              </>
+            ))}
         </>
       ) : (
+        split || (
         <>
-          {cover && (
+          {media || (cover && (
             <div className={caption ? "st-top st-captioned" : "st-top"}>
               <img className={isSkier ? "st-skier" : undefined} style={coverStyle} src={cover.url} alt={name} />
             </div>
-          )}
+          ))}
           <div className={`st-w st-head${longName ? " st-long" : ""}${actions.length ? " st-acted" : ""}`} style={{ "--len": name?.length }}>
             <div>{heading}</div>
             <HeadActions actions={actions} hasStay={Boolean(stayCount)}>
@@ -91,8 +89,9 @@ export default function NocheView({
               )}
             </HeadActions>
           </div>
-          {cover && caption && <p className="st-w st-caption">{caption}</p>}
+          {!media && cover && caption && <p className="st-w st-caption">{caption}</p>}
         </>
+        )
       )}
 
       {before}
