@@ -5,16 +5,17 @@ import SearchIcon from "@mui/icons-material/Search";
 import CloseIcon from "@mui/icons-material/Close";
 import Photo from "@/components/Photo";
 import en from "@/i18n/locales/en.json";
-import es from "@/i18n/locales/es.json";
 import skiPasses from "@/skiPasses.json";
 import { buildIndex, search } from "./search";
 import "./search.css";
 
 const PAGE = 24;
-// both languages are searchable, whatever the page shows
-const COUNTRY_NAMES = Object.fromEntries(
-  Object.entries(es.countries).map(([key, name]) => [key, [key, en.countries?.[key], name].filter(Boolean)]),
-);
+// Spanish and English are searchable whatever the page shows, plus the visitor's language.
+// The Spanish names are here so its whole dictionary is not loaded for them.
+const SPANISH = {
+  Andorra: "Andorra", Argentina: "Argentina", Austria: "Austria", Canada: "Canadá", Chile: "Chile",
+  France: "Francia", Italy: "Italia", Spain: "España", Switzerland: "Suiza", "United States": "Estados Unidos",
+};
 
 const marked = () => Boolean(window.history.state?.stSearch);
 const announceSearch = (open) => window.dispatchEvent(new CustomEvent("st-search", { detail: open }));
@@ -33,14 +34,22 @@ const firstOf = (blocks, limit) => {
 
 // With onClose it is the "Buscar" overlay of the other pages: closing removes it.
 export default function SearchBox({ autoFocus = false, onClose }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const language = i18n.resolvedLanguage;
   const id = useId();
   const root = useRef(null);
   const input = useRef(null);
   const panel = useRef(null);
   const darkMode = useSelector((state) => state.theme.darkMode);
   const { destinations, status } = useSelector((state) => state.destinations);
-  const index = useMemo(() => buildIndex(destinations, skiPasses, COUNTRY_NAMES), [destinations]);
+  const index = useMemo(() => {
+    const local = i18n.getFixedT(language);
+    const names = Object.entries(SPANISH).map(([key, name]) => [
+      key,
+      [key, en.countries?.[key], name, local(`countries.${key}`, { defaultValue: key })].filter(Boolean),
+    ]);
+    return buildIndex(destinations, skiPasses, Object.fromEntries(names));
+  }, [destinations, i18n, language]);
   const [query, setQuery] = useState("");
   const [shown, setShown] = useState(false);
   const [limit, setLimit] = useState(PAGE);

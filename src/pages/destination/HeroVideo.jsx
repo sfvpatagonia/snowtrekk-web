@@ -8,7 +8,7 @@ import useAutoVideo from "@/components/useAutoVideo";
 
 // The video at the top of a destination, over its photo. `caption` describes the photo,
 // so it shows only while the photo is what is seen.
-export default function HeroVideo({ url, photo, name, position, className, caption, captionClass, onFail }) {
+export default function HeroVideo({ url, photo, name, position, className, caption, captionClass, captionLang, onFail }) {
   const { t } = useTranslation();
   const boxRef = useRef(null);
   const [away, setAway] = useState(false);
@@ -57,7 +57,7 @@ export default function HeroVideo({ url, photo, name, position, className, capti
           )}
         </div>
       </div>
-      {caption && !started && <p className={captionClass}>{caption}</p>}
+      {caption && !started && <p className={captionClass} lang={captionLang}>{caption}</p>}
     </div>
   );
 }

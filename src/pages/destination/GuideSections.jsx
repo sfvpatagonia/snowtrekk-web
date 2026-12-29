@@ -17,11 +17,11 @@ export function ExternalLink({ href, children }) {
   );
 }
 
-export function Head({ id, title, sub }) {
+export function Head({ id, title, sub, titleLang, subLang }) {
   return (
     <>
-      <h2 id={`${id}-title`} className="st-t st-h2">{title}</h2>
-      {sub && <p className="st-sub">{sub}</p>}
+      <h2 id={`${id}-title`} className="st-t st-h2" lang={titleLang}>{title}</h2>
+      {sub && <p className="st-sub" lang={subLang}>{sub}</p>}
     </>
   );
 }
@@ -95,7 +95,7 @@ export function HeadActions({ actions, hasStay, children }) {
     return (
       <div className="st-actions st-own">
         {actions.map((action, index) => (
-          <a key={action.to} className={index ? "st-btn st-btn-o" : "st-btn"} href={`#${action.to}`}>
+          <a key={action.to} className={index ? "st-btn st-btn-o" : "st-btn"} href={`#${action.to}`} lang={text.lang(action.label)}>
             {text(action.label)}
           </a>
         ))}
@@ -118,17 +118,17 @@ export function Stay({ name, stay }) {
   const { booking } = stay;
   return (
     <section id="dormir" className="st-w st-sec st-guide" aria-labelledby="dormir-title">
-      <Head id="dormir" title={t("destination.stayTitle")} sub={text(stay.subtitle)} />
+      <Head id="dormir" title={t("destination.stayTitle")} sub={text(stay.subtitle)} subLang={text.lang(stay.subtitle)} />
       {stay.groups.map((group) => (
         <Fragment key={group.id}>
-          {group.title && <h3 className="st-group">{text(group.title)}</h3>}
-          {group.title && group.note && <p className="st-note st-group-note">{linked(text(group.note))}</p>}
+          {group.title && <h3 className="st-group" lang={text.lang(group.title)}>{text(group.title)}</h3>}
+          {group.title && group.note && <p className="st-note st-group-note" lang={text.lang(group.note)}>{linked(text(group.note))}</p>}
           <ul className="st-places st-stay">
             {group.items.map((item) => (
               <li key={item.id}>
                 <ExternalLink href={item.url}>
-                  <b>{text(item.name)}</b> <span>{text(item.offers)}</span>{" "}
-                  {item.capacity && <span className="st-strong">{text(item.capacity)}</span>}
+                  <b lang={text.lang(item.name)}>{text(item.name)}</b> <span lang={text.lang(item.offers)}>{text(item.offers)}</span>{" "}
+                  {item.capacity && <span className="st-strong" lang={text.lang(item.capacity)}>{text(item.capacity)}</span>}
                 </ExternalLink>
                 {(item.booking ?? group.booking) && (
                   <Book
@@ -146,11 +146,11 @@ export function Stay({ name, stay }) {
       ))}
       {booking && (
         <p className="st-note">
-          {text(stay.note)} <a href={`mailto:${booking.email}`}>{booking.email}</a> {t("destination.or")}{" "}
+          <span lang={text.lang(stay.note)}>{text(stay.note)}</span> <a href={`mailto:${booking.email}`}>{booking.email}</a> {t("destination.or")}{" "}
           <a href={`tel:${booking.phone.replace(/[^+\d]/g, "")}`}>{booking.phone}</a>
         </p>
       )}
-      {!booking && stay.note && <p className="st-note">{text(stay.note)}</p>}
+      {!booking && stay.note && <p className="st-note" lang={text.lang(stay.note)}>{text(stay.note)}</p>}
     </section>
   );
 }
@@ -160,14 +160,14 @@ export function Evening({ name, evening }) {
   const text = useText();
   return (
     <section id="noche" className="st-w st-sec st-guide" aria-labelledby="noche-title">
-      <Head id="noche" title={t("destination.eveningTitle")} sub={text(evening.subtitle)} />
+      <Head id="noche" title={t("destination.eveningTitle")} sub={text(evening.subtitle)} subLang={text.lang(evening.subtitle)} />
       <div className={evening.photo ? "st-evening" : "st-evening st-nophoto"}>
         {evening.photo && <img src={evening.photo} alt={t("destination.eveningPhoto", { name })} loading="lazy" />}
         <ul className="st-places">
           {evening.items.map((item) => (
             <li key={item.id}>
               <ExternalLink href={item.url}>
-                <b>{text(item.title)}</b> <span>{text(item.offers)}</span> <span className="st-strong">{item.place}</span>
+                <b lang={text.lang(item.title)}>{text(item.title)}</b> <span lang={text.lang(item.offers)}>{text(item.offers)}</span> <span className="st-strong">{item.place}</span>
               </ExternalLink>
             </li>
           ))}

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
@@ -7,6 +8,7 @@ import userService from "../services/user";
 const apiUrl = import.meta.env.VITE_API_URL;
 
 export default function VerifyEmail() {
+  const { t } = useTranslation();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -52,48 +54,48 @@ export default function VerifyEmail() {
         {status === "confirm" && (
           <>
             <span className="text-5xl">⛷️</span>
-            <h1 className="text-xl font-bold dark:text-white">Confirmá tu cuenta</h1>
+            <h1 className="text-xl font-bold dark:text-white">{t("verify.title")}</h1>
             <p className="text-gray-500 dark:text-gray-300 text-sm">
-              Hacé clic para activar tu cuenta de Snowtrekk.
+              {t("verify.text")}
             </p>
             <button className="button mt-2" onClick={handleConfirm}>
-              Confirmar mi cuenta
+              {t("verify.confirm")}
             </button>
           </>
         )}
         {status === "verifying" && (
           <>
             <div className="w-10 h-10 border-4 border-[var(--color-500)] border-t-transparent rounded-full animate-spin" />
-            <p className="font-semibold text-lg dark:text-white">Verificando tu link...</p>
+            <p className="font-semibold text-lg dark:text-white">{t("verify.verifying")}</p>
           </>
         )}
         {status === "success" && (
           <>
             <span className="text-5xl">⛷️</span>
             <h1 className="text-2xl font-black text-[var(--color-600)] dark:text-[var(--color-400)]">
-              ¡Bienvenido a Snowtrekk!
+              {t("verify.welcome")}
             </h1>
-            <p className="text-gray-500 dark:text-gray-300">Redirigiendo...</p>
+            <p className="text-gray-500 dark:text-gray-300">{t("reset.redirecting")}</p>
           </>
         )}
         {status === "expired_resent" && (
           <>
             <span className="text-5xl">📧</span>
-            <h1 className="text-xl font-bold dark:text-white">Tu link venció</h1>
+            <h1 className="text-xl font-bold dark:text-white">{t("verify.expiredTitle")}</h1>
             <p className="text-gray-500 dark:text-gray-300 text-sm">
-              Pero ya te mandamos uno nuevo — revisá tu email de nuevo.
+              {t("verify.expiredText")}
             </p>
           </>
         )}
         {status === "error" && (
           <>
             <span className="text-5xl">❄️</span>
-            <h1 className="text-xl font-bold dark:text-white">Link inválido o expirado</h1>
+            <h1 className="text-xl font-bold dark:text-white">{t("reset.invalid")}</h1>
             <p className="text-gray-500 dark:text-gray-300 text-sm">
-              El link de acceso ya fue usado o expiró. Podés solicitar uno nuevo.
+              {t("verify.used")}
             </p>
             <a href="/join" className="button mt-2">
-              Solicitar nuevo link
+              {t("reset.newLink")}
             </a>
           </>
         )}

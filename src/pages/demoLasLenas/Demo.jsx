@@ -54,7 +54,7 @@ function Screen({ spanish, night, header = true, children }) {
   // a reset also clears what is typed or selected on the screen
   const [round, setRound] = useState(0);
   return (
-    <div className="st-dest lld" data-tema={night || darkMode ? "noche" : "nieve"} lang={spanish ? "es" : i18n.resolvedLanguage}>
+    <div className="st-dest lld" data-tema={night || darkMode ? "noche" : "nieve"} lang={spanish ? "es" : i18n.resolvedLanguage === "es" ? "es" : "en"}>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" />
       <Strip t={spanish ? i18n.getFixedT("es") : t} onReset={() => setRound(round + 1)} />
       {header && <Header />}

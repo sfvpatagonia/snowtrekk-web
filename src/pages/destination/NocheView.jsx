@@ -29,6 +29,8 @@ export default function NocheView({
   after,
   actions,
   caption,
+  captionLang,
+  descriptionLang,
   coverPosition,
   media,
   split,
@@ -67,7 +69,7 @@ export default function NocheView({
                 <div className={isSkier ? "stm-photo stm-skier" : "stm-photo"}>
                   <img style={coverStyle} src={cover.url} alt={name} />
                 </div>
-                {caption && <p className="st-w st-caption">{caption}</p>}
+                {caption && <p className="st-w st-caption" lang={captionLang}>{caption}</p>}
               </>
             ))}
         </>
@@ -89,7 +91,7 @@ export default function NocheView({
               )}
             </HeadActions>
           </div>
-          {!media && cover && caption && <p className="st-w st-caption">{caption}</p>}
+          {!media && cover && caption && <p className="st-w st-caption" lang={captionLang}>{caption}</p>}
         </>
         )
       )}
@@ -147,7 +149,7 @@ export default function NocheView({
             )}
             {description && (
               <div className="st-w">
-                <About key={description} description={description} />
+                <About key={description} description={description} lang={descriptionLang} />
               </div>
             )}
           </section>
@@ -156,7 +158,7 @@ export default function NocheView({
             {gallery.length > 0 && <div className="st-gal">{photos}</div>}
             {description && (
               <div>
-                <About key={description} name={name} description={description} />
+                <About key={description} name={name} description={description} lang={descriptionLang} />
               </div>
             )}
           </section>

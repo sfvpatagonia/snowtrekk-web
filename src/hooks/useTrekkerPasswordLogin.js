@@ -18,13 +18,13 @@ export function useTrekkerPasswordLogin(email) {
     try {
       const response = await userService.logIn({ email, password });
       if (!response.ok) {
-        setError(response.message || "Invalid credentials");
+        setError(response.message || "auth.errCredentials");
         return false;
       }
 
       const me = await userService.getMe();
       if (!me.ok) {
-        setError(me.message || "Could not load your account");
+        setError(me.message || "auth.errAccount");
         return false;
       }
 
@@ -32,7 +32,7 @@ export function useTrekkerPasswordLogin(email) {
       return true;
     } catch (err) {
       console.error(err);
-      setError("Ocurrió un error, intentá de nuevo");
+      setError("auth.errGeneric");
       return false;
     } finally {
       setLoading(false);

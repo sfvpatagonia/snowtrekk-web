@@ -219,10 +219,10 @@ const Footer = () => {
 
           <div className="flex gap-3 text-xs text-main-1000/60">
             <Link to="/admin/login" className="hover:text-main-1000">
-              Admin
+              {t("footer.admin")}
             </Link>
             <Link to="/business/login" className="hover:text-main-1000">
-              Business
+              {t("footer.business")}
             </Link>
           </div>
         </div>

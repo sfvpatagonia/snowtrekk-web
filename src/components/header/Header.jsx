@@ -131,7 +131,7 @@ const Header = () => {
         <Link to="/" className="flex h-full items-center">
           <img
             src={logo}
-            alt="Logo"
+            alt="Snowtrekk"
             className="h-full w-auto object-contain p-1"
           />
         </Link>

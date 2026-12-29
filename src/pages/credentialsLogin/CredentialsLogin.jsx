@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import { translate } from "@/i18n";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useState } from "react";
 import Header from "@/components/header/Header";
@@ -12,18 +14,19 @@ import { startAuthentication } from "@simplewebauthn/browser";
 
 const ROLE_CONFIG = {
   admin: {
-    heading: "Admin Login",
+    heading: "auth.adminTitle",
     redirectTo: "/admin",
-    mismatchMessage: "This account does not have admin access",
+    mismatchMessage: "auth.notAdmin",
   },
   business: {
-    heading: "Business Login",
+    heading: "auth.businessTitle",
     redirectTo: "/business/dashboard",
-    mismatchMessage: "This account is not a business account",
+    mismatchMessage: "auth.notBusiness",
   },
 };
 
 function CredentialsLogin({ allowedRole }) {
+  const { t } = useTranslation();
   const { heading, redirectTo, mismatchMessage } = ROLE_CONFIG[allowedRole];
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [errors, setErrors] = useState({});
@@ -33,7 +36,7 @@ function CredentialsLogin({ allowedRole }) {
   const [searchParams] = useSearchParams();
   const mfaNotice =
     allowedRole === "admin" && searchParams.get("reason") === "mfa"
-      ? "Please log in again with your security key."
+      ? "auth.mfaAgain"
       : "";
 
   const dispatch = useDispatch();
@@ -42,7 +45,7 @@ function CredentialsLogin({ allowedRole }) {
   const onSubmit = async (e) => {
     e.preventDefault();
     if (!formData.email || !formData.password) {
-      setErrors({ general: "Email and password are required" });
+      setErrors({ general: "auth.errRequired" });
       return;
     }
 
@@ -50,7 +53,7 @@ function CredentialsLogin({ allowedRole }) {
     try {
       const response = await userService.logIn(formData);
       if (!response.ok) {
-        setErrors({ general: response.message || "Invalid credentials" });
+        setErrors({ general: response.message || "auth.errCredentials" });
         return;
       }
 
@@ -62,7 +65,7 @@ function CredentialsLogin({ allowedRole }) {
       await finishLogin();
     } catch (error) {
       console.error(error);
-      setErrors({ general: "An error occurred when trying to log in" });
+      setErrors({ general: "auth.errLogin" });
     } finally {
       setLoading(false);
     }
@@ -90,8 +93,8 @@ function CredentialsLogin({ allowedRole }) {
         setErrors({
           general:
             opts.status === 409
-              ? "No security key registered for this account. Contact the other admin."
-              : "Security key verification failed",
+              ? "auth.errNoKey"
+              : "auth.errKey",
         });
         return;
       }
@@ -103,22 +106,22 @@ function CredentialsLogin({ allowedRole }) {
         setErrors({
           general:
             error?.name === "NotAllowedError" || error?.name === "AbortError"
-              ? "Cancelled or timed out. Try again."
-              : "Security key verification failed",
+              ? "auth.errKeyCancel"
+              : "auth.errKey",
         });
         return;
       }
 
       const verified = await webauthnService.verifyAuthentication(assertion);
       if (!verified.ok) {
-        setErrors({ general: "Security key verification failed" });
+        setErrors({ general: "auth.errKey" });
         return;
       }
 
       await finishLogin();
     } catch (error) {
       console.error(error);
-      setErrors({ general: "Security key verification failed" });
+      setErrors({ general: "auth.errKey" });
     } finally {
       setLoading(false);
     }
@@ -135,19 +138,19 @@ function CredentialsLogin({ allowedRole }) {
       <Header />
       <div className="flex flex-col items-center justify-start shadow bg-[url('/fondoLogin.jpg')] h-[100vh] bg-cover bg-center text-main-0 dark:text-main-1000">
         <div className="flex flex-col rounded bg-main-50 dark:bg-main-950 mt-8 px-8 justify-center items-center py-3 shadow-xl">
-          <h1 className="text-2xl font-bold my-4">{heading}</h1>
+          <h1 className="text-2xl font-bold my-4">{t(heading)}</h1>
 
           {mfaStep ? (
             <div className="flex flex-col gap-2 p-4 items-center max-w-xs text-center">
-              <p>Insert your security key and tap it. Enter its PIN if asked.</p>
-              <p className="text-red-600 dark:text-red-400">{errors.general}</p>
+              <p>{t("auth.mfaPrompt")}</p>
+              <p className="text-red-600 dark:text-red-400">{translate(errors.general)}</p>
               <button
                 type="button"
                 className="button"
                 disabled={loading}
                 onClick={onUseSecurityKey}
               >
-                Use security key
+                {t("auth.useKey")}
               </button>
               <button
                 type="button"
@@ -158,48 +161,48 @@ function CredentialsLogin({ allowedRole }) {
                   setErrors({});
                 }}
               >
-                Back
+                {t("auth.back")}
               </button>
             </div>
           ) : (
           <form onSubmit={onSubmit} className="flex flex-col gap-2 p-4">
-            {mfaNotice && <p className="text-sm">{mfaNotice}</p>}
+            {mfaNotice && <p className="text-sm">{t(mfaNotice)}</p>}
             <TextField
-              label="Email"
+              label={t("auth.email")}
               name="email"
               value={formData.email}
               onChange={handleChange}
               disabled={loading}
             />
             <PasswordField
-              label="Password"
+              label={t("auth.password")}
               name="password"
               value={formData.password}
               onChange={handleChange}
               disabled={loading}
             />
-            <p className="text-red-600 dark:text-red-400">{errors.general}</p>
+            <p className="text-red-600 dark:text-red-400">{translate(errors.general)}</p>
 
             <button className="button" disabled={loading}>
-              Login
+              {t("auth.signIn")}
             </button>
           </form>
           )}
 
           <p className="pb-4 text-sm">
             <Link to="/forgot-password" className="text-green-700 dark:text-green-500">
-              ¿Olvidaste tu contraseña?
+              {t("auth.forgot")}
             </Link>
           </p>
 
           {allowedRole === "business" && (
             <p className="py-4 text-sm">
-              ¿Todavía no activaste tu cuenta?{" "}
+              {t("auth.notActivated")}{" "}
               <Link
                 to="/stores/register"
                 className="text-green-700 dark:text-green-500"
               >
-                Registrá tu negocio
+                {t("auth.registerBusiness")}
               </Link>
             </p>
           )}

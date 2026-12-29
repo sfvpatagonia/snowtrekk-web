@@ -140,7 +140,8 @@
     "news": "Noticias",
     "join": "Sumate",
     "changeTheme": "Cambiar tema",
-    "cart": "Carrito"
+    "cart": "Carrito",
+    "language": "Idioma"
   },
   "destination": {
     "or": "o",
@@ -215,7 +216,8 @@
     "seeWebsite": "Ver sitio web",
     "about": "Sobre {{name}}",
     "readMore": "Leer más",
-    "readLess": "Leer menos"
+    "readLess": "Leer menos",
+    "bestScored": "La mejor puntuada"
   },
   "activities": {
     "Adapted Skiing": "Ski adaptado",
@@ -402,7 +404,9 @@
     "send": "Enviar",
     "contactError": "No pudimos enviar tu mensaje. Intentá nuevamente.",
     "contactSuccess": "Gracias. Recibimos tu mensaje.",
-    "copyright": "Copyright© 1999 - 2026 Snowtrekk"
+    "copyright": "Copyright© 1999 - 2026 Snowtrekk",
+    "admin": "Admin",
+    "business": "Business"
   },
   "suggestion": {
     "tab": "Estamos mejorando: dejanos una sugerencia",
@@ -417,16 +421,133 @@
     "message": "Este sitio usa cookies para darte la mejor experiencia.",
     "config": "Configurar",
     "reject": "Rechazar",
-    "acceptAll": "Aceptar todo"
+    "acceptAll": "Aceptar todo",
+    "title": "Preferencias de cookies",
+    "analytics": "Analíticas",
+    "preferences": "Preferencias",
+    "marketing": "Marketing",
+    "cancel": "Cancelar",
+    "save": "Guardar"
   },
   "serviceCard": {
     "at": "en",
     "difficulty": "Dificultad",
     "duration": "Duración",
     "score": "Puntaje",
-    "frequency": "Frecuencia"
+    "frequency": "Frecuencia",
+    "ad": "Ad",
+    "off": "{{n}}% OFF"
   },
   "notice": {
     "tuning": "Estamos afinando la plataforma — algunas funciones pueden variar en los próximos días."
+  },
+  "common": {
+    "loading": "Cargando..."
+  },
+  "auth": {
+    "joinTitle": "Sumate a Snowtrekk",
+    "checkEmail": "Revisá tu email",
+    "joinSent": "Te mandamos un link para entrar a tu cuenta. Expira en 24 horas.",
+    "welcomeBackName": "¡Hola de nuevo, {{name}}! Para tu seguridad, ingresá tu contraseña.",
+    "welcomeBackLink": "¡Hola de nuevo! Para tu seguridad, te vamos a mandar un link a tu mail.",
+    "yourEmail": "Tu email",
+    "email": "Email",
+    "password": "Contraseña",
+    "forgot": "¿Olvidaste tu contraseña?",
+    "marketing": "Quiero recibir novedades y ofertas",
+    "signingIn": "Ingresando...",
+    "signIn": "Ingresar",
+    "sending": "Enviando...",
+    "sendLink": "Enviarme el link",
+    "noAccount": "¿No tenés cuenta todavía?",
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña",
+    "errEmail": "Ingresá un email válido",
+    "errGeneric": "Ocurrió un error, intentá de nuevo",
+    "errCredentials": "Email o contraseña incorrectos",
+    "errAccount": "No pudimos cargar tu cuenta",
+    "errRequired": "Completá el email y la contraseña",
+    "errLogin": "Ocurrió un error al intentar ingresar",
+    "adminTitle": "Ingreso de administrador",
+    "businessTitle": "Ingreso de negocios",
+    "notAdmin": "Esta cuenta no tiene acceso de administrador",
+    "notBusiness": "Esta cuenta no es de un negocio",
+    "mfaAgain": "Volvé a ingresar con tu llave de seguridad.",
+    "mfaPrompt": "Conectá tu llave de seguridad y tocala. Si te lo pide, ingresá su PIN.",
+    "useKey": "Usar la llave de seguridad",
+    "back": "Volver",
+    "errNoKey": "Esta cuenta no tiene una llave de seguridad registrada. Escribile al otro administrador.",
+    "errKey": "No se pudo verificar la llave de seguridad",
+    "errKeyCancel": "Se canceló o venció el tiempo. Probá de nuevo.",
+    "notActivated": "¿Todavía no activaste tu cuenta?",
+    "registerBusiness": "Registrá tu negocio"
+  },
+  "reset": {
+    "title": "Recuperar contraseña",
+    "sent": "Si existe una cuenta verificada con ese email, te mandamos un link para elegir una nueva contraseña.",
+    "chooseTitle": "Elegí tu nueva contraseña",
+    "newPassword": "Nueva contraseña",
+    "passwordRule": "Mínimo 8 caracteres, 1 mayúscula y 1 número",
+    "save": "Guardar contraseña",
+    "saving": "Guardando...",
+    "updated": "¡Contraseña actualizada!",
+    "redirecting": "Redirigiendo...",
+    "invalid": "Link inválido o expirado",
+    "expired": "El link para restablecer tu contraseña ya fue usado o expiró.",
+    "newLink": "Solicitar nuevo link",
+    "error": "No pudimos restablecer tu contraseña"
+  },
+  "verify": {
+    "title": "Confirmá tu cuenta",
+    "text": "Hacé clic para activar tu cuenta de Snowtrekk.",
+    "confirm": "Confirmar mi cuenta",
+    "verifying": "Verificando tu link...",
+    "welcome": "¡Bienvenido a Snowtrekk!",
+    "expiredTitle": "Tu link venció",
+    "expiredText": "Pero ya te mandamos uno nuevo — revisá tu email de nuevo.",
+    "used": "El link de acceso ya fue usado o expiró. Podés solicitar uno nuevo."
+  },
+  "confirmEdit": {
+    "title": "Confirmá los cambios en tu perfil",
+    "text": "Hacé clic para aplicar los cambios que pediste en tu información personal.",
+    "confirm": "Confirmar cambios",
+    "applying": "Aplicando los cambios...",
+    "updated": "¡Perfil actualizado!",
+    "used": "El link de confirmación ya fue usado o expiró. Volvé a tu perfil para intentar de nuevo.",
+    "toProfile": "Ir a mi perfil"
+  },
+  "trekker": {
+    "title": "Completá tu perfil de Trekker",
+    "text": "Para comprar servicios o usar el chat con SnowtrekIA necesitamos algunos datos más.",
+    "name": "Nombre",
+    "lastName": "Apellido",
+    "country": "País",
+    "confirm": "Confirmar",
+    "errFields": "Completá todos los campos",
+    "errVerify": "No pudimos completar tu verificación"
+  },
+  "notFound": {
+    "title": "No encontramos esa página",
+    "home": "Ir al inicio"
+  },
+  "maintenance": {
+    "title": "Sitio en construcción",
+    "text": "Nuestro sitio está en construcción",
+    "soon": "Esta sección va a estar disponible pronto",
+    "back": "Volver"
+  },
+  "lead": {
+    "more": "Ver más",
+    "email": "Email:",
+    "phone": "Teléfono:",
+    "location": "Ubicación:",
+    "activities": "Actividades:",
+    "destinations": "Destinos",
+    "languages": "Idiomas",
+    "website": "Sitio web"
+  },
+  "messages": {
+    "shop": "Mensajes de tiendas",
+    "user": "Mensajes de usuarios"
   }
 }

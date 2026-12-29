@@ -1,9 +1,12 @@
+import { useTranslation } from "react-i18next";
+import { translate } from "@/i18n";
 import { useState } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import PasswordField from "@/components/PasswordField/PasswordField";
 import userService from "@/services/user";
 
 export default function ResetPassword() {
+  const { t } = useTranslation();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const token = searchParams.get("token");
@@ -20,7 +23,7 @@ export default function ResetPassword() {
     try {
       const response = await userService.resetPassword(token, newPassword);
       if (!response.ok) {
-        setError(response.message || "No pudimos restablecer tu contraseña");
+        setError(response.message || "reset.error");
         setStatus("form");
         return;
       }
@@ -28,7 +31,7 @@ export default function ResetPassword() {
       setStatus("success");
       setTimeout(() => navigate("/traveler/login"), 2000);
     } catch {
-      setError("Ocurrió un error, intentá de nuevo");
+      setError("auth.errGeneric");
       setStatus("form");
     }
   };
@@ -39,17 +42,17 @@ export default function ResetPassword() {
         {status === "form" && (
           <>
             <span className="text-5xl">🔑</span>
-            <h1 className="text-xl font-bold dark:text-white">Elegí tu nueva contraseña</h1>
+            <h1 className="text-xl font-bold dark:text-white">{t("reset.chooseTitle")}</h1>
             <form onSubmit={handleSubmit} className="flex flex-col gap-2 w-full">
               <PasswordField
-                label="Nueva contraseña"
+                label={t("reset.newPassword")}
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                helperText="Mínimo 8 caracteres, 1 mayúscula y 1 número"
+                helperText={t("reset.passwordRule")}
               />
-              {error && <p className="text-red-600 dark:text-red-400 text-sm">{error}</p>}
+              {error && <p className="text-red-600 dark:text-red-400 text-sm">{translate(error)}</p>}
               <button className="button mt-2" type="submit">
-                Guardar contraseña
+                {t("reset.save")}
               </button>
             </form>
           </>
@@ -57,27 +60,27 @@ export default function ResetPassword() {
         {status === "submitting" && (
           <>
             <div className="w-10 h-10 border-4 border-[var(--color-500)] border-t-transparent rounded-full animate-spin" />
-            <p className="font-semibold text-lg dark:text-white">Guardando...</p>
+            <p className="font-semibold text-lg dark:text-white">{t("reset.saving")}</p>
           </>
         )}
         {status === "success" && (
           <>
             <span className="text-5xl">✅</span>
             <h1 className="text-2xl font-black text-[var(--color-600)] dark:text-[var(--color-400)]">
-              ¡Contraseña actualizada!
+              {t("reset.updated")}
             </h1>
-            <p className="text-gray-500 dark:text-gray-300">Redirigiendo...</p>
+            <p className="text-gray-500 dark:text-gray-300">{t("reset.redirecting")}</p>
           </>
         )}
         {status === "error" && (
           <>
             <span className="text-5xl">❄️</span>
-            <h1 className="text-xl font-bold dark:text-white">Link inválido o expirado</h1>
+            <h1 className="text-xl font-bold dark:text-white">{t("reset.invalid")}</h1>
             <p className="text-gray-500 dark:text-gray-300 text-sm">
-              El link para restablecer tu contraseña ya fue usado o expiró.
+              {t("reset.expired")}
             </p>
             <a href="/forgot-password" className="button mt-2">
-              Solicitar nuevo link
+              {t("reset.newLink")}
             </a>
           </>
         )}
