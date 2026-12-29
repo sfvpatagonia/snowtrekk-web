@@ -38,7 +38,24 @@ for (const [id, guide] of Object.entries(destinations)) {
   const sections = [guide.stay && { id: "dormir" }, guide.evening && { id: "noche" }, ...extras, { id: "providers" }].filter(Boolean);
   // ids are unique among the sections of the page and inside each list
   unique(sections, `${at} sections`);
-  unique(guide.stay?.items ?? [], `${at}.stay.items`);
+  const groups = guide.stay?.groups ?? [{ id: "all", booking: guide.stay?.booking, items: guide.stay?.items ?? [] }];
+  unique(groups, `${at}.stay.groups`);
+  const places = groups.flatMap((group) => group.items ?? []);
+  unique(places, `${at}.stay.items`);
+  for (const group of groups) {
+    if (guide.stay?.groups && (!group.id || !group.title || !group.note)) errors.push(`${at}.stay: group "${group.id}" needs id, title and note`);
+    for (const item of group.items ?? []) {
+      const booking = item.booking ?? group.booking;
+      const type = booking?.type ?? "email";
+      const valid = {
+        site: /^https:\/\/\S+$/.test(booking?.url),
+        email: /^\S+@\S+\.\S+$/.test(booking?.email),
+        whatsapp: /^\d{8,15}$/.test(booking?.phone),
+      };
+      if (!booking) errors.push(`${at}.stay.${item.id}: no booking`);
+      else if (!valid[type]) errors.push(`${at}.stay.${item.id}: booking "${type}" lacks a valid field`);
+    }
+  }
   unique(guide.evening?.items ?? [], `${at}.evening.items`);
   for (const block of extras) {
     if (!TYPES.includes(block.type)) errors.push(`${at}.${block.id}: unknown type "${block.type}"`);

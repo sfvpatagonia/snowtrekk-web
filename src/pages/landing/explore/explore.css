@@ -35,6 +35,12 @@
 .x-contain { object-fit: contain; }
 .x-sound { position: absolute; left: 14px; top: 14px; display: flex; align-items: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0 12px; border-radius: 6px; background: #10202e; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
 .x-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #10202e; color: #fff; cursor: pointer; }
+.x-step { position: absolute; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #10202e; color: #fff; cursor: pointer; }
+.x-prev { left: 14px; }
+.x-next { right: 14px; }
+/* white ring on a dark one: visible over any video */
+.st-explore .x-step:focus-visible { outline: 3px solid #fff; outline-offset: 0; box-shadow: 0 0 0 6px #10202e; }
+.x-count { position: absolute; right: 14px; top: 14px; display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 6px; background: #10202e; color: #fff; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .x-bar { position: absolute; inset: auto 0 0; height: 5px; background: #ffffff55; }
 .x-bar i { display: block; height: 100%; background: #b5027a; }
 .x-side { display: flex; flex-direction: column; min-width: 0; }
@@ -90,6 +96,9 @@
 
   .x-main { display: block; padding: 0; }
   .x-video { border-radius: 0; }
+  .x-step { width: 44px; height: 44px; }
+  .x-prev { left: 10px; }
+  .x-next { right: 10px; }
   .x-video.x-vert { aspect-ratio: 1 / 1; }
   .x-side { padding: 14px 20px 0; }
   .x-side h1 { order: -3; font-size: 27px; }

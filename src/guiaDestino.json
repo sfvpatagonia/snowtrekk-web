@@ -4,20 +4,46 @@
     "32b885ba-d707-4d04-85bc-ed99ada336d7": {
       "name": "Las Leñas",
       "descriptionEs": "Las Leñas es uno de los centros de ski y snowboard más importantes de la Argentina y de América. Está en el valle del mismo nombre, en el sur de la provincia de Mendoza, al noroeste del departamento de Malargüe y dentro de la cordillera de los Andes. Por tierra se llega desde Buenos Aires por la RN 188, desde Córdoba y Rosario por la RN 40, y desde Mendoza por la ruta provincial 222.\nPor avión, por el Aeropuerto Internacional de Malargüe y el Aeropuerto Nacional de San Rafael.",
-      "outbound": {
-        "host": "laslenas.com",
-        "campaign": "las-lenas"
-      },
+      "outbound": [
+        {
+          "host": "laslenas.com",
+          "campaign": "las-lenas"
+        },
+        {
+          "host": "hotelclubdelanieve.com.ar",
+          "campaign": "las-lenas"
+        },
+        {
+          "host": "apartur.com.ar",
+          "campaign": "las-lenas"
+        },
+        {
+          "host": "maxisol.com.ar",
+          "campaign": "las-lenas"
+        },
+        {
+          "host": "hotelhualum.com.ar",
+          "campaign": "las-lenas"
+        },
+        {
+          "host": "losmolleshotel.com",
+          "campaign": "las-lenas"
+        },
+        {
+          "host": "hotellahuenco.com",
+          "campaign": "las-lenas"
+        },
+        {
+          "host": "complejolosmolles.com",
+          "campaign": "las-lenas"
+        }
+      ],
       "stay": {
         "subtitle": {
-          "es": "Todo dentro del complejo de Las Leñas.",
-          "en": "All inside the Las Leñas resort."
+          "es": "En el valle, y en Los Molles sobre la misma ruta.",
+          "en": "In the valley, and in Los Molles on the same road."
         },
-        "note": {
-          "es": "La reserva se hace directo con Las Leñas:",
-          "en": "You book directly with Las Leñas:"
-        },
-        "checkedOn": "2026-12-27",
+        "checkedOn": "2026-12-28",
         "sources": [
           "https://laslenas.com/alojamientos/hotel-piscis/",
           "https://laslenas.com/alojamientos/hotel-virgo/",
@@ -29,126 +55,355 @@
           "https://laslenas.com/compra-y-reserva-solo-por-canales-oficiales/"
         ],
         "bookingSite": "https://laslenas.com/",
-        "items": [
+        "groups": [
           {
-            "id": "piscis",
-            "name": {
-              "es": "Hotel Piscis",
-              "en": "Hotel Piscis"
+            "id": "centro",
+            "title": {
+              "es": "Se reservan con el centro",
+              "en": "Booked through the ski area"
             },
-            "offers": {
-              "es": "Spa, piscina interior y exterior",
-              "en": "Spa, indoor and outdoor pools"
+            "note": {
+              "es": "Escribí a reservas@laslenas.com o llamá al +54 11 4819-6060",
+              "en": "Write to reservas@laslenas.com or call +54 11 4819-6060"
             },
-            "capacity": {
-              "es": "90 habitaciones y 8 suites",
-              "en": "90 rooms and 8 suites"
+            "booking": {
+              "type": "email",
+              "email": "reservas@laslenas.com",
+              "phone": "+54 11 4819-6060",
+              "source": "https://laslenas.com/compra-y-reserva-solo-por-canales-oficiales/",
+              "checkedOn": "2026-12-28"
             },
-            "url": "https://laslenas.com/alojamientos/hotel-piscis/"
+            "items": [
+              {
+                "id": "piscis",
+                "name": {
+                  "es": "Hotel Piscis",
+                  "en": "Hotel Piscis"
+                },
+                "offers": {
+                  "es": "Spa, piscina interior y exterior",
+                  "en": "Spa, indoor and outdoor pools"
+                },
+                "capacity": {
+                  "es": "90 habitaciones y 8 suites",
+                  "en": "90 rooms and 8 suites"
+                },
+                "url": "https://laslenas.com/alojamientos/hotel-piscis/"
+              },
+              {
+                "id": "virgo",
+                "name": {
+                  "es": "Hotel Virgo",
+                  "en": "Hotel Virgo"
+                },
+                "offers": {
+                  "es": "Spa, piscina interior y exterior",
+                  "en": "Spa, indoor and outdoor pools"
+                },
+                "capacity": {
+                  "es": "97 habitaciones y 3 suites",
+                  "en": "97 rooms and 3 suites"
+                },
+                "url": "https://laslenas.com/alojamientos/hotel-virgo/"
+              },
+              {
+                "id": "aries",
+                "name": {
+                  "es": "Hotel Aries",
+                  "en": "Hotel Aries"
+                },
+                "offers": {
+                  "es": "Spa, piscina exterior, kids club",
+                  "en": "Spa, outdoor pool, kids club"
+                },
+                "capacity": {
+                  "es": "100 habitaciones y 4 suites",
+                  "en": "100 rooms and 4 suites"
+                },
+                "url": "https://laslenas.com/alojamientos/hotel-aries/"
+              },
+              {
+                "id": "acuario",
+                "name": {
+                  "es": "Hotel Acuario",
+                  "en": "Hotel Acuario"
+                },
+                "offers": {
+                  "es": "Chico, al pie de las pistas",
+                  "en": "Small, at the foot of the slopes"
+                },
+                "capacity": {
+                  "es": "40 habitaciones, 2 dúplex y 1 suite",
+                  "en": "40 rooms, 2 duplexes and 1 suite"
+                },
+                "url": "https://laslenas.com/alojamientos/acuario/"
+              },
+              {
+                "id": "escorpio",
+                "name": {
+                  "es": "Hotel Escorpio",
+                  "en": "Hotel Escorpio"
+                },
+                "offers": {
+                  "es": "El primer hotel de Las Leñas",
+                  "en": "The first hotel in Las Leñas"
+                },
+                "capacity": {
+                  "es": "47 habitaciones y 2 departamentos",
+                  "en": "47 rooms and 2 apartments"
+                },
+                "url": "https://laslenas.com/alojamientos/hotel-escorpio/"
+              },
+              {
+                "id": "hostel",
+                "name": {
+                  "es": "Hostel Las Leñas",
+                  "en": "Hostel Las Leñas"
+                },
+                "offers": {
+                  "es": "Cocina compartida, lockers",
+                  "en": "Shared kitchen, lockers"
+                },
+                "capacity": {
+                  "es": "72 camas",
+                  "en": "72 beds"
+                },
+                "url": "https://laslenas.com/alojamientos/hotel-hostel/"
+              },
+              {
+                "id": "aparts",
+                "name": {
+                  "es": "Otros departamentos",
+                  "en": "Other apartments"
+                },
+                "offers": {
+                  "es": "Cirrus, Atenas, Esparta, Corinto y Tebas",
+                  "en": "Cirrus, Atenas, Esparta, Corinto and Tebas"
+                },
+                "capacity": {
+                  "es": "Para 2 a 7 personas",
+                  "en": "For 2 to 7 people"
+                },
+                "url": "https://laslenas.com/alojamientos/hotel-aparts/"
+              }
+            ]
           },
           {
-            "id": "virgo",
-            "name": {
-              "es": "Hotel Virgo",
-              "en": "Hotel Virgo"
+            "id": "independientes",
+            "title": {
+              "es": "Independientes, en el valle",
+              "en": "Independent, in the valley"
             },
-            "offers": {
-              "es": "Spa, piscina interior y exterior",
-              "en": "Spa, indoor and outdoor pools"
+            "note": {
+              "es": "Cada uno toma sus propias reservas.",
+              "en": "Each one takes its own bookings."
             },
-            "capacity": {
-              "es": "97 habitaciones y 3 suites",
-              "en": "97 rooms and 3 suites"
-            },
-            "url": "https://laslenas.com/alojamientos/hotel-virgo/"
+            "items": [
+              {
+                "id": "club-de-la-nieve",
+                "name": {
+                  "es": "Hotel Club de la Nieve",
+                  "en": "Hotel Club de la Nieve"
+                },
+                "offers": {
+                  "es": "Al pie de las pistas, media pensión, piscina climatizada",
+                  "en": "At the foot of the slopes, half board, heated pool"
+                },
+                "capacity": {
+                  "es": "Habitaciones y departamentos, para 2 a 5 personas",
+                  "en": "Rooms and apartments, for 2 to 5 people"
+                },
+                "url": "https://www.hotelclubdelanieve.com.ar/",
+                "booking": {
+                  "type": "site",
+                  "url": "https://direct-book.com/properties/hotelclubdelanieve"
+                },
+                "checkedOn": "2026-12-28",
+                "sources": [
+                  "https://www.hotelclubdelanieve.com.ar/ski-in-out",
+                  "https://www.hotelclubdelanieve.com.ar/habitaciones",
+                  "https://www.hotelclubdelanieve.com.ar/gastronomia"
+                ]
+              },
+              {
+                "id": "apartur",
+                "name": {
+                  "es": "Apartur Las Leñas",
+                  "en": "Apartur Las Leñas"
+                },
+                "offers": {
+                  "es": "Departamentos a pasos de las pistas",
+                  "en": "Apartments steps from the slopes"
+                },
+                "capacity": {
+                  "es": "Para 3 a 8 personas",
+                  "en": "For 3 to 8 people"
+                },
+                "url": "https://apartur.com.ar/en/apartur-las-lenas/",
+                "booking": {
+                  "type": "site",
+                  "url": "https://apartur.com.ar/en/apartur-las-lenas/"
+                },
+                "checkedOn": "2026-12-28",
+                "sources": [
+                  "https://apartur.com.ar/en/apartur-las-lenas/"
+                ]
+              },
+              {
+                "id": "geminis",
+                "name": {
+                  "es": "Géminis Apart",
+                  "en": "Géminis Apart"
+                },
+                "offers": {
+                  "es": "Piscina cubierta climatizada y sauna",
+                  "en": "Heated indoor pool and sauna"
+                },
+                "capacity": {
+                  "es": "Para 2 a 7 personas",
+                  "en": "For 2 to 7 people"
+                },
+                "url": "https://www.maxisol.com.ar/geminis",
+                "booking": {
+                  "type": "email",
+                  "email": "info@maxisol.com.ar",
+                  "with": "Maxisol"
+                },
+                "checkedOn": "2026-12-28",
+                "sources": [
+                  "https://www.maxisol.com.ar/geminis"
+                ]
+              },
+              {
+                "id": "delphos",
+                "name": {
+                  "es": "Delphos Apart",
+                  "en": "Delphos Apart"
+                },
+                "offers": {
+                  "es": "Con acceso a la piscina de Géminis",
+                  "en": "With access to the pool at Géminis"
+                },
+                "capacity": {
+                  "es": "Para 2 a 10 personas",
+                  "en": "For 2 to 10 people"
+                },
+                "url": "https://www.maxisol.com.ar/delphos",
+                "booking": {
+                  "type": "email",
+                  "email": "info@maxisol.com.ar",
+                  "with": "Maxisol"
+                },
+                "checkedOn": "2026-12-28",
+                "sources": [
+                  "https://www.maxisol.com.ar/delphos"
+                ]
+              }
+            ]
           },
           {
-            "id": "aries",
-            "name": {
-              "es": "Hotel Aries",
-              "en": "Hotel Aries"
+            "id": "los-molles",
+            "title": {
+              "es": "En Los Molles, a unos 20 km",
+              "en": "In Los Molles, about 20 km away"
             },
-            "offers": {
-              "es": "Spa, piscina exterior, kids club",
-              "en": "Spa, outdoor pool, kids club"
+            "note": {
+              "es": "Sobre la ruta 222. Al reservar, preguntá por el traslado a las pistas.",
+              "en": "On route 222. When you book, ask about transport to the slopes."
             },
-            "capacity": {
-              "es": "100 habitaciones y 4 suites",
-              "en": "100 rooms and 4 suites"
-            },
-            "url": "https://laslenas.com/alojamientos/hotel-aries/"
-          },
-          {
-            "id": "acuario",
-            "name": {
-              "es": "Hotel Acuario",
-              "en": "Hotel Acuario"
-            },
-            "offers": {
-              "es": "Chico, al pie de las pistas",
-              "en": "Small, at the foot of the slopes"
-            },
-            "capacity": {
-              "es": "40 habitaciones, 2 dúplex y 1 suite",
-              "en": "40 rooms, 2 duplexes and 1 suite"
-            },
-            "url": "https://laslenas.com/alojamientos/acuario/"
-          },
-          {
-            "id": "escorpio",
-            "name": {
-              "es": "Hotel Escorpio",
-              "en": "Hotel Escorpio"
-            },
-            "offers": {
-              "es": "El primer hotel de Las Leñas",
-              "en": "The first hotel in Las Leñas"
-            },
-            "capacity": {
-              "es": "47 habitaciones y 2 departamentos",
-              "en": "47 rooms and 2 apartments"
-            },
-            "url": "https://laslenas.com/alojamientos/hotel-escorpio/"
-          },
-          {
-            "id": "hostel",
-            "name": {
-              "es": "Hostel Las Leñas",
-              "en": "Hostel Las Leñas"
-            },
-            "offers": {
-              "es": "Cocina compartida, lockers",
-              "en": "Shared kitchen, lockers"
-            },
-            "capacity": {
-              "es": "72 camas",
-              "en": "72 beds"
-            },
-            "url": "https://laslenas.com/alojamientos/hotel-hostel/"
-          },
-          {
-            "id": "aparts",
-            "name": {
-              "es": "Departamentos y aparts",
-              "en": "Apartments"
-            },
-            "offers": {
-              "es": "Géminis, Club de la Nieve, Cirrus y más",
-              "en": "Géminis, Club de la Nieve, Cirrus and more"
-            },
-            "capacity": {
-              "es": "Para 2 a 8 personas",
-              "en": "For 2 to 8 people"
-            },
-            "url": "https://laslenas.com/alojamientos/hotel-aparts/"
+            "items": [
+              {
+                "id": "hualum",
+                "name": {
+                  "es": "Hotel Hualum",
+                  "en": "Hotel Hualum"
+                },
+                "offers": {
+                  "es": "Restaurante, bar y fogón",
+                  "en": "Restaurant, bar and fireside area"
+                },
+                "capacity": {
+                  "es": "Abre en invierno y en verano",
+                  "en": "Open in winter and summer"
+                },
+                "url": "https://www.hotelhualum.com.ar/",
+                "booking": {
+                  "type": "email",
+                  "email": "info@hotelhualum.com.ar"
+                },
+                "checkedOn": "2026-12-28",
+                "sources": [
+                  "https://www.hotelhualum.com.ar/",
+                  "https://www.hotelhualum.com.ar/contacto.html"
+                ]
+              },
+              {
+                "id": "los-molles-hotel",
+                "name": {
+                  "es": "Los Molles Hotel",
+                  "en": "Los Molles Hotel"
+                },
+                "offers": {
+                  "es": "Restaurante, desayuno y cena",
+                  "en": "Restaurant, breakfast and dinner"
+                },
+                "url": "https://www.losmolleshotel.com/",
+                "booking": {
+                  "type": "whatsapp",
+                  "phone": "5492615886772"
+                },
+                "checkedOn": "2026-12-28",
+                "sources": [
+                  "https://www.losmolleshotel.com/"
+                ]
+              },
+              {
+                "id": "lahuen-co",
+                "name": {
+                  "es": "Hotel Termas Lahuen-Có",
+                  "en": "Hotel Termas Lahuen-Có"
+                },
+                "offers": {
+                  "es": "Hotel de termas, con restaurante",
+                  "en": "Hot springs hotel, with a restaurant"
+                },
+                "url": "https://www.hotellahuenco.com/",
+                "booking": {
+                  "type": "email",
+                  "email": "reservas@hotellahuenco.com"
+                },
+                "checkedOn": "2026-12-28",
+                "sources": [
+                  "https://www.hotellahuenco.com/reservar"
+                ]
+              },
+              {
+                "id": "complejo-los-molles",
+                "name": {
+                  "es": "Complejo Los Molles",
+                  "en": "Complejo Los Molles"
+                },
+                "offers": {
+                  "es": "Cabañas con cocina y estufa a leña",
+                  "en": "Cabins with kitchen and wood stove"
+                },
+                "capacity": {
+                  "es": "Para 2 a 8 personas",
+                  "en": "For 2 to 8 people"
+                },
+                "url": "https://www.complejolosmolles.com/cabanas",
+                "booking": {
+                  "type": "whatsapp",
+                  "phone": "5492604591654"
+                },
+                "checkedOn": "2026-12-28",
+                "sources": [
+                  "https://www.complejolosmolles.com/cabanas"
+                ]
+              }
+            ]
           }
-        ],
-        "booking": {
-          "email": "reservas@laslenas.com",
-          "phone": "+54 11 4819-6060",
-          "source": "https://laslenas.com/compra-y-reserva-solo-por-canales-oficiales/",
-          "checkedOn": "2026-12-28"
-        }
+        ]
       },
       "evening": {
         "subtitle": {
