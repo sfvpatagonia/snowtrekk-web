@@ -50,8 +50,8 @@ const DestinationGuide = () => {
   const [bestScored, setBestScored] = useState(null);
   const [emptiedTabs, setEmptiedTabs] = useState([]);
 
-  // the dark mobile page puts what follows right under the photo: the video's room is kept from the first paint
-  const reserve = mobile && Boolean(darkMode);
+  // on mobile what follows sits right under the photo: the video's room is kept from the first paint
+  const reserve = mobile;
   const [video, dropVideo, listed] = useDestinationVideo(destination, reserve);
   const waiting = loading || (reserve && listed === undefined);
 
@@ -345,7 +345,7 @@ const DestinationGuide = () => {
       {text(caption) && <p className="st-w st-caption">{text(caption)}</p>}
     </div>
   );
-  const videoHead = hero && (
+  const videoHead = (hero || room) && (
     <VideoHead
       className={mobile ? "st-w st-head st-videohead" : "st-split-text"}
       crumb={!mobile && `${t("destination.crumb")}${countryName ? ` / ${countryName}` : ""}`}
@@ -512,7 +512,7 @@ const DestinationGuide = () => {
           <>
             {split || (
               <>
-                {hero && mobile ? (
+                {(hero || room) && mobile ? (
                   videoHead
                 ) : (
                   <div
@@ -543,7 +543,7 @@ const DestinationGuide = () => {
                   </div>
                 )}
 
-                {media || (
+                {media || room || (
                   <>
                   {cover && (
                     <img
