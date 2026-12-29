@@ -6,11 +6,11 @@ export function step(playlist, video, direction) {
   return playlist[(at + direction + playlist.length) % playlist.length];
 }
 
-// Videos in the admin's order (destination, then video; order 0 is hidden), and the
-// carousel: featured destinations with a video in that order, then the rest.
+// Videos in the admin's order (destination, then video; order 0 is hidden, and so is
+// one kept off the carousel), and the carousel: featured destinations with a video in that order, then the rest.
 export function buildPlaylist(videos, featured) {
   const ordered = (Array.isArray(videos) ? videos : [])
-    .filter((video) => video.videoOrder !== 0)
+    .filter((video) => video.videoOrder !== 0 && video.inCarousel !== false)
     .sort((a, b) => a.destinationOrder - b.destinationOrder || a.videoOrder - b.videoOrder);
   const byDestination = new Map();
   for (const video of ordered) {

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Header from "@/components/header/Header";
 import CountryTab from "./components/CountryTab";
@@ -18,12 +18,14 @@ import EmailTab from "./components/EmailTab";
 import ShopServiceTab from "./components/ShopServiceTab";
 import CollectorTab from "./components/CollectorTab";
 import UsersTab from "./components/usersTab/UsersTab";
-import VideosTab from "./components/videosTab/VideosTab";
 import ShopsTab from "./components/shopsTab/ShopsTab";
 import StatsTab from "./components/statsTab/StatsTab";
 import TrackMapTab from "./components/trackMapTab/TrackMapTab";
 import SecurityKeysTab from "./components/SecurityKeysTab";
 import webauthnService from "@/services/webauthn";
+
+// its own chunk: the public pages do not carry it
+const VideosTab = lazy(() => import("./components/videosTab/VideosTab"));
 
 const Admin = () => {
   const location = useLocation();
@@ -282,24 +284,9 @@ const Admin = () => {
         );
       case "videos":
         return (
-          <VideosTab
-            darkMode={darkMode}
-            active={tab === "videos"}
-            data={[
-              leads,
-              setLeads,
-              countries,
-              setCountries,
-              areas,
-              setAreas,
-              cities,
-              setCities,
-              destinations,
-              setDestinations,
-              activities,
-              setActivities,
-            ]}
-          />
+          <Suspense fallback={null}>
+            <VideosTab active={tab === "videos"} />
+          </Suspense>
         );
       case "trackmap":
         return <TrackMapTab />;
@@ -356,12 +343,15 @@ const Admin = () => {
     window.open(result.url, "_blank");
   };
 
+  // The videos screen is used from a phone: there the menu goes on top, in one row,
+  // so the screen gets the whole width.
+  const narrow = tab === "videos";
   return (
     <div>
       <Header />
-      <div className="grid grid-cols-[1fr_7fr] max-h-[calc(100vh-60px)] h-[calc(100vh-60px)] justify-start">
-        <aside className="flex flex-col py-12 px-4 border-r-2 border-main-500 bg-main-100 dark:bg-main-900">
-          <ul className="flex flex-col gap-4 pt-2 px-4 text-sm">
+      <div className={`grid grid-cols-[1fr_7fr] max-h-[calc(100vh-60px)] h-[calc(100vh-60px)] justify-start ${narrow ? "max-md:grid-cols-1 max-md:grid-rows-[auto_1fr]" : ""}`}>
+        <aside className={`flex flex-col py-12 px-4 border-r-2 border-main-500 bg-main-100 dark:bg-main-900 ${narrow ? "max-md:min-w-0 max-md:border-r-0 max-md:border-b-2 max-md:py-2" : ""}`}>
+          <ul className={`flex flex-col gap-4 pt-2 px-4 text-sm ${narrow ? "max-md:flex-row max-md:gap-2 max-md:overflow-x-auto max-md:px-0 max-md:pb-2 max-md:*:shrink-0" : ""}`}>
             <li
               className={`button ${tab === "stats" ? "active" : ""}`}
               onClick={() => setTab("stats")}
