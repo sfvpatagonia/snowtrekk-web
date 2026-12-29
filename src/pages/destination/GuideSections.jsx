@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import { withSource } from "./guideData";
 import useText from "./guideText";
@@ -24,9 +25,16 @@ export function Head({ id, title, sub }) {
   );
 }
 
-// Opens an email to the resort, already written; the visitor sends it. Snowtrekk receives nothing.
-function AskToBook({ name, place, email }) {
+// The button of a place: its booking page, or an email or WhatsApp message already written.
+// Nothing is sent from here; the visitor sends it.
+function Book({ booking, place, resort, own, campaign }) {
   const { t } = useTranslation();
+  if (booking.type === "site")
+    return (
+      <a className="st-ask" href={withSource(booking.url, campaign)} target="_blank" rel="noopener noreferrer" aria-label={t("destination.bookAt", { place })}>
+        {t("destination.book")}
+      </a>
+    );
   const body = [
     t("destination.mailHello", { place }),
     t("destination.mailArrival"),
@@ -35,17 +43,36 @@ function AskToBook({ name, place, email }) {
     "",
     t("destination.mailSource"),
   ].join("\r\n");
+  if (booking.type === "whatsapp")
+    return (
+      <a className="st-ask" href={`https://wa.me/${booking.phone}?text=${encodeURIComponent(body)}`} target="_blank" rel="noopener noreferrer" aria-label={t("destination.whatsappAt", { place })}>
+        WhatsApp
+      </a>
+    );
   const subject = t("destination.mailSubject", { place });
   return (
     <a
       className="st-ask"
-      href={`mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`}
-      aria-label={t("destination.askAt", { place, name })}
+      href={`mailto:${booking.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`}
+      aria-label={t("destination.askAt", { place, name: booking.with ?? (own ? place : resort) })}
     >
       {t("destination.ask")}
     </a>
   );
 }
+
+// Emails and phone numbers written inside a note become links.
+const CONTACT = /([\w.+-]+@[\w-]+(?:\.[\w-]+)+|\+\d[\d -]{6,}\d)/;
+const linked = (note) =>
+  note.split(CONTACT).map((part, index) =>
+    index % 2 ? (
+      <a key={part} href={part.includes("@") ? `mailto:${part}` : `tel:${part.replace(/[^+\d]/g, "")}`}>
+        {part}
+      </a>
+    ) : (
+      part
+    ),
+  );
 
 // Buttons from the data replace the usual ones (`children` plus "choose where to sleep").
 export function HeadActions({ actions, hasStay, children }) {
@@ -79,16 +106,31 @@ export function Stay({ name, stay }) {
   return (
     <section id="dormir" className="st-w st-sec st-guide" aria-labelledby="dormir-title">
       <Head id="dormir" title={t("destination.stayTitle")} sub={text(stay.subtitle)} />
-      <ul className="st-places st-stay">
-        {stay.items.map((item) => (
-          <li key={item.id}>
-            <ExternalLink href={item.url}>
-              <b>{text(item.name)}</b> <span>{text(item.offers)}</span> <span className="st-strong">{text(item.capacity)}</span>
-            </ExternalLink>
-            {booking && <AskToBook name={name} place={text(item.name)} email={booking.email} />}
-          </li>
-        ))}
-      </ul>
+      {stay.groups.map((group) => (
+        <Fragment key={group.id}>
+          {group.title && <h3 className="st-group">{text(group.title)}</h3>}
+          {group.title && group.note && <p className="st-note st-group-note">{linked(text(group.note))}</p>}
+          <ul className="st-places st-stay">
+            {group.items.map((item) => (
+              <li key={item.id}>
+                <ExternalLink href={item.url}>
+                  <b>{text(item.name)}</b> <span>{text(item.offers)}</span>{" "}
+                  {item.capacity && <span className="st-strong">{text(item.capacity)}</span>}
+                </ExternalLink>
+                {(item.booking ?? group.booking) && (
+                  <Book
+                    booking={{ type: "email", ...(item.booking ?? group.booking) }}
+                    place={text(item.name)}
+                    resort={name}
+                    own={Boolean(item.booking)}
+                    campaign={stay.campaign}
+                  />
+                )}
+              </li>
+            ))}
+          </ul>
+        </Fragment>
+      ))}
       {booking && (
         <p className="st-note">
           {text(stay.note)} <a href={`mailto:${booking.email}`}>{booking.email}</a> {t("destination.or")}{" "}

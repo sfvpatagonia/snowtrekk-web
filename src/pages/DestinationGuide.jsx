@@ -437,7 +437,7 @@ const DestinationGuide = () => {
             serviceSections={serviceSections}
             sectionRef={setSectionRef("providers")}
             before={beforeBusinesses}
-            stayCount={stayData?.items.length}
+            stayCount={stayData?.count}
             after={afterBusinesses}
             actions={actions}
             caption={text(caption)}
@@ -455,7 +455,7 @@ const DestinationGuide = () => {
                   {country && ` / ${t(`countries.${country}`, { defaultValue: country })}`}
                 </p>
                 <h1 className="st-t">{name}</h1>
-                {stayData && <p className="st-count">{staysLine(t, stayData.items.length, count)}</p>}
+                {stayData && <p className="st-count">{staysLine(t, stayData.count, count)}</p>}
                 {/* the buttons of the data take the place of "see the businesses" */}
                 {!stayData && actions.length > 0 && count > 0 && (
                   <p className="st-count">

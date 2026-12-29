@@ -141,6 +141,9 @@
   },
   "destination": {
     "or": "o",
+    "book": "Reservar",
+    "bookAt": "Reservar en {{place}}, en su página",
+    "whatsappAt": "Escribir por WhatsApp a {{place}}",
     "ask": "Pedir reserva",
     "askAt": "Pedir reserva en {{place}}, por correo a {{name}}",
     "mailSubject": "Consulta de reserva: {{place}}",

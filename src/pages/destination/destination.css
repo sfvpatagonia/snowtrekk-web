@@ -241,6 +241,9 @@ a.st-row:hover > span { color: var(--link); text-decoration: underline; }
 
 /* lodging, evening and wine route (GuideSections) */
 .st-guide > .st-h2 { margin-bottom: 0; }
+.st-group { margin-top: 38px; font-size: 25px; line-height: 1.2; font-weight: 700; }
+.st-note.st-group-note { margin-top: 4px; font-size: 18px; }
+.st-group-note + .st-places { margin-top: 24px; }
 .st-places { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; margin-top: 24px; }
 .st-places li { border-top: 1px solid var(--ln); }
 .st-places a { display: block; padding-block: 18px; }
@@ -276,7 +279,10 @@ a.st-row:hover > span { color: var(--link); text-decoration: underline; }
   .st-places a.st-ask { padding: 11px 12px; font-size: 15px; }
   .st-places, .st-evening, .st-zones { grid-template-columns: 1fr; }
   .st-dest .st-guide > h2 { font-size: 23px; }
-  .st-places { column-gap: 0; margin-top: 14px; }
+  .st-dest #dormir > .st-sub { margin-top: 4px; font-size: 15px; }
+  .st-group { margin-top: 28px; font-size: 20px; }
+  .st-note.st-group-note { font-size: 15px; }
+  .st-places, .st-group-note + .st-places { column-gap: 0; margin-top: 14px; }
   .st-places a { padding-block: 13px; }
   .st-places b { font-size: 18px; }
   .st-places span { margin-top: 2px; font-size: 15px; }

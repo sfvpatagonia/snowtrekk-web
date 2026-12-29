@@ -141,6 +141,9 @@
   },
   "destination": {
     "or": "or",
+    "book": "Book",
+    "bookAt": "Book at {{place}}, on its own site",
+    "whatsappAt": "Message {{place}} on WhatsApp",
     "ask": "Ask to book",
     "askAt": "Ask to book at {{place}}, by email to {{name}}",
     "mailSubject": "Booking request: {{place}}",
