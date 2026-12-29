@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import { translate } from "@/i18n";
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { TextField } from "@mui/material";
@@ -9,6 +11,7 @@ import userService from "@/services/user";
 const initialForm = { name: "", lastName: "", country: "", password: "" };
 
 function TrekkerVerificationModal({ open, setOpen, onSuccess }) {
+  const { t } = useTranslation();
   const [formData, setFormData] = useState(initialForm);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -24,7 +27,7 @@ function TrekkerVerificationModal({ open, setOpen, onSuccess }) {
     e.preventDefault();
 
     if (!formData.name || !formData.lastName || !formData.country || !formData.password) {
-      setError("Completá todos los campos");
+      setError("trekker.errFields");
       return;
     }
 
@@ -32,7 +35,7 @@ function TrekkerVerificationModal({ open, setOpen, onSuccess }) {
     try {
       const response = await userService.completeVerification(formData);
       if (!response.ok) {
-        setError(response.message || "No pudimos completar tu verificación");
+        setError(response.message || "trekker.errVerify");
         return;
       }
 
@@ -42,7 +45,7 @@ function TrekkerVerificationModal({ open, setOpen, onSuccess }) {
       onSuccess();
     } catch (err) {
       console.error(err);
-      setError("Ocurrió un error, intentá de nuevo");
+      setError("auth.errGeneric");
     } finally {
       setLoading(false);
     }
@@ -52,45 +55,45 @@ function TrekkerVerificationModal({ open, setOpen, onSuccess }) {
     <BasicModal open={open} setOpen={setOpen}>
       <div className="flex flex-col items-center shadow-lg w-[95%] max-w-[420px] bg-main-100 dark:bg-main-900 rounded-lg p-8 gap-4">
         <h2 className="font-bold text-lg text-center text-main-0 dark:text-main-1000">
-          Completá tu perfil de Trekker
+          {t("trekker.title")}
         </h2>
         <p className="text-sm text-center text-main-0 dark:text-main-1000">
-          Para comprar servicios o usar el chat con SnowtrekIA necesitamos algunos datos más.
+          {t("trekker.text")}
         </p>
 
         <form className="flex flex-col gap-2 w-full" onSubmit={handleSubmit}>
           <TextField
-            label="Nombre"
+            label={t("trekker.name")}
             name="name"
             value={formData.name}
             onChange={handleChange}
             disabled={loading}
           />
           <TextField
-            label="Apellido"
+            label={t("trekker.lastName")}
             name="lastName"
             value={formData.lastName}
             onChange={handleChange}
             disabled={loading}
           />
           <TextField
-            label="País"
+            label={t("trekker.country")}
             name="country"
             value={formData.country}
             onChange={handleChange}
             disabled={loading}
           />
           <PasswordField
-            label="Contraseña"
+            label={t("auth.password")}
             name="password"
             value={formData.password}
             onChange={handleChange}
             disabled={loading}
-            helperText="Mínimo 8 caracteres, 1 mayúscula y 1 número"
+            helperText={t("reset.passwordRule")}
           />
-          {error && <p className="text-red-600 dark:text-red-400 text-sm">{error}</p>}
+          {error && <p className="text-red-600 dark:text-red-400 text-sm">{translate(error)}</p>}
           <button className="button" type="submit" disabled={loading}>
-            {loading ? "Guardando..." : "Confirmar"}
+            {t(loading ? "reset.saving" : "trekker.confirm")}
           </button>
         </form>
       </div>

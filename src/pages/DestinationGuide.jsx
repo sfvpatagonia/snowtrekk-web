@@ -310,7 +310,10 @@ const DestinationGuide = () => {
     </>
   );
   // the database description is in English; the data may bring the Spanish one
-  const description = text({ es: descriptionEs, en: currentDestination?.description })?.trim();
+  const descriptionValue = { es: descriptionEs, en: currentDestination?.description };
+  const description = text(descriptionValue)?.trim();
+  const descriptionLang = text.lang(descriptionValue);
+  const captionLang = text.lang(caption);
   const [lead, rest] = description ? splitLead(description) : [];
   const count = clientLeads.length;
   const longName = (name?.length ?? 0) > 14;
@@ -333,6 +336,7 @@ const DestinationGuide = () => {
       }
       caption={text(caption)}
       captionClass={beside ? "st-caption" : "st-w st-caption"}
+      captionLang={captionLang}
       onFail={dropVideo}
     />
   );
@@ -342,7 +346,7 @@ const DestinationGuide = () => {
       <div className={`st-video st-video-m${listed.vertical ? " st-tall" : ""}`}>
         <img src={cover.url} alt={name} style={coverPosition && { objectPosition: coverPosition }} />
       </div>
-      {text(caption) && <p className="st-w st-caption">{text(caption)}</p>}
+      {text(caption) && <p className="st-w st-caption" lang={captionLang}>{text(caption)}</p>}
     </div>
   );
   const videoHead = (hero || room) && (
@@ -352,6 +356,7 @@ const DestinationGuide = () => {
       name={name}
       meta={{ country: countryName, stayCount: stayData?.count, count, actions }}
       first={!mobile && lead}
+      firstLang={descriptionLang}
       actions={actions}
       hasStay={Boolean(stayData)}
     >
@@ -442,7 +447,7 @@ const DestinationGuide = () => {
           <h2 className="st-t st-h2">{t("destination.community")}</h2>
           <div className="st-community">
             <div>
-              <img src={bestScored.Images ? bestScored.Images[0]?.url : ""} alt="Best Scored" />
+              <img src={bestScored.Images ? bestScored.Images[0]?.url : ""} alt={t("destination.bestScored")} />
               <Link to={`/service/${bestScored.id}`}>
                 <h4 className="st-link font-bold py-2">{bestScored.name}</h4>
               </Link>
@@ -493,6 +498,7 @@ const DestinationGuide = () => {
             cover={cover}
             gallery={gallery}
             description={beside && lead ? rest : description}
+            descriptionLang={descriptionLang}
             allBusinesses={clientLeads}
             businesses={filteredClientLeads}
             storeActivities={storeActivities}
@@ -506,6 +512,7 @@ const DestinationGuide = () => {
             after={afterBusinesses}
             actions={actions}
             caption={text(caption)}
+            captionLang={captionLang}
             coverPosition={coverPosition}
           />
         ) : (
@@ -553,7 +560,7 @@ const DestinationGuide = () => {
                       alt={name}
                     />
                   )}
-                  {cover && caption && <p className="st-w st-caption">{text(caption)}</p>}
+                  {cover && caption && <p className="st-w st-caption" lang={captionLang}>{text(caption)}</p>}
                   </>
                 )}
               </>
@@ -561,8 +568,8 @@ const DestinationGuide = () => {
 
             {(aboutLead || rest || sidePhoto) && (
               <section className={`st-w st-about${sidePhoto ? ` st-side${aboutLead && rest ? " st-three" : ""}` : ""}`}>
-                {aboutLead && <p className="st-t st-lead">{aboutLead}</p>}
-                {rest && <p className="st-rest">{rest}</p>}
+                {aboutLead && <p className="st-t st-lead" lang={descriptionLang}>{aboutLead}</p>}
+                {rest && <p className="st-rest" lang={descriptionLang}>{rest}</p>}
                 {sidePhoto && <img src={gallery[0].url} alt={`${name} 2`} />}
               </section>
             )}

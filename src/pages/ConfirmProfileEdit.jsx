@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
@@ -6,6 +7,7 @@ import { addUser } from "@/redux/userSlice";
 const apiUrl = import.meta.env.VITE_API_URL;
 
 export default function ConfirmProfileEdit() {
+  const { t } = useTranslation();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -45,39 +47,39 @@ export default function ConfirmProfileEdit() {
         {status === "confirm" && (
           <>
             <span className="text-5xl">✏️</span>
-            <h1 className="text-xl font-bold dark:text-white">Confirmá los cambios en tu perfil</h1>
+            <h1 className="text-xl font-bold dark:text-white">{t("confirmEdit.title")}</h1>
             <p className="text-gray-500 dark:text-gray-300 text-sm">
-              Hacé clic para aplicar los cambios que pediste en tu información personal.
+              {t("confirmEdit.text")}
             </p>
             <button className="button mt-2" onClick={handleConfirm}>
-              Confirmar cambios
+              {t("confirmEdit.confirm")}
             </button>
           </>
         )}
         {status === "verifying" && (
           <>
             <div className="w-10 h-10 border-4 border-[var(--color-500)] border-t-transparent rounded-full animate-spin" />
-            <p className="font-semibold text-lg dark:text-white">Aplicando los cambios...</p>
+            <p className="font-semibold text-lg dark:text-white">{t("confirmEdit.applying")}</p>
           </>
         )}
         {status === "success" && (
           <>
             <span className="text-5xl">✅</span>
             <h1 className="text-2xl font-black text-[var(--color-600)] dark:text-[var(--color-400)]">
-              ¡Perfil actualizado!
+              {t("confirmEdit.updated")}
             </h1>
-            <p className="text-gray-500 dark:text-gray-300">Redirigiendo...</p>
+            <p className="text-gray-500 dark:text-gray-300">{t("reset.redirecting")}</p>
           </>
         )}
         {status === "error" && (
           <>
             <span className="text-5xl">❄️</span>
-            <h1 className="text-xl font-bold dark:text-white">Link inválido o expirado</h1>
+            <h1 className="text-xl font-bold dark:text-white">{t("reset.invalid")}</h1>
             <p className="text-gray-500 dark:text-gray-300 text-sm">
-              El link de confirmación ya fue usado o expiró. Volvé a tu perfil para intentar de nuevo.
+              {t("confirmEdit.used")}
             </p>
             <a href="/my-profile" className="button mt-2">
-              Ir a mi perfil
+              {t("confirmEdit.toProfile")}
             </a>
           </>
         )}

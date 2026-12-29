@@ -4,6 +4,7 @@ import "./App.css";
 import ActivityGuide from "./pages/ActivityGuide";
 import DestinationGuide from "./pages/DestinationGuide";
 import { useSelector } from "react-redux";
+import { loadLanguage } from "./i18n";
 import { lazy, Suspense, useEffect } from "react";
 import Service from "./pages/service/Service";
 import Admin from "./pages/admin/Admin";
@@ -58,7 +59,10 @@ function HiddenOnOpening({ children }) {
 }
 
 // Las Leñas demo: its own chunk, not linked from the site.
-const LasLenasDemo = lazy(() => import("./pages/demoLasLenas/Demo"));
+// its staff screens are always in Spanish, so that dictionary comes with it
+const LasLenasDemo = lazy(() =>
+  Promise.all([import("./pages/demoLasLenas/Demo"), loadLanguage("es")]).then(([demo]) => demo),
+);
 
 function App() {
   const darkMode = useSelector((state) => state.theme.darkMode);

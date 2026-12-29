@@ -32,3 +32,8 @@ Commit the docs vault change separately from the code commit: cd C:\\snowtrekk-d
 
 If C:\\snowtrekk-docs\\ doesn't exist or the relevant module file is missing, say so explicitly instead of silently skipping this step.
 
+
+
+## Visible text and languages
+
+Every visible text goes in `src/i18n/locales`, in all supported languages, in the same commit. Never write visible text in a component. Run `npm run check:i18n`.

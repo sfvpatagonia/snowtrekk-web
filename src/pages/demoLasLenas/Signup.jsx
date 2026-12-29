@@ -13,6 +13,8 @@ export default function Signup() {
   const [form, setForm] = useState(EMPTY);
   const [error, setError] = useState("");
   const [done, setDone] = useState(false);
+  // the form offers three languages; a visitor in another one starts on English
+  const lang = form.lang || (["es", "pt"].includes(i18n.resolvedLanguage) ? i18n.resolvedLanguage : "en");
   const set = (key) => (event) => setForm({ ...form, [key]: event.target.type === "checkbox" ? event.target.checked : event.target.value });
 
   const submit = (event) => {
@@ -34,7 +36,7 @@ export default function Signup() {
         name,
         email: isEmail ? contact : "",
         phone: isEmail ? "" : contact,
-        lang: form.lang || i18n.resolvedLanguage,
+        lang,
         level: form.level,
         origin: "Snowtrekk",
         promo: form.promo,
@@ -78,7 +80,7 @@ export default function Signup() {
       <form className="lld-form" onSubmit={submit} noValidate>
         {field("name", s("name"), { autoComplete: "name", maxLength: 80, required: true })}
         {field("contact", s("contact"), { autoComplete: "email", maxLength: 80, required: true })}
-        {select("lang", form.lang || i18n.resolvedLanguage, ["es", "en", "pt"])}
+        {select("lang", lang, ["es", "en", "pt"])}
         {select("level", form.level, ["principiante", "intermedio", "avanzado"])}
         <fieldset>
           <legend>{s("dates")}</legend>

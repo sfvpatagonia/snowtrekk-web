@@ -64,7 +64,7 @@ export default function ServiceCard({ item }) {
       <div className="w-full min-h-40 h-40 relative border-b-3 border-main-400">
         <img
           src={item.Images ? item.Images[0]?.url : ""}
-          alt="item"
+          alt={item.name}
           className="w-full h-full object-cover"
         />
         <div
@@ -87,11 +87,11 @@ export default function ServiceCard({ item }) {
         </div>
         <div className="absolute flex top-0 left-3 text-main-1000 text-sm">
           {item.isAd && (
-            <div className="bg-main-600 p-2 rounded-b-lg mr-2">Ad</div>
+            <div className="bg-main-600 p-2 rounded-b-lg mr-2">{t("serviceCard.ad")}</div>
           )}
           {item.discount && (
             <div className="bg-green-700 p-2 rounded-b-lg ">
-              {item.discount}% OFF
+              {t("serviceCard.off", { n: item.discount })}
             </div>
           )}
         </div>

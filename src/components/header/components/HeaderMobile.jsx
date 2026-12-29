@@ -54,7 +54,7 @@ const URL = import.meta.env.VITE_API_URL.replace("/api", "");
 
   return (
     <React.Fragment>
-      <IconButton edge="start" aria-label="menu" onClick={toggleDrawer(true)}>
+      <IconButton edge="start" aria-label={t("explore.menu")} onClick={toggleDrawer(true)}>
         <MenuIcon className="text-main-1000 duration-300 ease-in cursor-pointer relative text-xl hover:text-main-600 dark:hover:text-main-400" />
       </IconButton>
       <Drawer
@@ -124,7 +124,7 @@ const URL = import.meta.env.VITE_API_URL.replace("/api", "");
               </button>
             </li>
             <li className="flex gap-2 w-full border-t border-main-600 dark:border-main-400 first:border-0 p-2">
-              <LanguageSelector className="text-lg text-main-0 dark:text-main-1000" />
+              <LanguageSelector className="lang-inline text-lg text-main-0 dark:text-main-1000" />
             </li>
             <li className="flex gap-2 w-full border-t border-main-600 dark:border-main-400 first:border-0 p-2">
               <button
@@ -148,7 +148,7 @@ const URL = import.meta.env.VITE_API_URL.replace("/api", "");
               <li className="flex gap-2 w-full border-t border-main-600 dark:border-main-400 first:border-0 p-2">
                 <div className="bg-main-100 dark:bg-main-900 p-2 flex flex-col items-center justify-start w-full gap-1">
                   <h3 className="font-bold text-start text-main-0 dark:text-main-100  duration-200">
-                    Shop Messages
+                    {t("messages.shop")}
                   </h3>
                   <ul className="flex flex-col gap-1 w-full">
                     {unreadShopMessages.map((chat) => (
@@ -174,7 +174,7 @@ const URL = import.meta.env.VITE_API_URL.replace("/api", "");
               <li className="flex gap-2 w-full border-t border-main-600 dark:border-main-400 first:border-0 p-2">
                 <div className="bg-main-100 dark:bg-main-900 p-2 flex flex-col items-center justify-start w-full gap-1">
                   <h3 className="font-bold text-start text-main-0 dark:text-main-100  duration-200">
-                    User Messages
+                    {t("messages.user")}
                   </h3>
                   <ul className="flex flex-col gap-1 w-full">
                     {unreadUserMessages.map((chat) => (

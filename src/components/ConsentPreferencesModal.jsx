@@ -1,9 +1,11 @@
+import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import { savePreferences, closePreferences } from "../redux/cookieSlice.js";
 import { useState, useEffect } from "react";
 
 export default function ConsentPreferencesModal() {
   const dispatch = useDispatch();
+  const { t } = useTranslation();
   const { showPreferences, consent } = useSelector((state) => state.cookies);
 
   const [prefs, setPrefs] = useState({
@@ -28,7 +30,7 @@ export default function ConsentPreferencesModal() {
     <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50">
       <div className="bg-white dark:bg-main-900 w-full max-w-md rounded-2xl shadow-2xl p-8 space-y-6">
         <h2 className="text-2xl font-semibold text-zinc-800 dark:text-white">
-          Cookie Preferences
+          {t("cookies.title")}
         </h2>
 
         <div className="space-y-4">
@@ -37,8 +39,8 @@ export default function ConsentPreferencesModal() {
               key={cat}
               className="flex items-center justify-between border-b pb-2"
             >
-              <span className="capitalize text-zinc-700 dark:text-zinc-100 font-medium">
-                {cat}
+              <span className="text-zinc-700 dark:text-zinc-100 font-medium">
+                {t(`cookies.${cat}`)}
               </span>
 
               <input
@@ -61,14 +63,14 @@ export default function ConsentPreferencesModal() {
             onClick={() => dispatch(closePreferences())}
             className="button"
           >
-            Cancel
+            {t("cookies.cancel")}
           </button>
 
           <button
             onClick={() => dispatch(savePreferences(prefs))}
             className="button"
           >
-            Save
+            {t("cookies.save")}
           </button>
         </div>
       </div>

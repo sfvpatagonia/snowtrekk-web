@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import { translate } from "@/i18n";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useSelector } from "react-redux";
@@ -12,6 +14,7 @@ import { useTrekkerPasswordLogin } from "@/hooks/useTrekkerPasswordLogin";
 const isEmailValid = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
 function TravelerJoin() {
+  const { t } = useTranslation();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const userId = useSelector((state) => state.user.id);
@@ -46,7 +49,7 @@ function TravelerJoin() {
     setError("");
 
     if (!email || !isEmailValid(email)) {
-      setError("Ingresá un email válido");
+      setError("auth.errEmail");
       return;
     }
 
@@ -69,11 +72,11 @@ function TravelerJoin() {
       if (response.ok) {
         setSent(true);
       } else {
-        setError(response.message || "Ocurrió un error, intentá de nuevo");
+        setError(response.message || "auth.errGeneric");
       }
     } catch (err) {
       console.error(err);
-      setError("Ocurrió un error, intentá de nuevo");
+      setError("auth.errGeneric");
     } finally {
       setLoading(false);
     }
@@ -87,15 +90,15 @@ function TravelerJoin() {
       <div className="flex flex-col items-center justify-start shadow bg-[url('/fondoLogin.jpg')] h-[100vh] bg-cover bg-center text-main-0 dark:text-main-1000">
         <div className="flex flex-col rounded bg-main-50 dark:bg-main-950 mt-8 px-8 justify-center items-center py-3 shadow-xl max-w-sm w-full mx-4">
           <h1 className="text-2xl font-bold my-4 text-center">
-            Sumate a Snowtrekk
+            {t("auth.joinTitle")}
           </h1>
 
           {sent ? (
             <div className="flex flex-col items-center gap-3 py-6 text-center">
               <span className="text-5xl">📧</span>
-              <p className="font-semibold">Revisá tu email</p>
+              <p className="font-semibold">{t("auth.checkEmail")}</p>
               <p className="text-sm text-gray-500 dark:text-gray-300">
-                Te mandamos un link para entrar a tu cuenta. Expira en 24 horas.
+                {t("auth.joinSent")}
               </p>
             </div>
           ) : (
@@ -103,13 +106,13 @@ function TravelerJoin() {
               {recognized && (
                 <p className="text-sm text-center">
                   {isTrekkerLogin
-                    ? `¡Hola de nuevo, ${name}! Para tu seguridad, ingresá tu contraseña.`
-                    : "¡Hola de nuevo! Para tu seguridad, te vamos a mandar un link a tu mail."}
+                    ? t("auth.welcomeBackName", { name })
+                    : t("auth.welcomeBackLink")}
                 </p>
               )}
 
               <TextField
-                label="Tu email"
+                label={t("auth.yourEmail")}
                 name="email"
                 placeholder="youremail@email.com"
                 value={email}
@@ -119,7 +122,7 @@ function TravelerJoin() {
               {isTrekkerLogin ? (
                 <>
                   <PasswordField
-                    label="Contraseña"
+                    label={t("auth.password")}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     disabled={loginLoading}
@@ -128,7 +131,7 @@ function TravelerJoin() {
                     to="/forgot-password"
                     className="text-sm text-green-700 dark:text-green-500 self-end"
                   >
-                    ¿Olvidaste tu contraseña?
+                    {t("auth.forgot")}
                   </Link>
                 </>
               ) : (
@@ -139,22 +142,22 @@ function TravelerJoin() {
                       onChange={(e) => setMarketingConsent(e.target.checked)}
                     />
                   }
-                  label="Quiero recibir novedades y ofertas"
+                  label={t("auth.marketing")}
                 />
               )}
 
               <p className="text-red-600 dark:text-red-400 text-sm">
-                {isTrekkerLogin ? loginError : error}
+                {translate(isTrekkerLogin ? loginError : error)}
               </p>
 
               <button className="button" disabled={busy}>
                 {isTrekkerLogin
                   ? busy
-                    ? "Ingresando..."
-                    : "Ingresar"
+                    ? t("auth.signingIn")
+                    : t("auth.signIn")
                   : busy
-                    ? "Enviando..."
-                    : "Enviarme el link"}
+                    ? t("auth.sending")
+                    : t("auth.sendLink")}
               </button>
             </form>
           )}

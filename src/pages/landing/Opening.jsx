@@ -6,7 +6,6 @@ import logo from "@/assets/logoST.png";
 import video from "@/assets/opening/opening.mp4";
 import poster from "@/assets/opening/opening-poster.jpg";
 import endFrame from "@/assets/opening/opening-end.jpg";
-import useRegionLanguage from "./hooks/useRegionLanguage";
 import "./opening.css";
 
 const SEEN_KEY = "st_opening_seen";
@@ -34,7 +33,6 @@ function OpeningScreen({ target }) {
   const [still, setStill] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [showLogo, setShowLogo] = useState(false);
   const [leaving, setLeaving] = useState(false);
-  useRegionLanguage();
 
   const go = useCallback(() => navigate(target, { replace: true }), [navigate, target]);
   const fade = useCallback(() => setLeaving(true), []);

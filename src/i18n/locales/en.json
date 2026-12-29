@@ -140,7 +140,8 @@
     "news": "News",
     "join": "Join us",
     "changeTheme": "Change theme",
-    "cart": "Cart"
+    "cart": "Cart",
+    "language": "Language"
   },
   "destination": {
     "or": "or",
@@ -215,7 +216,8 @@
     "seeWebsite": "See website",
     "about": "About {{name}}",
     "readMore": "Read more",
-    "readLess": "Read less"
+    "readLess": "Read less",
+    "bestScored": "Best Scored"
   },
   "activities": {
     "Travel Agency and Touris": "Travel and tourism agency"
@@ -240,7 +242,9 @@
     "send": "Send",
     "contactError": "We couldn't send your message. Please try again.",
     "contactSuccess": "Thank you. We received your message.",
-    "copyright": "Copyright© 1999 - 2026 Snowtrekk"
+    "copyright": "Copyright© 1999 - 2026 Snowtrekk",
+    "admin": "Admin",
+    "business": "Business"
   },
   "suggestion": {
     "tab": "We are working to improve, leave us a suggestion",
@@ -255,16 +259,133 @@
     "message": "This website uses cookies to ensure you get the best experience on our site.",
     "config": "Config",
     "reject": "Reject",
-    "acceptAll": "Accept all"
+    "acceptAll": "Accept all",
+    "title": "Cookie Preferences",
+    "analytics": "Analytics",
+    "preferences": "Preferences",
+    "marketing": "Marketing",
+    "cancel": "Cancel",
+    "save": "Save"
   },
   "serviceCard": {
     "at": "at",
     "difficulty": "Difficulty",
     "duration": "Duration",
     "score": "Score",
-    "frequency": "Frequency"
+    "frequency": "Frequency",
+    "ad": "Ad",
+    "off": "{{n}}% OFF"
   },
   "notice": {
     "tuning": "We are fine-tuning the platform — some features may vary over the next few days."
+  },
+  "common": {
+    "loading": "Loading..."
+  },
+  "auth": {
+    "joinTitle": "Join Snowtrekk",
+    "checkEmail": "Check your email",
+    "joinSent": "We sent you a link to get into your account. It expires in 24 hours.",
+    "welcomeBackName": "Welcome back, {{name}}! For your security, enter your password.",
+    "welcomeBackLink": "Welcome back! For your security, we will email you a link.",
+    "yourEmail": "Your email",
+    "email": "Email",
+    "password": "Password",
+    "forgot": "Forgot your password?",
+    "marketing": "I want to receive news and offers",
+    "signingIn": "Signing in...",
+    "signIn": "Sign in",
+    "sending": "Sending...",
+    "sendLink": "Send me the link",
+    "noAccount": "Don't have an account yet?",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "errEmail": "Enter a valid email",
+    "errGeneric": "Something went wrong, please try again",
+    "errCredentials": "Invalid credentials",
+    "errAccount": "Could not load your account",
+    "errRequired": "Email and password are required",
+    "errLogin": "An error occurred when trying to log in",
+    "adminTitle": "Admin Login",
+    "businessTitle": "Business Login",
+    "notAdmin": "This account does not have admin access",
+    "notBusiness": "This account is not a business account",
+    "mfaAgain": "Please log in again with your security key.",
+    "mfaPrompt": "Insert your security key and tap it. Enter its PIN if asked.",
+    "useKey": "Use security key",
+    "back": "Back",
+    "errNoKey": "No security key registered for this account. Contact the other admin.",
+    "errKey": "Security key verification failed",
+    "errKeyCancel": "Cancelled or timed out. Try again.",
+    "notActivated": "Haven't activated your account yet?",
+    "registerBusiness": "Register your business"
+  },
+  "reset": {
+    "title": "Recover password",
+    "sent": "If there is a verified account with that email, we sent you a link to choose a new password.",
+    "chooseTitle": "Choose your new password",
+    "newPassword": "New password",
+    "passwordRule": "At least 8 characters, 1 capital letter and 1 number",
+    "save": "Save password",
+    "saving": "Saving...",
+    "updated": "Password updated!",
+    "redirecting": "Redirecting...",
+    "invalid": "Invalid or expired link",
+    "expired": "The password reset link was already used or has expired.",
+    "newLink": "Request a new link",
+    "error": "We could not reset your password"
+  },
+  "verify": {
+    "title": "Confirm your account",
+    "text": "Click to activate your Snowtrekk account.",
+    "confirm": "Confirm my account",
+    "verifying": "Checking your link...",
+    "welcome": "Welcome to Snowtrekk!",
+    "expiredTitle": "Your link expired",
+    "expiredText": "But we already sent you a new one — check your email again.",
+    "used": "The access link was already used or has expired. You can request a new one."
+  },
+  "confirmEdit": {
+    "title": "Confirm the changes to your profile",
+    "text": "Click to apply the changes you asked for in your personal information.",
+    "confirm": "Confirm changes",
+    "applying": "Applying the changes...",
+    "updated": "Profile updated!",
+    "used": "The confirmation link was already used or has expired. Go back to your profile to try again.",
+    "toProfile": "Go to my profile"
+  },
+  "trekker": {
+    "title": "Complete your Trekker profile",
+    "text": "To buy services or use the SnowtrekIA chat we need a few more details.",
+    "name": "First name",
+    "lastName": "Last name",
+    "country": "Country",
+    "confirm": "Confirm",
+    "errFields": "Fill in all the fields",
+    "errVerify": "We could not complete your verification"
+  },
+  "notFound": {
+    "title": "Sorry, not found",
+    "home": "Go home"
+  },
+  "maintenance": {
+    "title": "Website under construction",
+    "text": "Our website is currently under construction",
+    "soon": "This section will be available soon",
+    "back": "Go back"
+  },
+  "lead": {
+    "more": "View more",
+    "email": "Email:",
+    "phone": "Phone:",
+    "location": "Location:",
+    "activities": "Activities:",
+    "destinations": "Destinations",
+    "languages": "Languages",
+    "website": "Website"
+  },
+  "messages": {
+    "shop": "Shop Messages",
+    "user": "User Messages"
   }
 }

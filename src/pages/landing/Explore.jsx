@@ -11,7 +11,6 @@ import LearnAbout from "./components/LearnAbout";
 import DestinationsGrid from "./components/DestinationsGrid";
 import ExploreHeader from "./explore/ExploreHeader";
 import ExploreTop from "./explore/ExploreTop";
-import useRegionLanguage from "./hooks/useRegionLanguage";
 import "../destination/destination.css";
 import "./explore/explore.css";
 
@@ -35,7 +34,6 @@ const Explore = () => {
   const [searchParams] = useSearchParams();
   const destino = searchParams.get("destino");
   const onSeenChange = useCallback((value) => setHasSeen(value), []);
-  useRegionLanguage();
 
   useEffect(() => {
     let cancelled = false;

@@ -27,6 +27,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Check languages
+        run: npm run check:i18n
+
       - name: Build
         run: npm run build
 

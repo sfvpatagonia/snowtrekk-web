@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 // Description cut to three lines; the button only shows when text is hidden.
-export default function About({ name, description }) {
+export default function About({ name, description, lang }) {
   const { t } = useTranslation();
   const textRef = useRef(null);
   const [expanded, setExpanded] = useState(false);
@@ -21,7 +21,7 @@ export default function About({ name, description }) {
   return (
     <>
       {name && <h2 className="st-t st-h2">{t("destination.about", { name })}</h2>}
-      <p ref={textRef} className={expanded ? "st-story" : "st-story st-clamp"}>
+      <p ref={textRef} className={expanded ? "st-story" : "st-story st-clamp"} lang={lang}>
         {description}
       </p>
       {overflows && (

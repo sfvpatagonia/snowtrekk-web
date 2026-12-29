@@ -1,4 +1,5 @@
-﻿import { useState, useEffect, useRef } from "react";
+﻿import { useTranslation } from "react-i18next";
+import { useState, useEffect, useRef } from "react";
 import styles from "./notificationButton.module.css";
 import { Notifications } from "@mui/icons-material";
 import { Badge, Menu } from "@mui/material";
@@ -8,6 +9,7 @@ import { useSelector } from "react-redux";
 
 export default function NotificationButton() {
   const socketRef = useRef(null);
+  const { t } = useTranslation();
   const [unreadShopMessages, setUnreadShopMessages] = useState([]);
   const [unreadUserMessages, setUnreadUserMessages] = useState([]);
   const [open, setOpen] = useState(false);
@@ -64,7 +66,7 @@ export default function NotificationButton() {
       >
         {unreadShopMessages.length > 0 && (
           <div className={styles.item}>
-            <h3 className={styles.title}>Shop Messages</h3>
+            <h3 className={styles.title}>{t("messages.shop")}</h3>
             <ul className={styles.list}>
               {unreadShopMessages.map((chat) => (
                 <li key={chat.orderId} className={styles.itemList}>
@@ -82,7 +84,7 @@ export default function NotificationButton() {
         )}
         {unreadUserMessages.length > 0 && (
           <div className={styles.item}>
-            <h3 className={styles.title}>User Messages</h3>
+            <h3 className={styles.title}>{t("messages.user")}</h3>
             <ul className={styles.list}>
               {unreadUserMessages.map((chat) => (
                 <li key={chat.orderId} className={styles.itemList}>

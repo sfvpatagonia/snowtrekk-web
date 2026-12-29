@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import FacebookIcon from "@mui/icons-material/Facebook";
 import InstagramIcon from "@mui/icons-material/Instagram";
@@ -9,6 +10,7 @@ import { Close, Language, LocationOn } from "@mui/icons-material";
 
 const ClientLeadCard = ({ client }) => {
   const [modalOpen, setModalOpen] = useState(false);
+  const { t } = useTranslation();
 
   const handleClick = () => {
     if (client.isClient) {
@@ -30,7 +32,7 @@ const ClientLeadCard = ({ client }) => {
             </h2>
             {client.isClient && (
               <div className="flex items-center text-green-700 shrink-0 border border-green-700 rounded-full px-2 py-0.5 cursor-pointer hover:bg-green-500 hover:text-main-1000 duration-200 ease-in">
-                <span className="text-xs">Ver más</span>
+                <span className="text-xs">{t("lead.more")}</span>
                 <ChevronRightIcon fontSize="small" />
               </div>
             )}
@@ -38,7 +40,7 @@ const ClientLeadCard = ({ client }) => {
           <div className="flex gap-1 flex-col text-start w-full mb-2 ">
             {client.clientActivities[0] && (
               <p className="font-bold text-sm my-1 text-main-0 dark:text-main-1000">
-                {client.clientActivities[0].name}
+                {t(`activities.${client.clientActivities[0].name}`, { defaultValue: client.clientActivities[0].name })}
               </p>
             )}
             {client.location && (
@@ -103,7 +105,7 @@ const ClientLeadCard = ({ client }) => {
           <div className="flex flex-col gap-2 p-4 text-left border-b border-main-600 dark:border-main-400 ">
             {client.email && (
               <div className="flex flex-col">
-                <h4 className="text-main-0 dark:text-main-1000">Email:</h4>
+                <h4 className="text-main-0 dark:text-main-1000">{t("lead.email")}</h4>
                 <a
                   href={`mailto:${client.email}`}
                   className="text-underline text-green-800 dark:text-green-500 hover:text-green-700"
@@ -115,7 +117,7 @@ const ClientLeadCard = ({ client }) => {
 
             {client.phone && (
               <div className="flex flex-col">
-                <h4 className="text-main-0 dark:text-main-1000">Phone:</h4>
+                <h4 className="text-main-0 dark:text-main-1000">{t("lead.phone")}</h4>
                 <a
                   href={`tel:${client.phone}`}
                   className="text-underline text-green-800 dark:text-green-500 hover:text-green-700"
@@ -127,7 +129,7 @@ const ClientLeadCard = ({ client }) => {
 
             {client.location && (
               <div className="flex flex-col">
-                <h4 className="text-main-0 dark:text-main-1000">Location:</h4>
+                <h4 className="text-main-0 dark:text-main-1000">{t("lead.location")}</h4>
                 <p className="text-main-0 dark:text-main-1000">
                   {client.location}
                 </p>
@@ -136,14 +138,14 @@ const ClientLeadCard = ({ client }) => {
 
             {client.clientActivities && client.clientActivities.length > 0 && (
               <div className="flex flex-col gap-2">
-                <h4 className="text-main-0 dark:text-main-1000">Activities:</h4>
+                <h4 className="text-main-0 dark:text-main-1000">{t("lead.activities")}</h4>
                 <div className="flex flex-wrap gap-2">
                   {client.clientActivities.map((activity, index) => (
                     <span
                       key={index}
                       className="px-2 py-1 border-main-600 dark:border-main-400 text-main-600 dark:text-main-400 border rounded-xl"
                     >
-                      {activity.name}
+                      {t(`activities.${activity.name}`, { defaultValue: activity.name })}
                     </span>
                   ))}
                 </div>
@@ -153,9 +155,7 @@ const ClientLeadCard = ({ client }) => {
             {client.clientDestinations &&
               client.clientDestinations.length > 0 && (
                 <div className="flex flex-col gap-2">
-                  <h4 className="text-main-0 dark:text-main-1000">
-                    Destinations
-                  </h4>
+                  <h4 className="text-main-0 dark:text-main-1000">{t("lead.destinations")}</h4>
                   <div className="flex flex-wrap gap-2">
                     {client.clientDestinations.map((destination, index) => (
                       <span
@@ -171,7 +171,7 @@ const ClientLeadCard = ({ client }) => {
 
             {client.languages && client.languages.length > 0 && (
               <div className="flex flex-col gap-2">
-                <h4 className="text-main-0 dark:text-main-1000">Languages</h4>
+                <h4 className="text-main-0 dark:text-main-1000">{t("lead.languages")}</h4>
                 <div className="flex flex-wrap gap-2">
                   {client.languages.map((language, index) => (
                     <span
@@ -215,7 +215,7 @@ const ClientLeadCard = ({ client }) => {
                 target="_blank"
               >
                 <WebIcon fontSize="inherit" />
-                <span>Website</span>
+                <span>{t("lead.website")}</span>
               </Link>
             )}
           </div>

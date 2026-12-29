@@ -131,7 +131,7 @@ const Header = () => {
         <Link to="/" className="flex h-full items-center">
           <img
             src={logo}
-            alt="Logo"
+            alt="Snowtrekk"
             className="h-full w-auto object-contain p-1"
           />
         </Link>
@@ -239,7 +239,7 @@ const Header = () => {
       )}
 
       {/* Aviso temporal — la plataforma está en ajustes */}
-      <div className="st-notice w-full bg-[var(--color-500)]/10 border-b border-[var(--color-500)]/25 py-1.5 px-4 text-center">
+      <div className="st-notice w-full bg-[var(--color-500)]/10 dark:bg-[#333] border-b border-[var(--color-500)]/25 py-1.5 px-4 text-center">
         <p className="text-xs sm:text-sm text-[#333] dark:text-[#f3f3f3]">
           {t("notice.tuning")}
         </p>

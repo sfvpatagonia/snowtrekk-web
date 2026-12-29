@@ -1,7 +1,7 @@
 import ReactDOM from "react-dom/client";
 import App from "./App.jsx";
 import "./index.css";
-import "./i18n";
+import { i18nReady } from "./i18n";
 import { Provider } from "react-redux";
 import { store, persistor } from "./redux/store";
 
@@ -48,10 +48,13 @@ window.addEventListener("storage", (event) => {
   }
 });
 
-ReactDOM.createRoot(document.getElementById("root")).render(
+const root = ReactDOM.createRoot(document.getElementById("root"));
+
+// the dictionary of the visitor first, so nothing shows in another language
+i18nReady.then(() => root.render(
   <Provider store={store}>
     <PersistGate loading={null} persistor={persistor}>
       <App />
     </PersistGate>
   </Provider>,
-);
+));
