@@ -465,5 +465,15 @@
     "Trips - Activity": "ツアー・アクティビティ",
     "Trips on 4x4": "4WDツアー",
     "Winter Activities": "冬のアクティビティ"
+  },
+  "itinerary": {
+    "time": "{{h}}時間{{mm}}分",
+    "timeHours": "{{h}}時間",
+    "drive": "約{{km}} km・{{time}}",
+    "sleep": "宿泊：{{places}}",
+    "openMaps": "Google マップでルートを開く",
+    "versions": "旅程の種類",
+    "mapAlt": "ルートの地図：{{stops}}",
+    "day": "{{n}}日目"
   }
 }

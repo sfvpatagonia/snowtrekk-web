@@ -387,5 +387,15 @@
   "messages": {
     "shop": "Shop Messages",
     "user": "User Messages"
+  },
+  "itinerary": {
+    "time": "{{h}} h {{mm}} min",
+    "timeHours": "{{h}} h",
+    "drive": "About {{km}} km, {{time}}",
+    "sleep": "Stay: {{places}}",
+    "openMaps": "Open the route in Google Maps",
+    "versions": "Itinerary versions",
+    "mapAlt": "Map of the route: {{stops}}",
+    "day": "Day {{n}}"
   }
 }

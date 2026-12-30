@@ -476,108 +476,652 @@
       "extras": [
         {
           "id": "vino",
-          "type": "zones",
+          "type": "itinerary",
+          "checkedOn": "2026-12-29",
           "title": {
             "es": "Sumá la ruta del vino",
-            "en": "Add the wine route"
+            "en": "Add the wine route",
+            "pt": "Inclua a rota do vinho",
+            "fr": "Ajoutez la route des vins",
+            "de": "Mit der Weinroute verlängern",
+            "it": "Aggiungi la strada del vino",
+            "ja": "ワイン街道も旅に加える"
           },
           "subtitle": {
-            "es": "Uno o dos días más, a la ida o a la vuelta.",
-            "en": "One or two more days, on the way there or back."
+            "es": "Del último día de ski a la copa. Termina en Mendoza, para volver en avión.",
+            "en": "From your last ski day to the glass. It ends in Mendoza, ready to fly home.",
+            "pt": "Do último dia de esqui à taça. Termina em Mendoza, para voltar de avião.",
+            "fr": "Du dernier jour de ski au verre de vin. L’itinéraire se termine à Mendoza, pour repartir en avion.",
+            "de": "Vom letzten Skitag zum Glas Wein. Die Route endet in Mendoza, von dort geht es mit dem Flugzeug zurück.",
+            "it": "Dall’ultimo giorno di sci al calice. Si conclude a Mendoza, da dove puoi ripartire in aereo.",
+            "ja": "スキー最終日のあとは、ワインの旅へ。終点はメンドーサ、帰りは飛行機で。"
           },
-          "note": {
-            "es": "Tiempo en auto desde Las Leñas, con la ruta despejada; con nieve lleva más. Conviene reservar en cada bodega.",
-            "en": "Driving time from Las Leñas on a clear road; snow makes it longer. We suggest booking at each winery."
+          "map": {
+            "light": "/itineraries/vino-light.webp",
+            "dark": "/itineraries/vino-dark.webp",
+            "bounds": [
+              -70.42,
+              -35.4,
+              -67.9,
+              -32.72
+            ],
+            "width": 1000,
+            "height": 1284,
+            "legs": {
+              "lenas-algodon": "M135 1161L137 1160L139 1178L141 1183L145 1185L164 1183L187 1169L218 1170L230 1176L241 1177L248 1181L250 1185L256 1187L261 1186L263 1191L277 1194L285 1193L299 1197L324 1166L330 1142L325 1133L327 1129L339 1128L416 1101L587 1049L610 1044L621 1046L650 1047L665 1040L674 1033L698 1006L707 998L729 960L736 953L735 948L740 942L738 936L744 928L752 926L775 915",
+              "algodon-zuccardi": "M775 915L779 908L777 907L775 902L778 898L772 894L771 891L773 884L769 811L742 779L695 730L692 723L684 717L677 704L675 697L667 695L662 696L657 693L562 617L550 615L535 589L531 574L536 539L534 533L540 496L516 482L503 500L502 499",
+              "zuccardi-andeluna": "M502 499L500 497L509 482L507 481L510 478L493 465L505 432L493 423L495 400L473 379L460 374L472 362L480 348",
+              "andeluna-lagarde": "M480 348L490 333L499 313L504 311L506 305L503 299L499 281L512 261L524 254L527 247L532 244L536 239L586 224L595 212L597 178L610 180L611 179L616 151L611 150L614 143",
+              "lagarde-catena": "M614 143L611 150L616 151L611 187L608 187L607 199L603 199L602 211",
+              "catena-mendoza": "M602 211L603 199L607 199L608 187L611 187L617 150L635 88L635 84L624 82L625 80",
+              "lenas-zuccardi": "M135 1161L137 1160L139 1178L141 1183L145 1185L164 1183L187 1169L218 1170L230 1176L241 1177L248 1181L250 1185L256 1187L261 1186L263 1191L277 1194L285 1193L299 1197L324 1166L330 1142L325 1133L326 1130L339 1128L377 1115L457 1008L465 1002L480 967L500 939L499 926L501 919L494 917L491 914L497 909L492 903L491 886L495 881L491 874L497 873L506 858L521 785L520 751L512 722L515 715L519 659L527 629L532 588L534 586L531 574L536 539L534 533L540 496L516 482L503 500L502 499"
+            },
+            "xy": {
+              "lenas": [
+                134.9,
+                1160.8
+              ],
+              "sosneado": [
+                338.2,
+                1127.9
+              ],
+              "algodon": [
+                774.8,
+                915.3
+              ],
+              "bianchi": [
+                793.1,
+                889.0
+              ],
+              "sanrafael": [
+                829.2,
+                902.5
+              ],
+              "pareditas": [
+                532.3,
+                580.7
+              ],
+              "zuccardi": [
+                501.3,
+                499.4
+              ],
+              "andeluna": [
+                474.8,
+                346.8
+              ],
+              "lagarde": [
+                613.9,
+                143.3
+              ],
+              "catena": [
+                601.2,
+                211.7
+              ],
+              "mendoza": [
+                624.7,
+                80.0
+              ]
+            }
           },
-          "checkedOn": "2026-12-27",
-          "sources": [
-            "https://www.bodegasbianchi.com.ar/pages/san-rafael",
-            "https://www.algodonwineestates.com/winery/",
-            "https://zuccardiwines.com/es/turismo/",
-            "https://www.andeluna.com.ar/es/",
-            "https://lagarde.com.ar/visitas-degustaciones/",
-            "https://www.argentina.travel/enoturismo/bodega-catena-zapata",
-            "https://www.ruta0.com/"
-          ],
-          "zones": [
-            {
-              "id": "san-rafael",
+          "points": {
+            "lenas": {
+              "name": "Las Leñas",
+              "at": [
+                -70.0801,
+                -35.1467
+              ],
+              "kind": "start",
+              "side": "up"
+            },
+            "sosneado": {
+              "name": "El Sosneado",
+              "at": [
+                -69.5677,
+                -35.0789
+              ],
+              "kind": "town",
+              "side": "br"
+            },
+            "algodon": {
+              "name": "Algodon",
+              "at": [
+                -68.4675,
+                -34.6393
+              ],
+              "kind": "winery",
+              "side": "br"
+            },
+            "bianchi": {
+              "name": "Bianchi",
+              "at": [
+                -68.4215,
+                -34.5846
+              ],
+              "kind": "winery",
+              "side": "r"
+            },
+            "sanrafael": {
               "name": "San Rafael",
-              "driveTime": {
-                "es": "2 h 40",
-                "en": "2 h 40 min"
+              "at": [
+                -68.3305,
+                -34.6126
+              ],
+              "kind": "zone",
+              "side": "r"
+            },
+            "pareditas": {
+              "name": "Pareditas",
+              "at": [
+                -69.0786,
+                -33.9426
+              ],
+              "kind": "town",
+              "side": "r"
+            },
+            "zuccardi": {
+              "name": "Zuccardi",
+              "at": [
+                -69.1566,
+                -33.7725
+              ],
+              "kind": "winery",
+              "side": "l"
+            },
+            "andeluna": {
+              "name": "Andeluna",
+              "at": [
+                -69.2236,
+                -33.4522
+              ],
+              "kind": "winery",
+              "side": "l"
+            },
+            "lagarde": {
+              "name": "Lagarde",
+              "at": [
+                -68.8729,
+                -33.0234
+              ],
+              "kind": "winery",
+              "side": "l"
+            },
+            "catena": {
+              "name": "Catena Zapata",
+              "at": [
+                -68.9049,
+                -33.1677
+              ],
+              "kind": "winery",
+              "side": "l"
+            },
+            "mendoza": {
+              "name": "Mendoza",
+              "at": [
+                -68.8458,
+                -32.8895
+              ],
+              "kind": "end",
+              "side": "r"
+            }
+          },
+          "places": {
+            "algodon": {
+              "name": "Algodon Wine Estates",
+              "url": "https://www.algodonwineestates.com/dining",
+              "text": {
+                "es": "Almuerzo entre viñedos, sobre la ruta y antes de la ciudad",
+                "en": "Lunch among the vines, on the road before the city",
+                "pt": "Almoço entre vinhedos, na estrada, antes da cidade",
+                "fr": "Déjeuner au milieu des vignes, sur la route, avant la ville",
+                "de": "Mittagessen zwischen Reben, an der Strecke vor der Stadt",
+                "it": "Pranzo tra i vigneti, lungo la strada e prima della città",
+                "ja": "市街の手前、街道沿いのブドウ畑で昼食"
               },
-              "wineries": [
+              "open": {
+                "es": "Restaurante de jueves a domingo",
+                "en": "Restaurant open Thursday to Sunday",
+                "pt": "Restaurante de quinta a domingo",
+                "fr": "Restaurant ouvert du jeudi au dimanche",
+                "de": "Restaurant Donnerstag bis Sonntag geöffnet",
+                "it": "Ristorante aperto da giovedì a domenica",
+                "ja": "レストランは木曜〜日曜営業"
+              }
+            },
+            "bianchi": {
+              "name": "Bodegas Bianchi",
+              "url": "https://www.bodegasbianchi.com.ar/pages/san-rafael",
+              "text": {
+                "es": "Visita con degustación a la tarde, a 14 km",
+                "en": "Afternoon tour and tasting, 14 km away",
+                "pt": "Visita com degustação à tarde, a 14 km",
+                "fr": "Visite et dégustation l’après-midi, à 14 km",
+                "de": "Führung mit Verkostung am Nachmittag, 14 km entfernt",
+                "it": "Visita con degustazione nel pomeriggio, a 14 km",
+                "ja": "午後は14 km先で見学と試飲"
+              },
+              "open": {
+                "es": "De martes a sábado",
+                "en": "Tuesday to Saturday",
+                "pt": "De terça a sábado",
+                "fr": "Du mardi au samedi",
+                "de": "Dienstag bis Samstag",
+                "it": "Da martedì a sabato",
+                "ja": "火曜〜土曜営業"
+              }
+            },
+            "zuccardi": {
+              "name": "Zuccardi Valle de Uco",
+              "url": "https://zuccardiwines.com/es/turismo/",
+              "text": {
+                "es": "Almuerzo en Piedra Infinita, al pie de la cordillera",
+                "en": "Lunch at Piedra Infinita, at the foot of the Andes",
+                "pt": "Almoço no Piedra Infinita, ao pé da cordilheira",
+                "fr": "Déjeuner au Piedra Infinita, au pied des Andes",
+                "de": "Mittagessen im Piedra Infinita am Fuß der Anden",
+                "it": "Pranzo al Piedra Infinita, ai piedi delle Ande",
+                "ja": "アンデス山麓のレストラン、Piedra Infinitaで昼食"
+              },
+              "open": {
+                "es": "Todos los días",
+                "en": "Every day",
+                "pt": "Todos os dias",
+                "fr": "Tous les jours",
+                "de": "Täglich",
+                "it": "Tutti i giorni",
+                "ja": "毎日営業"
+              }
+            },
+            "andeluna": {
+              "name": "Andeluna",
+              "url": "https://www.andeluna.com.ar/es/",
+              "text": {
+                "es": "Degustación al caer la tarde",
+                "en": "Tasting in the late afternoon",
+                "pt": "Degustação no fim da tarde",
+                "fr": "Dégustation en fin d’après-midi",
+                "de": "Verkostung am späten Nachmittag",
+                "it": "Degustazione nel tardo pomeriggio",
+                "ja": "夕暮れどきに試飲"
+              },
+              "open": {
+                "es": "De martes a domingo",
+                "en": "Tuesday to Sunday",
+                "pt": "De terça a domingo",
+                "fr": "Du mardi au dimanche",
+                "de": "Dienstag bis Sonntag",
+                "it": "Da martedì a domenica",
+                "ja": "火曜〜日曜営業"
+              }
+            },
+            "lagarde": {
+              "name": "Lagarde",
+              "url": "https://lagarde.com.ar/visitas-degustaciones/",
+              "text": {
+                "es": "Visita y almuerzo en Fogón",
+                "en": "Tour and lunch at Fogón",
+                "pt": "Visita e almoço no Fogón",
+                "fr": "Visite et déjeuner au Fogón",
+                "de": "Führung und Mittagessen im Fogón",
+                "it": "Visita e pranzo al Fogón",
+                "ja": "見学のあと、レストランFogónで昼食"
+              },
+              "open": {
+                "es": "Todos los días",
+                "en": "Every day",
+                "pt": "Todos os dias",
+                "fr": "Tous les jours",
+                "de": "Täglich",
+                "it": "Tutti i giorni",
+                "ja": "毎日営業"
+              }
+            },
+            "catena": {
+              "name": "Catena Zapata",
+              "url": "https://www.catenazapata.com",
+              "text": {
+                "es": "Degustación en la pirámide, o almuerzo en Angélica",
+                "en": "Tasting in the pyramid, or lunch at Angélica",
+                "pt": "Degustação na pirâmide ou almoço no Angélica",
+                "fr": "Dégustation dans la pyramide ou déjeuner à l’Angélica",
+                "de": "Verkostung in der Pyramide oder Mittagessen im Angélica",
+                "it": "Degustazione nella piramide o pranzo all’Angélica",
+                "ja": "ピラミッド型ワイナリーで試飲、またはレストランAngélicaで昼食"
+              },
+              "open": {
+                "es": "Restaurante todos los días",
+                "en": "Restaurant open every day",
+                "pt": "Restaurante todos os dias",
+                "fr": "Restaurant ouvert tous les jours",
+                "de": "Restaurant täglich geöffnet",
+                "it": "Ristorante aperto tutti i giorni",
+                "ja": "レストランは毎日営業"
+              }
+            }
+          },
+          "lodging": {
+            "algodon": {
+              "name": "Algodon",
+              "url": "https://www.algodonwineestates.com/"
+            },
+            "tower": {
+              "name": "Tower Inn",
+              "url": "https://www.towersanrafael.com/",
+              "note": {
+                "es": "en el centro",
+                "en": "in the centre",
+                "pt": "no centro",
+                "fr": "dans le centre",
+                "de": "im Zentrum",
+                "it": "in centro",
+                "ja": "市街中心部"
+              }
+            },
+            "andeluna": {
+              "name": "Andeluna Winery Lodge",
+              "url": "https://andelunawinerylodge.com",
+              "note": {
+                "es": "solo adultos",
+                "en": "adults only",
+                "pt": "somente adultos",
+                "fr": "réservé aux adultes",
+                "de": "nur für Erwachsene",
+                "it": "solo adulti",
+                "ja": "大人専用"
+              }
+            },
+            "gaia": {
+              "name": "Gaia Lodge",
+              "url": "https://domainebousquet.com/en/restaurant/"
+            },
+            "entrecielos": {
+              "name": "Entre Cielos",
+              "url": "https://entrecielos.com/"
+            },
+            "lares": {
+              "name": "Lares de Chacras",
+              "url": "https://www.laresdechacras.com",
+              "note": {
+                "es": "desde 12 años",
+                "en": "ages 12 and up",
+                "pt": "a partir de 12 anos",
+                "fr": "dès 12 ans",
+                "de": "ab 12 Jahren",
+                "it": "dai 12 anni",
+                "ja": "12歳以上"
+              }
+            }
+          },
+          "options": [
+            {
+              "id": "completa",
+              "label": {
+                "es": "Completa, 4 días",
+                "en": "Full, 4 days",
+                "pt": "Completa, 4 dias",
+                "fr": "Complet, 4 jours",
+                "de": "Komplett, 4 Tage",
+                "it": "Completo, 4 giorni",
+                "ja": "じっくり・4日間"
+              },
+              "summary": {
+                "es": "Unos 500 km en total. Conviene salir de jueves a sábado, para encontrar todo abierto.",
+                "en": "About 500 km in total. Best to leave between Thursday and Saturday, to find everything open.",
+                "pt": "Cerca de 500 km no total. O melhor é sair entre quinta e sábado, para encontrar tudo aberto.",
+                "fr": "Environ 500 km au total. Mieux vaut partir entre le jeudi et le samedi, pour trouver tout ouvert.",
+                "de": "Insgesamt rund 500 km. Am besten zwischen Donnerstag und Samstag starten, dann ist alles geöffnet.",
+                "it": "Circa 500 km in totale. Conviene partire tra giovedì e sabato, per trovare tutto aperto.",
+                "ja": "全行程約500 km。すべての立ち寄り先が営業している木曜〜土曜の出発がおすすめです。"
+              },
+              "days": [
                 {
-                  "name": "Bodegas Bianchi",
-                  "offers": {
-                    "es": "Visita, degustación y picadas",
-                    "en": "Tour, tasting and snack boards"
+                  "title": {
+                    "es": "Las Leñas a San Rafael",
+                    "en": "Las Leñas to San Rafael",
+                    "pt": "Las Leñas a San Rafael",
+                    "fr": "Las Leñas – San Rafael",
+                    "de": "Las Leñas – San Rafael",
+                    "it": "Las Leñas – San Rafael",
+                    "ja": "Las Leñas → San Rafael"
                   },
-                  "url": "https://www.bodegasbianchi.com.ar/pages/san-rafael"
+                  "km": 190,
+                  "minutes": 150,
+                  "path": [
+                    "lenas",
+                    "algodon"
+                  ],
+                  "badge": "algodon",
+                  "stops": [
+                    "algodon",
+                    "bianchi"
+                  ],
+                  "sleep": [
+                    "algodon",
+                    "tower"
+                  ]
                 },
                 {
-                  "name": "Algodon Wine Estates",
-                  "offers": {
-                    "es": "Degustación y restaurante",
-                    "en": "Tasting and restaurant"
+                  "title": {
+                    "es": "San Rafael a Valle de Uco",
+                    "en": "San Rafael to Valle de Uco",
+                    "pt": "San Rafael a Valle de Uco",
+                    "fr": "San Rafael – Valle de Uco",
+                    "de": "San Rafael – Valle de Uco",
+                    "it": "San Rafael – Valle de Uco",
+                    "ja": "San Rafael → Valle de Uco"
                   },
-                  "url": "https://www.algodonwineestates.com/winery/"
+                  "km": 190,
+                  "minutes": 160,
+                  "path": [
+                    "algodon",
+                    "zuccardi",
+                    "andeluna"
+                  ],
+                  "badge": "andeluna",
+                  "stops": [
+                    "zuccardi",
+                    "andeluna"
+                  ],
+                  "sleep": [
+                    "andeluna",
+                    "gaia"
+                  ]
+                },
+                {
+                  "title": {
+                    "es": "Valle de Uco a Luján de Cuyo",
+                    "en": "Valle de Uco to Luján de Cuyo",
+                    "pt": "Valle de Uco a Luján de Cuyo",
+                    "fr": "Valle de Uco – Luján de Cuyo",
+                    "de": "Valle de Uco – Luján de Cuyo",
+                    "it": "Valle de Uco – Luján de Cuyo",
+                    "ja": "Valle de Uco → Luján de Cuyo"
+                  },
+                  "km": 70,
+                  "minutes": 70,
+                  "path": [
+                    "andeluna",
+                    "lagarde"
+                  ],
+                  "badge": "lagarde",
+                  "stops": [
+                    "lagarde"
+                  ],
+                  "sleep": [
+                    "entrecielos",
+                    "lares"
+                  ]
+                },
+                {
+                  "title": {
+                    "es": "Luján de Cuyo a Mendoza",
+                    "en": "Luján de Cuyo to Mendoza",
+                    "pt": "Luján de Cuyo a Mendoza",
+                    "fr": "Luján de Cuyo – Mendoza",
+                    "de": "Luján de Cuyo – Mendoza",
+                    "it": "Luján de Cuyo – Mendoza",
+                    "ja": "Luján de Cuyo → Mendoza"
+                  },
+                  "km": 55,
+                  "minutes": 60,
+                  "path": [
+                    "lagarde",
+                    "catena",
+                    "mendoza"
+                  ],
+                  "badge": "mendoza",
+                  "stops": [
+                    "catena"
+                  ],
+                  "sleep": []
                 }
+              ],
+              "extraPoints": [
+                "bianchi"
               ]
             },
             {
-              "id": "valle-de-uco",
-              "name": "Valle de Uco",
-              "driveTime": {
-                "es": "desde 3 h 15",
-                "en": "from 3 h 15 min"
+              "id": "expres",
+              "label": {
+                "es": "Exprés, 3 días",
+                "en": "Express, 3 days",
+                "pt": "Expressa, 3 dias",
+                "fr": "Express, 3 jours",
+                "de": "Express, 3 Tage",
+                "it": "Express, 3 giorni",
+                "ja": "エクスプレス・3日間"
               },
-              "wineries": [
+              "summary": {
+                "es": "Unos 420 km en total, directo a Valle de Uco por la Ruta 40. Salí antes de las 9 para llegar a almorzar, y no un lunes, cuando Andeluna cierra.",
+                "en": "About 420 km in total, straight to Valle de Uco on Route 40. Leave before 9 am to arrive for lunch, and not on a Monday, when Andeluna is closed.",
+                "pt": "Cerca de 420 km no total, direto ao Valle de Uco pela Ruta 40. Saia antes das 9h para chegar a tempo do almoço, e não em uma segunda-feira, quando a Andeluna fecha.",
+                "fr": "Environ 420 km au total, directement vers Valle de Uco par la Route 40. Partez avant 9 h pour arriver à l’heure du déjeuner, et pas un lundi, jour de fermeture d’Andeluna.",
+                "de": "Insgesamt rund 420 km, über die Ruta 40 direkt ins Valle de Uco. Starten Sie vor 9 Uhr, um zum Mittagessen da zu sein, und nicht am Montag, dann hat Andeluna geschlossen.",
+                "it": "Circa 420 km in totale, direttamente a Valle de Uco lungo la Ruta 40. Parti prima delle 9 per arrivare a pranzo, e non di lunedì, quando Andeluna è chiusa.",
+                "ja": "全行程約420 km。国道40号でバジェ・デ・ウコへ直行します。昼食に間に合うよう9時前に出発を。Andelunaが休みの月曜は避けてください。"
+              },
+              "extraPoints": [
+                "sosneado",
+                "pareditas"
+              ],
+              "days": [
                 {
-                  "name": "Zuccardi Valle de Uco",
-                  "offers": {
-                    "es": "Visita, degustación y restaurante Piedra Infinita",
-                    "en": "Tour, tasting and Piedra Infinita restaurant"
+                  "title": {
+                    "es": "Las Leñas a Valle de Uco",
+                    "en": "Las Leñas to Valle de Uco",
+                    "pt": "Las Leñas a Valle de Uco",
+                    "fr": "Las Leñas – Valle de Uco",
+                    "de": "Las Leñas – Valle de Uco",
+                    "it": "Las Leñas – Valle de Uco",
+                    "ja": "Las Leñas → Valle de Uco"
                   },
-                  "url": "https://zuccardiwines.com/es/turismo/"
+                  "km": 315,
+                  "minutes": 250,
+                  "path": [
+                    "lenas",
+                    "zuccardi",
+                    "andeluna"
+                  ],
+                  "badge": "andeluna",
+                  "stops": [
+                    "zuccardi",
+                    "andeluna"
+                  ],
+                  "sleep": [
+                    "andeluna",
+                    "gaia"
+                  ]
                 },
                 {
-                  "name": "Andeluna",
-                  "offers": {
-                    "es": "Degustación y restaurante",
-                    "en": "Tasting and restaurant"
+                  "title": {
+                    "es": "Valle de Uco a Luján de Cuyo",
+                    "en": "Valle de Uco to Luján de Cuyo",
+                    "pt": "Valle de Uco a Luján de Cuyo",
+                    "fr": "Valle de Uco – Luján de Cuyo",
+                    "de": "Valle de Uco – Luján de Cuyo",
+                    "it": "Valle de Uco – Luján de Cuyo",
+                    "ja": "Valle de Uco → Luján de Cuyo"
                   },
-                  "url": "https://www.andeluna.com.ar/es/"
-                }
-              ]
-            },
-            {
-              "id": "lujan-de-cuyo",
-              "name": "Luján de Cuyo",
-              "driveTime": {
-                "es": "unas 4 h",
-                "en": "about 4 h"
-              },
-              "wineries": [
-                {
-                  "name": "Lagarde",
-                  "offers": {
-                    "es": "Visita, degustación y restaurante Fogón",
-                    "en": "Tour, tasting and Fogón restaurant"
-                  },
-                  "url": "https://lagarde.com.ar/visitas-degustaciones/"
+                  "km": 70,
+                  "minutes": 70,
+                  "path": [
+                    "andeluna",
+                    "lagarde"
+                  ],
+                  "badge": "lagarde",
+                  "stops": [
+                    "lagarde"
+                  ],
+                  "sleep": [
+                    "entrecielos",
+                    "lares"
+                  ]
                 },
                 {
-                  "name": "Catena Zapata",
-                  "offers": {
-                    "es": "Degustación y restaurante Angélica",
-                    "en": "Tasting and Angélica restaurant"
+                  "title": {
+                    "es": "Luján de Cuyo a Mendoza",
+                    "en": "Luján de Cuyo to Mendoza",
+                    "pt": "Luján de Cuyo a Mendoza",
+                    "fr": "Luján de Cuyo – Mendoza",
+                    "de": "Luján de Cuyo – Mendoza",
+                    "it": "Luján de Cuyo – Mendoza",
+                    "ja": "Luján de Cuyo → Mendoza"
                   },
-                  "url": "https://www.catenazapata.com"
+                  "km": 55,
+                  "minutes": 60,
+                  "path": [
+                    "lagarde",
+                    "catena",
+                    "mendoza"
+                  ],
+                  "badge": "mendoza",
+                  "stops": [
+                    "catena"
+                  ],
+                  "sleep": []
                 }
               ]
             }
+          ],
+          "notes": [
+            {
+              "es": "Cada noche dormís en una bodega o cerca, para probar con el auto ya guardado. Si manejás, no tomes.",
+              "en": "Every night you sleep at a winery or nearby, so you can taste with the car already parked. If you drive, don’t drink.",
+              "pt": "Toda noite você dorme em uma vinícola ou perto dela, para degustar com o carro já guardado. Se for dirigir, não beba.",
+              "fr": "Chaque nuit, vous dormez dans un domaine viticole ou tout près, pour déguster une fois la voiture garée. Si vous conduisez, ne buvez pas.",
+              "de": "Sie übernachten immer auf einem Weingut oder in der Nähe und verkosten, wenn das Auto schon steht. Wer fährt, trinkt nicht.",
+              "it": "Ogni notte dormi in una cantina o nelle vicinanze, per degustare con l’auto già parcheggiata. Se guidi, non bere.",
+              "ja": "毎晩ワイナリーかその近くに泊まるので、車を停めてから試飲を楽しめます。運転する方は飲酒をお控えください。"
+            },
+            {
+              "es": "Conviene reservar todo. Los días de apertura pueden cambiar en invierno: confirmalos al reservar.",
+              "en": "Book everything ahead. Opening days may change in winter: confirm them when you book.",
+              "pt": "Reserve tudo com antecedência. Os dias de funcionamento podem mudar no inverno: confirme ao reservar.",
+              "fr": "Mieux vaut tout réserver. Les jours d’ouverture peuvent changer en hiver : confirmez-les lors de la réservation.",
+              "de": "Reservieren Sie am besten alles im Voraus. Die Öffnungstage können im Winter abweichen: Bitte bei der Reservierung bestätigen lassen.",
+              "it": "Conviene prenotare tutto. I giorni di apertura possono cambiare in inverno: confermali al momento della prenotazione.",
+              "ja": "すべて事前予約がおすすめです。冬は営業日が変わることがあるので、予約時にご確認ください。"
+            },
+            {
+              "es": "Con nieve, las rutas 40 y 143 pueden cortarse, y en la 222 hay que llevar cadenas.",
+              "en": "With snow, routes 40 and 143 may close, and you must carry chains on route 222.",
+              "pt": "Com neve, as rotas 40 e 143 podem ser fechadas, e na 222 é obrigatório levar correntes.",
+              "fr": "En cas de neige, les routes 40 et 143 peuvent être coupées, et les chaînes sont obligatoires à bord sur la 222.",
+              "de": "Bei Schnee können die Straßen 40 und 143 gesperrt sein, und auf der 222 müssen Schneeketten mitgeführt werden.",
+              "it": "Con la neve le strade 40 e 143 possono chiudere, e sulla 222 è obbligatorio avere le catene a bordo.",
+              "ja": "積雪時は国道40号と143号が通行止めになることがあります。222号ではチェーンの携行が必要です。"
+            }
+          ],
+          "sources": [
+            "https://www.algodonwineestates.com/dining",
+            "https://www.bodegasbianchi.com.ar/pages/san-rafael",
+            "https://zuccardiwines.com/es/turismo/",
+            "https://www.andeluna.com.ar/es/",
+            "https://lagarde.com.ar/visitas-degustaciones/",
+            "https://www.catenazapata.com",
+            "https://www.argentina.travel/enoturismo/bodega-andeluna",
+            "https://guide.michelin.com/ar/es/provincia-mendoza/mendoza_777010/restaurante/angelica-cocina-maestra",
+            "https://www.ruta0.com/ruta/argentina/mendoza-a-las-lenas/",
+            "https://www.losandes.com.ar/sociedad/nieve-y-hielo-mendoza-varias-rutas-permanecen-cortadas-la-intensa-ola-polar-n5997020"
           ]
         }
       ]

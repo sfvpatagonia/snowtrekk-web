@@ -1,10 +1,11 @@
 // Checks src/guiaDestino.json (or the file given as argument): npm run check:guide
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { SUPPORTED_LANGUAGES } from "../src/i18n/languages.js";
 
 const file = process.argv[2] ?? new URL("../src/guiaDestino.json", import.meta.url);
 const { destinations } = JSON.parse(readFileSync(file, "utf8"));
 const PHOTOS = "https://snowtrek.s3.us-east-2.amazonaws.com/";
-const TYPES = ["zones", "journey", "timeline", "places"];
+const TYPES = ["zones", "journey", "timeline", "places", "itinerary"];
 // fields the visitor reads in their language (names of people, places and businesses may be plain strings)
 const BILINGUAL = ["label", "subtitle", "note", "offers", "capacity", "title", "value", "organizersTitle", "text", "when", "today", "detail", "driveTime", "coverCaption"];
 const errors = [];
@@ -21,6 +22,38 @@ function walk(node, path) {
       if (["url", "bookingSite", "source", "sources", "photo"].includes(key))
         for (const link of [value].flat()) if (!link.startsWith("https://")) errors.push(`${path}.${key}: not https: ${link}`);
       walk(value, `${path}.${key}`);
+    }
+  }
+}
+
+// An itinerary: every text in all the languages, and every id it names exists.
+function checkItinerary(block, at) {
+  const texts = (node, path) => {
+    if (!node || typeof node !== "object") return;
+    if ("es" in node || "en" in node)
+      for (const lang of SUPPORTED_LANGUAGES) if (!node[lang]?.trim?.()) errors.push(`${path}: missing ${lang}`);
+    for (const [key, value] of Object.entries(node)) texts(value, `${path}.${key}`);
+  };
+  texts(block, at);
+  const { map = {}, points = {}, places = {}, lodging = {}, options = [] } = block;
+  for (const image of [map.light, map.dark])
+    if (!image || !existsSync(new URL(`../public${image}`, import.meta.url))) errors.push(`${at}: image "${image}" is not in public`);
+  unique(options, `${at}.options`);
+  for (const option of options) {
+    const drawn = new Set(option.extraPoints ?? []);
+    for (const [i, day] of option.days.entries()) {
+      const here = `${at}.${option.id}.days[${i}]`;
+      const known = (ids, list, name) => ids.forEach((id) => list[id] || errors.push(`${here}.${name}: unknown id "${id}"`));
+      known(day.path, points, "path");
+      known([day.badge], points, "badge");
+      known(day.stops, places, "stops");
+      known(day.sleep ?? [], lodging, "sleep");
+      day.path.forEach((id) => drawn.add(id));
+      day.path.slice(1).forEach((to, n) => map.legs?.[`${day.path[n]}-${to}`] || errors.push(`${here}: no leg "${day.path[n]}-${to}"`));
+    }
+    for (const id of drawn) {
+      if (!points[id]) errors.push(`${at}.${option.id}: unknown point "${id}"`);
+      if (!map.xy?.[id]) errors.push(`${at}.${option.id}: point "${id}" has no xy`);
     }
   }
 }
@@ -60,6 +93,7 @@ for (const [id, guide] of Object.entries(destinations)) {
   for (const block of extras) {
     if (!TYPES.includes(block.type)) errors.push(`${at}.${block.id}: unknown type "${block.type}"`);
     unique(block.zones ?? [], `${at}.${block.id}.zones`);
+    if (block.type === "itinerary") checkItinerary(block, `${at}.${block.id}`);
   }
   for (const [name, block] of [["stay", guide.stay], ["evening", guide.evening], ...extras.map((e) => [e.id, e])]) {
     if (!block) continue;
