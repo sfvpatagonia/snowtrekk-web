@@ -1,0 +1,320 @@
+{
+ "checkedOn": "2026-12-30",
+ "note": "source 'site' = the destination's own description on snowtrekk.com; 'unconfirmed' = show no label",
+ "labels": {
+  "town": {
+   "es": "Pueblo de montaña",
+   "en": "Mountain town"
+  },
+  "city": {
+   "es": "Ciudad",
+   "en": "City"
+  },
+  "city_lake": {
+   "es": "Ciudad, lagos y montaña",
+   "en": "City, lakes and mountains"
+  },
+  "ski": {
+   "es": "Centro de ski",
+   "en": "Ski resort"
+  },
+  "city_ski": {
+   "es": "Ciudad y centro de ski",
+   "en": "City and ski resort"
+  },
+  "ski_spa": {
+   "es": "Centro de ski y termas",
+   "en": "Ski resort and hot springs"
+  },
+  "ski_base": {
+   "es": "Al pie del centro de ski",
+   "en": "At the foot of the ski resort"
+  },
+  "ski_village": {
+   "es": "Villa de ski",
+   "en": "Ski village"
+  },
+  "snow_park": {
+   "es": "Parque de nieve",
+   "en": "Snow park"
+  },
+  "tea_views": {
+   "es": "Confitería giratoria y vistas",
+   "en": "Revolving tea house and views"
+  },
+  "fair_food": {
+   "es": "Feria artesanal y curanto",
+   "en": "Craft fair and curanto"
+  },
+  "glacier_trek": {
+   "es": "Glaciares y trekking",
+   "en": "Glaciers and trekking"
+  },
+  "glacier": {
+   "es": "Glaciares",
+   "en": "Glaciers"
+  },
+  "lake": {
+   "es": "Lago",
+   "en": "Lake"
+  },
+  "lakeside": {
+   "es": "Barrio junto al lago",
+   "en": "Lakeside neighborhood"
+  },
+  "climb_trek": {
+   "es": "Escalada y trekking",
+   "en": "Climbing and trekking"
+  },
+  "climb": {
+   "es": "Escalada",
+   "en": "Climbing"
+  },
+  "trek": {
+   "es": "Trekking",
+   "en": "Trekking"
+  },
+  "mountaineering": {
+   "es": "Montañismo",
+   "en": "Mountaineering"
+  },
+  "ice": {
+   "es": "Travesía sobre hielo",
+   "en": "Ice cap traverse"
+  },
+  "mountain": {
+   "es": "Montaña",
+   "en": "Mountain"
+  },
+  "fishing": {
+   "es": "Pesca",
+   "en": "Fishing"
+  }
+ },
+ "destinations": [
+  {
+   "id": "c2c3a678-29d6-4d42-8a67-ba8ed7c5ca06",
+   "name": "Neuquen",
+   "kind": "town",
+   "label": "city",
+   "source": "site"
+  },
+  {
+   "id": "28770acd-8384-408a-8388-0596fc325f43",
+   "name": "Caviahue",
+   "kind": "town",
+   "label": "ski_spa",
+   "source": "https://www.argentina.travel/actividades/centros-de-esqui-en-neuquen"
+  },
+  {
+   "id": "52d8219e-57bf-43f1-995a-ceb63e66dc15",
+   "name": "Cerro Wayle",
+   "kind": "attraction",
+   "label": "mountain",
+   "source": "site"
+  },
+  {
+   "id": "497fbbb5-cd15-4b9e-ae36-2aee17d21d26",
+   "name": "Junin de los Andes",
+   "kind": "town",
+   "label": "fishing",
+   "source": "https://www.interpatagonia.com/junindelosandes/pesca-rio-chimehuin.html"
+  },
+  {
+   "id": "f5a336e4-b819-11f1-a0a3-0288017cffa3",
+   "name": "San Martín de los Andes",
+   "kind": "town",
+   "label": "town",
+   "source": "site"
+  },
+  {
+   "id": "edffa85e-2b8f-4448-b89b-8bd7e6f2bb58",
+   "name": "Las Pendientes",
+   "kind": "ski_resort",
+   "label": "ski_village",
+   "source": "site"
+  },
+  {
+   "id": "2e243adf-09c1-4c0a-9365-01ed5b88f780",
+   "name": "Villa la Angostura",
+   "kind": "town",
+   "label": "town",
+   "source": "site"
+  },
+  {
+   "id": "d8ec2fa0-d5c5-41f9-b607-a237bb3b96fd",
+   "name": "Cerro Bayo",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "https://www.argentina.travel/actividades/centros-de-esqui-en-neuquen"
+  },
+  {
+   "id": "80d74307-c5c0-4358-8699-613f27c682a7",
+   "name": "Puerto Manzano",
+   "kind": "town",
+   "label": "lakeside",
+   "source": "site"
+  },
+  {
+   "id": "87ac4609-a736-4051-8c16-fc461f0225c8",
+   "name": "Villa Pehuenia",
+   "kind": "town",
+   "label": "town",
+   "source": "site"
+  },
+  {
+   "id": "257b0d1b-950b-4c90-906a-29f74b291ee2",
+   "name": "Batea Mahuida",
+   "kind": "ski_resort",
+   "label": "snow_park",
+   "source": "https://www.argentina.travel/actividades/centros-de-esqui-en-neuquen"
+  },
+  {
+   "id": "5e2b5019-f6df-4f15-b528-1853616f7129",
+   "name": "San Carlos de Bariloche",
+   "kind": "town",
+   "label": "city_lake",
+   "source": "site"
+  },
+  {
+   "id": "077b2ed5-0eb8-44dc-b638-cb452de4e6e3",
+   "name": "Cerro Catedral",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "https://www.timeout.com/es/buenos-aires/centros-de-esqui-argentina-cerro-bayo-cerro-catedral-cerro-castor"
+  },
+  {
+   "id": "7cbbc401-43d7-4b21-bbcd-0bcf79c14051",
+   "name": "Cerro Otto",
+   "kind": "attraction",
+   "label": "tea_views",
+   "source": "https://telefericobariloche.com.ar/en/"
+  },
+  {
+   "id": "de606bbe-3bd2-4e52-9d35-0f4b8c9eaad4",
+   "name": "Colonia Suiza",
+   "kind": "attraction",
+   "label": "fair_food",
+   "source": "https://barilocheturismo.gob.ar/cn/colonia-suiza"
+  },
+  {
+   "id": "f91d53f3-7262-4cd0-bfcd-6346c69888ea",
+   "name": "Cerro Tronador",
+   "kind": "attraction",
+   "label": "glacier_trek",
+   "source": "https://nahuelhuapi.gov.ar/wp-content/uploads/2025/03/Sendas-de-trekking-desde-P.-Linda-AGO-2022-frente.pdf"
+  },
+  {
+   "id": "7ed34669-1761-45ce-9f47-54f8feef22ad",
+   "name": "Villa Catedral",
+   "kind": "town",
+   "label": "ski_base",
+   "source": "site"
+  },
+  {
+   "id": "c2377ec8-734d-482f-9245-784532c77f6f",
+   "name": "Base del Cerro Catedral",
+   "kind": "town",
+   "label": "ski_base",
+   "source": "site"
+  },
+  {
+   "id": "f559156b-f462-4499-a28d-1bedada893bf",
+   "name": "El Bolsón",
+   "kind": "town",
+   "label": "town",
+   "source": "site"
+  },
+  {
+   "id": "769d52b6-bed9-44f8-81f2-f3d15803330a",
+   "name": "Cerro Perito Moreno",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "https://www.welcomeargentina.com/perito-moreno/"
+  },
+  {
+   "id": "ba6eaf4e-ca0a-4033-9324-bdd2955e745a",
+   "name": "Lago Nahuel Huapi",
+   "kind": "attraction",
+   "label": "lake",
+   "source": "site"
+  },
+  {
+   "id": "03c08acf-7fd8-4e1f-bef5-1a7e6510387c",
+   "name": "El Chaltén",
+   "kind": "town",
+   "label": "climb_trek",
+   "source": "https://www.argentina.travel/novedades/el-chalten-the-capital-of-trekking-in-argentina"
+  },
+  {
+   "id": "f2e83b8f-2e51-461e-9e5e-59f3392753a3",
+   "name": "Laguna de los Tres",
+   "kind": "attraction",
+   "label": "trek",
+   "source": "https://www.elchalten.com/v4/en/laguna-de-los-tres-trek-el-chalten.php"
+  },
+  {
+   "id": "2ce2f71e-daf9-4a8d-8eb2-e2206b4eda29",
+   "name": "Aguja Guillaumet",
+   "kind": "attraction",
+   "label": "climb",
+   "source": "https://en.wikipedia.org/wiki/Aguja_Guillaumet"
+  },
+  {
+   "id": "db916f98-bbb6-404a-91db-cf780aa9c315",
+   "name": "Cerro Madsen",
+   "kind": "attraction",
+   "label": "mountaineering",
+   "source": "https://chaltenmountainguides.com/en/activity/cerro-madsen-ascent/"
+  },
+  {
+   "id": "8b6bd33d-4d40-45dd-b6e0-a69b08028e5e",
+   "name": "Vuelta al Hielo Patagónico",
+   "kind": "attraction",
+   "label": "ice",
+   "source": "https://pataclimb.com/knowledge/vuelta_en.html"
+  },
+  {
+   "id": "62ed6226-c5e2-4eb7-b2fd-d51cafeaa23d",
+   "name": "Valle del Mosquito",
+   "kind": "attraction",
+   "label": null,
+   "source": "unconfirmed"
+  },
+  {
+   "id": "51c6f079-d72c-4ce4-bcb7-b9f607d6cd0d",
+   "name": "El Calafate",
+   "kind": "town",
+   "label": "glacier",
+   "source": "site"
+  },
+  {
+   "id": "66e0f552-82af-4b17-9c49-96ced63a46ec",
+   "name": "Río Turbio",
+   "kind": "town",
+   "label": "city_ski",
+   "source": "https://viste.com.ar/valdelen-abrio-la-temporada-invernal-2026/"
+  },
+  {
+   "id": "1bed5293-c2f0-42df-a0c8-b1b69c222dca",
+   "name": "Ushuaia",
+   "kind": "town",
+   "label": "city_ski",
+   "source": "https://www.perfil.com/noticias/amp/cordoba/cerro-castor-abrio-la-temporada-y-la-nieve-ya-espera-en-ushuaia.phtml"
+  },
+  {
+   "id": "8e664688-03b9-475c-b3cb-3da2246b8cb5",
+   "name": "Río Grande",
+   "kind": "town",
+   "label": "fishing",
+   "source": "https://www.interpatagonia.com/riogrande/pesca-de-truchas-en-rio-grande.html"
+  },
+  {
+   "id": "6ced18ce-c847-4f3b-8f1d-4542ee47025c",
+   "name": "Esquel",
+   "kind": "town",
+   "label": "city_ski",
+   "source": "https://argentina.travel/novedades/los-9-mejores-centros-de-esqui-de-argentina-aventura-nieve-y-paisajes-inolvidables"
+  }
+ ]
+}

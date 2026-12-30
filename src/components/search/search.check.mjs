@@ -1,7 +1,7 @@
 // node src/components/search/search.check.mjs [guide.json]  -> "ok"
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { buildIndex, distance, search } from "./search.js";
+import { buildIndex, distance, search, townRuns } from "./search.js";
 
 const area = (name, country, regions = []) => ({ name, Country: { id: country, name: country }, regions: regions.map((r) => ({ name: r })) });
 const dest = (id, name, a, extra) => ({ id, name, isVisible: true, cityDestination: [{ name, Area: a }], ...extra });
@@ -43,6 +43,35 @@ assert.deepEqual(names("epic colorado"), [["Breckenridge", "Vail"]]);
 assert.equal(run("zzzz").total, 0);
 assert.equal(distance("chamoni", "chamonix"), 1);
 assert.equal(distance("vial", "vail"), 1);
+
+// grouped by area, and each area by town
+const many = [];
+const place = (n, city, a, photo) => many.push(dest(`m${n}`, n, area(a, "Argentina"), { cityDestination: [{ name: city, Area: area(a, "Argentina") }], Images: photo ? [{ url: n }] : [] }));
+for (const n of ["Bariloche", "Otto", "Tronador", "Catedral"]) place(n, "Bariloche", "Río Negro", n !== "Catedral");
+for (const n of ["Bayo", "Angostura"]) place(n, "Angostura", "Neuquén", true);
+place("Neuquen", "Neuquen Capital", "Neuquén", true);
+for (let i = 0; i < 7; i++) place(`Solo ${i}`, `Solo ${i}`, `Zona ${i}`);
+const big = buildIndex(many, passes, { Argentina: ["Argentina"] });
+const all = search(big, passes, "argentina");
+assert.equal(all.grouped, true);
+assert.equal(all.title.areas, 9);
+assert.deepEqual(all.blocks.map((b) => [b.heading.name ?? b.heading.key, b.count]), [["Río Negro", 4], ["Neuquén", 3], ["elsewhere", 7]]);
+assert.equal(all.blocks.flatMap((b) => b.items).length, many.length);
+const [bariloche] = townRuns(all.blocks[0].items);
+assert.equal(bariloche.big, true);
+assert.deepEqual(bariloche.cells.map((c) => c.item.name), ["Bariloche", "Otto", "Tronador", "Catedral"]);
+assert.deepEqual(townRuns(all.blocks[1].items)[0].cells.map((c) => [c.item.name, c.town?.name]), [["Angostura", undefined], ["Bayo", "Angostura"], ["Neuquen", undefined]]);
+const neuquen = search(big, passes, "neuquén");
+assert.equal(neuquen.blocks[0].towns, true);
+assert.equal(neuquen.title, undefined);
+assert.equal(search(index, passes, "colorado").grouped, false);
+
+// the labels in Spanish and English are the ones of the data file
+const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
+for (const lang of ["es", "en"]) {
+  const kinds = read("../../placeKinds.json").labels;
+  assert.deepEqual(read(`../../i18n/locales/${lang}.json`).search.kind, Object.fromEntries(Object.entries(kinds).map(([k, v]) => [k, v[lang]])));
+}
 
 // optional: the real guide, printed to compare by eye
 if (process.argv[2]) {

@@ -6,10 +6,15 @@ import CloseIcon from "@mui/icons-material/Close";
 import Photo from "@/components/Photo";
 import en from "@/i18n/locales/en.json";
 import skiPasses from "@/skiPasses.json";
-import { buildIndex, search } from "./search";
+import placeKinds from "@/placeKinds.json";
+import { buildIndex, search, townRuns } from "./search";
 import "./search.css";
 
 const PAGE = 24;
+// a long area of a grouped result shows its first places and a button for the rest
+const AREA_MAX = 12;
+const AREA_FIRST = 8;
+const KINDS = new Map(placeKinds.destinations.map((d) => [d.id, d.label]));
 // Spanish and English are searchable whatever the page shows, plus the visitor's language.
 // The Spanish names are here so its whole dictionary is not loaded for them.
 const SPANISH = {
@@ -54,14 +59,25 @@ export default function SearchBox({ autoFocus = false, onClose }) {
   const [shown, setShown] = useState(false);
   const [limit, setLimit] = useState(PAGE);
   const [active, setActive] = useState(-1);
+  const [expanded, setExpanded] = useState([]);
   const result = useMemo(() => search(index, skiPasses, query), [index, query]);
   const open = shown && result !== null;
   const ready = index.length > 0;
 
-  const blocks = open && ready ? firstOf(result.blocks, limit) : [];
+  const grouped = Boolean(result?.grouped);
+  const blocks = open && ready ? (grouped ? result.blocks : firstOf(result.blocks, limit)) : [];
   const single = open && ready ? result.single : null;
-  const items = [...(single ? [single] : []), ...blocks.flatMap((b) => b.items)];
-  const hidden = open && ready ? result.blocks.reduce((n, b) => n + b.items.length, 0) - blocks.reduce((n, b) => n + b.items.length, 0) : 0;
+  const hidden = open && ready && !grouped ? result.blocks.reduce((n, b) => n + b.items.length, 0) - blocks.reduce((n, b) => n + b.items.length, 0) : 0;
+  // what each block shows, in the order it is seen: the keyboard follows it
+  const views = blocks.map((block, i) => {
+    const cut = grouped && block.area !== undefined && block.items.length > AREA_MAX && !expanded.includes(block.area);
+    const shown = cut ? AREA_FIRST : block.items.length;
+    // the general "show more" still cuts a single area; its towns are laid out from all of it
+    const all = block.towns && !grouped ? result.blocks[i].items : block.items;
+    const runs = block.towns ? townRuns(all, shown) : [{ big: false, cells: block.items.slice(0, shown).map((item) => ({ item })) }];
+    return { block, runs, cut };
+  });
+  const options = (single ? 1 : 0) + views.reduce((n, v) => n + v.runs.reduce((m, r) => m + r.cells.length, 0) + (v.cut ? 1 : 0), 0);
 
   const hide = () => {
     setShown(false);
@@ -142,6 +158,7 @@ export default function SearchBox({ autoFocus = false, onClose }) {
     setShown(true);
     setLimit(PAGE);
     setActive(-1);
+    setExpanded([]);
     panel.current?.scrollTo(0, 0);
   };
 
@@ -155,9 +172,9 @@ export default function SearchBox({ autoFocus = false, onClose }) {
       e.preventDefault();
       if (!open) return setShown(true);
       const step = e.key === "ArrowDown" ? 1 : -1;
-      if (items.length) setActive((a) => (a < 0 && step < 0 ? items.length - 1 : (a + step + items.length) % items.length));
+      if (options) setActive((a) => (a < 0 && step < 0 ? options - 1 : (a + step + options) % options));
     } else if (e.key === "Enter") {
-      const target = active >= 0 ? active : items.length === 1 ? 0 : -1;
+      const target = active >= 0 ? active : options === 1 ? 0 : -1;
       if (target >= 0) document.getElementById(`${id}-${target}`)?.click();
     }
   };
@@ -173,6 +190,15 @@ export default function SearchBox({ autoFocus = false, onClose }) {
           {tt.names.join(", ")} <small>{t("search.season", { season: tt.season })}</small>
         </>
       );
+    if (tt.areas) {
+      const places = t("search.places", { count: tt.count });
+      const summary = t(tt.country === "Argentina" ? "search.inProvinces" : "search.inZones", { places, n: tt.areas });
+      return (
+        <>
+          {[tt.name, country(tt.country)].filter(Boolean).join(", ")} <small>{summary}</small>
+        </>
+      );
+    }
     if (!tt.name) return `${country(tt.country)}, ${count(tt.count)}`;
     return (
       <>
@@ -183,6 +209,7 @@ export default function SearchBox({ autoFocus = false, onClose }) {
   const heading = (h) => {
     if (h.key === "with") return t("search.with", { pass: skiPasses.passes[h.pass].name });
     if (h.key === "also") return t("search.also", { name: h.name });
+    if (h.key === "zone") return h.name;
     if (h.key === "area") return `${h.name}, ${country(h.country)}`;
     return t(`search.${h.key}`);
   };
@@ -198,6 +225,7 @@ export default function SearchBox({ autoFocus = false, onClose }) {
     }
     return (
       <>
+        {block.showArea && item.area && <small className="st-in">{item.area}</small>}
         {block.showCountry && <small>{country(item.country)}</small>}
         {item.pass && !block.note && <small className="st-pass">{skiPasses.passes[item.pass].name}</small>}
       </>
@@ -205,17 +233,61 @@ export default function SearchBox({ autoFocus = false, onClose }) {
   };
 
   let position = 0;
-  const option = (item, block, extra) => {
+  const kind = (item) => {
+    const label = KINDS.get(item.id);
+    return label && <small>{t(`search.kind.${label}`)}</small>;
+  };
+  const option = (item, block, extra, town, className) => {
     const at = position++;
     return (
       // eslint-disable-next-line react/jsx-no-target-blank -- internal page: noopener is enough
-      <a key={item.id} id={`${id}-${at}`} role="option" aria-selected={at === active} href={`/destination/${item.id}`} target="_blank" rel="noopener">
+      <a key={item.id} className={className} id={`${id}-${at}`} role="option" aria-selected={at === active} href={`/destination/${item.id}`} target="_blank" rel="noopener">
         <Photo src={item.photo} />
         <span>
           <b>{item.name}</b>
+          {kind(item)}
           {extra ?? lines(item, block)}
+          {town && <small className="st-in st-in-town">{t("search.inTown", { town: town.name })}</small>}
         </span>
       </a>
+    );
+  };
+
+  const run = ({ big, cells }, block, key) => {
+    if (!big)
+      return (
+        <div key={key} role="presentation" className="st-search-grid">
+          {cells.map(({ item, town }) => option(item, block, undefined, town, town && "st-kid"))}
+        </div>
+      );
+    const [head, ...places] = cells;
+    return (
+      <div key={key} role="presentation" className="st-search-town">
+        {option(head.item, block)}
+        <div role="presentation" className="st-search-grid">
+          {places.map(({ item }) => option(item, block, undefined, undefined, "st-kid"))}
+        </div>
+      </div>
+    );
+  };
+
+  const more = (block) => {
+    const at = position++;
+    return (
+      <button
+        type="button"
+        id={`${id}-${at}`}
+        role="option"
+        aria-selected={at === active}
+        className="st-search-more"
+        onClick={() => {
+          setExpanded((list) => [...list, block.area]);
+          // the button goes away: the focus goes to the first place it brought
+          requestAnimationFrame(() => document.getElementById(`${id}-${at}`)?.focus({ preventScroll: true }));
+        }}
+      >
+        {t("search.seeAll", { n: block.items.length, area: block.area || t("search.elsewhere") })}
+      </button>
     );
   };
 
@@ -283,20 +355,19 @@ export default function SearchBox({ autoFocus = false, onClose }) {
                     ))}
                   </div>
                 )}
-                {blocks.map((block, i) => (
-                  <div key={i} role="group" aria-labelledby={block.heading ? `${id}-h${i}` : undefined} className="st-search-group">
+                {views.map(({ block, runs, cut }, i) => (
+                  <div key={i} role="group" aria-labelledby={block.heading ? `${id}-h${i}` : undefined} className={grouped ? "st-search-group st-search-area" : "st-search-group"}>
                     {block.heading && (
                       <div id={`${id}-h${i}`} role="presentation" className="st-search-heading">
                         <b>
                           {heading(block.heading)}
-                          {block.count && <small>{count(block.count)}</small>}
+                          {block.count && <small>{grouped ? t("search.places", { count: block.count }) : count(block.count)}</small>}
                         </b>
                         {block.note && <span>{note(block.note)}</span>}
                       </div>
                     )}
-                    <div role="presentation" className="st-search-grid">
-                      {block.items.map((item) => option(item, block))}
-                    </div>
+                    {runs.map((r, j) => run(r, block, j))}
+                    {cut && more(block)}
                   </div>
                 ))}
               </div>
