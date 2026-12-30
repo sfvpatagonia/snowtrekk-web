@@ -15,10 +15,14 @@ const ALIASES = [
   [/\buk\b/g, "reino unido"],
 ];
 const byName = (a, b) => a.name.localeCompare(b.name);
+// a city and the destination that is its town do not always share the spelling
+const SAME_TOWN = { "neuquen capital": "neuquen", calafate: "el calafate" };
+const townKey = (name) => SAME_TOWN[normalize(name)] ?? normalize(name);
 const unique = (list) => [...new Set(list.filter(Boolean))];
 
 // countryNames: { "France": ["France", "Francia"] }
-export function buildIndex(destinations, passes, countryNames = {}) {
+// fixes: areaDisplay joins areas that are one place; countryFix fills in a missing country
+export function buildIndex(destinations, passes, countryNames = {}, { areaDisplay = {}, countryFix = {} } = {}) {
   // a destination's own area only carries the country id
   const countries = new Map();
   for (const d of destinations)
@@ -35,16 +39,22 @@ export function buildIndex(destinations, passes, countryNames = {}) {
       const country =
         cities.map((c) => c.Area && countryOfArea(c.Area)).find(Boolean) ??
         (d.Area && countryOfArea(d.Area)) ??
-        d.Region?.Country?.name;
+        d.Region?.Country?.name ??
+        countryFix[d.name.trim()];
+      const area = areas[0]?.name;
+      const shownArea = areaDisplay[area?.trim()] ?? area;
       const item = {
         id: d.id,
         name: d.name,
         photo: d.Images?.[0]?.url,
-        area: areas[0]?.name,
+        area: shownArea,
+        cityKey: townKey(cities[0]?.name),
+        townKey: townKey(d.name),
         country,
         pass: passOf.get(d.id)?.pass,
         maxDays: passOf.get(d.id)?.maxDays ?? null,
-        areaNames: unique(areas.map((a) => a.name)),
+        // the original names too, so searching them still works
+        areaNames: unique([shownArea, ...areas.map((a) => a.name)]),
         regionNames: unique([d.Region?.name, ...areas.flatMap((a) => (a.regions ?? []).map((r) => r.name))]),
         countries: (country ? countryNames[country] ?? [country] : []).map(normalize),
       };
@@ -176,6 +186,66 @@ function singleView(index, item) {
   };
 }
 
+// places of one city together, the bigger towns first; in each, the town and then those with a photo
+function byTown(items) {
+  const cities = new Map();
+  for (const item of items) {
+    const key = item.cityKey || item.id;
+    cities.set(key, [...(cities.get(key) ?? []), item]);
+  }
+  return [...cities.values()]
+    .map((members) => {
+      const town = members.find((i) => i.townKey === i.cityKey);
+      const rest = members.filter((i) => i !== town).sort((a, b) => Boolean(b.photo) - Boolean(a.photo) || byName(a, b));
+      const places = town ? [town, ...rest] : rest;
+      return { town, places, name: places[0].name };
+    })
+    .sort((a, b) => b.places.length - a.places.length || a.name.localeCompare(b.name));
+}
+
+// The first `limit` places of an area, as they are laid out: a town with three or
+// more places has its own row ("big"); the others share a grid. With `whole`, a
+// town is never cut: whole towns are added until there are at least `limit`.
+export function townRuns(items, limit = items.length, whole = false) {
+  const runs = [];
+  let left = limit;
+  for (const { town, places } of byTown(items)) {
+    if (left <= 0) break;
+    const shown = whole ? places : places.slice(0, left);
+    left -= shown.length;
+    if (town && shown.length >= 4) runs.push({ big: true, cells: shown.map((item) => ({ item })) });
+    else {
+      if (!runs.length || runs.at(-1).big) runs.push({ big: false, cells: [] });
+      runs.at(-1).cells.push(...shown.map((item) => ({ item, town: item === town ? undefined : town })));
+    }
+  }
+  return runs;
+}
+
+const inTownOrder = (items) => byTown(items).flatMap((c) => c.places);
+
+// one section per area, the bigger first; many areas of a single place go together at the end
+function areaBlocks(members) {
+  const byArea = new Map();
+  for (const item of members) byArea.set(item.area ?? "", [...(byArea.get(item.area ?? "") ?? []), item]);
+  const areas = [...byArea].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+  const singles = areas.filter(([, list]) => list.length === 1);
+  const together = singles.length > 6;
+  const blocks = areas
+    .filter(([, list]) => !together || list.length > 1)
+    .map(([name, list]) =>
+      block(inTownOrder(list), { heading: name ? { key: "zone", name } : { key: "elsewhere" }, count: list.length, towns: true, area: name }),
+    );
+  if (together) {
+    const items = singles.flatMap(([, list]) => list).sort((a, b) => (a.area ?? "").localeCompare(b.area ?? "") || byName(a, b));
+    blocks.push(block(items, { heading: { key: "elsewhere" }, count: items.length, showArea: true }));
+  }
+  return { blocks, areas: areas.length };
+}
+
+const GROUP_OVER = 12;
+const isGrouped = (members) => members.length > GROUP_OVER && new Set(members.map((i) => i.area)).size > 1;
+
 // null while there is not enough text
 export function search(index, passes, query) {
   const { full, words } = parse(query);
@@ -186,6 +256,10 @@ export function search(index, passes, query) {
   let spellings = words.map((w) => [w]);
 
   const country = index.filter((i) => i.countries.includes(core));
+  if (country.length > 1 && isGrouped(country)) {
+    const { blocks, areas } = areaBlocks(country);
+    return { total: country.length, grouped: true, title: { key: "place", country: country[0].country, count: country.length, areas }, blocks };
+  }
   if (country.length > 1)
     return {
       total: country.length,
@@ -212,12 +286,21 @@ export function search(index, passes, query) {
       // "Patagonia, Argentina" is titled "Patagonia": the country follows
       const name = namedPlace(members[0], kind, text).split(",")[0];
       const others = found.filter((i) => !members.includes(i));
-      const grouped = members.filter((i) => i.pass).length * 2 >= members.length;
-      const blocks = grouped ? passBlocks(members, name) : [block(members)];
+      const byPass = members.filter((i) => i.pass).length * 2 >= members.length;
+      const title = { key: "place", name, country: members[0].country, count: members.length };
+      // the ski pass groups win over the areas
+      const byArea = !byPass && isGrouped(members) ? areaBlocks(members) : null;
+      if (byArea) title.areas = byArea.areas;
+      const oneArea = new Set(members.map((i) => i.area)).size === 1;
+      const blocks = byArea?.blocks ?? (byPass ? passBlocks(members, name) : [oneArea ? block(inTownOrder(members), { towns: true }) : block(members)]);
       if (others.length) blocks.push(block(others, { heading: { key: "others" }, showCountry: true }));
-      return { total: found.length, title: { key: "place", name, country: members[0].country, count: members.length }, blocks };
+      return { total: found.length, grouped: Boolean(byArea), title, blocks };
     }
   }
+
+  // an area that shares its name with one of its places ("neuquén") is still shown by town
+  if (new Set(found.map((i) => i.area)).size === 1 && found.every((i) => namedPlace(i, "areaNames", text)))
+    return { total: found.length, blocks: [block(inTownOrder(found), { towns: true })] };
 
   const rank = (i) => (i.key === text || i.key === full ? 0 : i.key.startsWith(text) ? 1 : i.key.includes(text) ? 2 : 3);
   return {

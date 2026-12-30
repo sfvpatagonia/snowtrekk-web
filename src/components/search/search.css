@@ -16,7 +16,7 @@
 .st-search-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .st-search-shade { position: fixed; inset: var(--top, 76px) 0 0; z-index: 1; background: #0008; pointer-events: none; }
-.st-search-panel { max-height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 18px 0 34px; border-block: 1px solid var(--ln); background: var(--bg); box-shadow: 0 24px 50px #0008; pointer-events: auto; }
+.st-search-panel { max-height: 100%; overflow-y: auto; overflow-anchor: none; overscroll-behavior: contain; padding: 18px 0 34px; border-block: 1px solid var(--ln); background: var(--bg); box-shadow: 0 24px 50px #0008; pointer-events: auto; }
 .st-search-wrap { max-width: 1408px; margin-inline: auto; padding-inline: clamp(20px, 4.5vw, 64px); }
 .st-search-title, .st-search-heading b, .st-search-one b { font-stretch: 118%; font-weight: 700; letter-spacing: -0.02em; }
 .st-search .st-search-title { margin: 0 0 18px; font-size: 28px; line-height: 1.2; color: var(--tx); }
@@ -33,6 +33,22 @@
 .st-search a[role="option"] > span:last-child { display: block; min-width: 0; }
 .st-search a b { display: block; margin-top: 8px; font-size: 17px; line-height: 1.25; overflow-wrap: anywhere; }
 .st-search a small { display: block; margin-top: 2px; color: var(--acc); font-size: 15px; font-weight: 600; }
+.st-search a small.st-in { color: var(--tx2); font-size: 14px; font-weight: 500; }
+/* grouped by area and by town */
+.st-search-grid:not(:last-child), .st-search-town:not(:last-child) { margin-bottom: 24px; }
+.st-search-area { margin-bottom: 38px; }
+.st-search-area .st-search-heading { padding-top: 18px; border-top: 1px solid var(--ln); margin-bottom: 14px; }
+.st-search-area .st-search-heading b { font-size: 26px; }
+.st-search-area .st-search-heading b small { font-size: 16px; }
+.st-search-town { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 24px; }
+.st-search-town > .st-search-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-content: start; margin: 0; }
+.st-search .st-search-town > .st-search-grid a[role="option"] > img, .st-search .st-search-town > .st-search-grid a[role="option"] > .st-noph { height: 112px; }
+.st-search .st-search-town > a[role="option"] { display: flex; flex-direction: column; }
+.st-search .st-search-town > a[role="option"] > img, .st-search .st-search-town > a[role="option"] > .st-noph { flex: 1; height: 0; min-height: 200px; }
+.st-search .st-search-town > a b { font-size: 22px; font-stretch: 112%; }
+.st-search .st-search-town > a small { font-size: 17px; }
+.st-search .st-search-area > .st-search-more { margin-top: 20px; }
+.st-search .st-search-more[aria-selected="true"] { outline: 3px solid var(--foc); outline-offset: 3px; }
 .st-search-one { margin-bottom: 26px; }
 .st-search .st-search-one a { display: grid; grid-template-columns: minmax(0, 380px) 1fr; gap: 24px; align-items: center; }
 .st-search .st-search-one a > img, .st-search .st-search-one a > .st-noph { height: 180px; outline: 3px solid var(--acc); }
@@ -74,6 +90,20 @@ body:has(.st-search-over) { overflow: hidden; }
   .st-search a small { font-size: 14px; margin: 0; }
   .st-search .st-search-grid a[aria-selected="true"] { outline-offset: -3px; }
   .st-search .st-noph svg { font-size: 28px; }
+  .st-search-grid:not(:last-child), .st-search-town:not(:last-child) { margin-bottom: 0; }
+  .st-search-area { margin-bottom: 20px; }
+  .st-search-area .st-search-heading { padding-top: 14px; margin-bottom: 6px; }
+  .st-search-area .st-search-heading b { font-size: 21px; }
+  .st-search-area .st-search-heading b small { display: inline-block; margin-left: 8px; font-size: 14px; }
+  .st-search-town { display: block; }
+  .st-search .st-search-town > a[role="option"] { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: center; min-height: 80px; padding: 6px 0; border-top: 1px solid var(--ln); border-radius: 0; }
+  .st-search .st-search-town > a[role="option"] > img, .st-search .st-search-town > a[role="option"] > .st-noph { width: 96px; height: 68px; min-height: 0; flex: none; }
+  .st-search .st-search-town > a b { margin: 0; font-size: 19px; }
+  .st-search .st-search-town > a small { font-size: 15px; }
+  .st-search .st-search-town > .st-search-grid a[role="option"] > img, .st-search .st-search-town > .st-search-grid a[role="option"] > .st-noph { height: 54px; }
+  .st-search .st-search-grid a.st-kid { margin-left: 18px; padding-left: 14px; border-left: 2px solid var(--ln); }
+  /* the indent already says it */
+  .st-search a small.st-in-town { display: none; }
   .st-search-one { margin-bottom: 14px; }
   .st-search .st-search-one a { grid-template-columns: 120px minmax(0, 1fr); gap: 14px; padding: 6px 3px; }
   .st-search .st-search-one a > img, .st-search .st-search-one a > .st-noph { height: 88px; }
