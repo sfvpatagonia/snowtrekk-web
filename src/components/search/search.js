@@ -21,7 +21,8 @@ const townKey = (name) => SAME_TOWN[normalize(name)] ?? normalize(name);
 const unique = (list) => [...new Set(list.filter(Boolean))];
 
 // countryNames: { "France": ["France", "Francia"] }
-export function buildIndex(destinations, passes, countryNames = {}) {
+// fixes: areaDisplay joins areas that are one place; countryFix fills in a missing country
+export function buildIndex(destinations, passes, countryNames = {}, { areaDisplay = {}, countryFix = {} } = {}) {
   // a destination's own area only carries the country id
   const countries = new Map();
   for (const d of destinations)
@@ -38,18 +39,22 @@ export function buildIndex(destinations, passes, countryNames = {}) {
       const country =
         cities.map((c) => c.Area && countryOfArea(c.Area)).find(Boolean) ??
         (d.Area && countryOfArea(d.Area)) ??
-        d.Region?.Country?.name;
+        d.Region?.Country?.name ??
+        countryFix[d.name.trim()];
+      const area = areas[0]?.name;
+      const shownArea = areaDisplay[area?.trim()] ?? area;
       const item = {
         id: d.id,
         name: d.name,
         photo: d.Images?.[0]?.url,
-        area: areas[0]?.name,
+        area: shownArea,
         cityKey: townKey(cities[0]?.name),
         townKey: townKey(d.name),
         country,
         pass: passOf.get(d.id)?.pass,
         maxDays: passOf.get(d.id)?.maxDays ?? null,
-        areaNames: unique(areas.map((a) => a.name)),
+        // the original names too, so searching them still works
+        areaNames: unique([shownArea, ...areas.map((a) => a.name)]),
         regionNames: unique([d.Region?.name, ...areas.flatMap((a) => (a.regions ?? []).map((r) => r.name))]),
         countries: (country ? countryNames[country] ?? [country] : []).map(normalize),
       };
@@ -199,13 +204,14 @@ function byTown(items) {
 }
 
 // The first `limit` places of an area, as they are laid out: a town with three or
-// more places has its own row ("big"); the others share a grid.
-export function townRuns(items, limit = items.length) {
+// more places has its own row ("big"); the others share a grid. With `whole`, a
+// town is never cut: whole towns are added until there are at least `limit`.
+export function townRuns(items, limit = items.length, whole = false) {
   const runs = [];
   let left = limit;
   for (const { town, places } of byTown(items)) {
-    const shown = places.slice(0, left);
-    if (!shown.length) break;
+    if (left <= 0) break;
+    const shown = whole ? places : places.slice(0, left);
     left -= shown.length;
     if (town && shown.length >= 4) runs.push({ big: true, cells: shown.map((item) => ({ item })) });
     else {
@@ -282,7 +288,8 @@ export function search(index, passes, query) {
       const others = found.filter((i) => !members.includes(i));
       const byPass = members.filter((i) => i.pass).length * 2 >= members.length;
       const title = { key: "place", name, country: members[0].country, count: members.length };
-      const byArea = isGrouped(members) ? areaBlocks(members) : null;
+      // the ski pass groups win over the areas
+      const byArea = !byPass && isGrouped(members) ? areaBlocks(members) : null;
       if (byArea) title.areas = byArea.areas;
       const oneArea = new Set(members.map((i) => i.area)).size === 1;
       const blocks = byArea?.blocks ?? (byPass ? passBlocks(members, name) : [oneArea ? block(inTownOrder(members), { towns: true }) : block(members)]);

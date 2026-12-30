@@ -53,7 +53,7 @@ export default function SearchBox({ autoFocus = false, onClose }) {
       key,
       [key, en.countries?.[key], name, local(`countries.${key}`, { defaultValue: key })].filter(Boolean),
     ]);
-    return buildIndex(destinations, skiPasses, Object.fromEntries(names));
+    return buildIndex(destinations, skiPasses, Object.fromEntries(names), placeKinds);
   }, [destinations, i18n, language]);
   const [query, setQuery] = useState("");
   const [shown, setShown] = useState(false);
@@ -70,11 +70,13 @@ export default function SearchBox({ autoFocus = false, onClose }) {
   const hidden = open && ready && !grouped ? result.blocks.reduce((n, b) => n + b.items.length, 0) - blocks.reduce((n, b) => n + b.items.length, 0) : 0;
   // what each block shows, in the order it is seen: the keyboard follows it
   const views = blocks.map((block, i) => {
-    const cut = grouped && block.area !== undefined && block.items.length > AREA_MAX && !expanded.includes(block.area);
-    const shown = cut ? AREA_FIRST : block.items.length;
+    const long = grouped && block.area !== undefined && block.items.length > AREA_MAX && !expanded.includes(block.area);
     // the general "show more" still cuts a single area; its towns are laid out from all of it
     const all = block.towns && !grouped ? result.blocks[i].items : block.items;
-    const runs = block.towns ? townRuns(all, shown) : [{ big: false, cells: block.items.slice(0, shown).map((item) => ({ item })) }];
+    const runs = block.towns
+      ? townRuns(all, long ? AREA_FIRST : block.items.length, long)
+      : [{ big: false, cells: block.items.map((item) => ({ item })) }];
+    const cut = long && runs.reduce((n, r) => n + r.cells.length, 0) < block.items.length;
     return { block, runs, cut };
   });
   const options = (single ? 1 : 0) + views.reduce((n, v) => n + v.runs.reduce((m, r) => m + r.cells.length, 0) + (v.cut ? 1 : 0), 0);

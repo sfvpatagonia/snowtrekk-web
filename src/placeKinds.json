@@ -1,6 +1,6 @@
 {
  "checkedOn": "2026-12-30",
- "note": "source 'site' = the destination's own description on snowtrekk.com; 'unconfirmed' = show no label",
+ "note": "source 'site' = the destination's own description on snowtrekk.com; 'unconfirmed' = show no label; outside Patagonia from diseno-web/buscador-mundo/placeLabelsWorld.json, matched by country + area + name ('general' = widely known, no page opened)",
  "labels": {
   "town": {
    "es": "Pueblo de montaña",
@@ -89,6 +89,138 @@
   "fishing": {
    "es": "Pesca",
    "en": "Fishing"
+  },
+  "adventure": {
+   "es": "Turismo aventura",
+   "en": "Adventure travel"
+  },
+  "archaeology": {
+   "es": "Pueblo y sitio arqueológico",
+   "en": "Town and archaeological site"
+  },
+  "beach_city": {
+   "es": "Ciudad y playa",
+   "en": "City and beach"
+  },
+  "city_near_ski": {
+   "es": "Ciudad cerca de centros de ski",
+   "en": "City near ski resorts"
+  },
+  "district": {
+   "es": "Barrio de Santiago",
+   "en": "Santiago district"
+  },
+  "gateway_paine": {
+   "es": "Puerta a Torres del Paine",
+   "en": "Gateway to Torres del Paine"
+  },
+  "heliski": {
+   "es": "Heliski y glaciares",
+   "en": "Heli-skiing and glaciers"
+  },
+  "high_mtn": {
+   "es": "Montañismo de altura",
+   "en": "High-altitude mountaineering"
+  },
+  "hist_city": {
+   "es": "Ciudad histórica",
+   "en": "Historic city"
+  },
+  "hist_ski": {
+   "es": "Ciudad histórica y ski",
+   "en": "Historic town and skiing"
+  },
+  "hist_town": {
+   "es": "Pueblo histórico",
+   "en": "Historic town"
+  },
+  "lake_sports": {
+   "es": "Lago y deportes",
+   "en": "Lake and sports"
+  },
+  "lakes_nature": {
+   "es": "Lagos y naturaleza",
+   "en": "Lakes and nature"
+  },
+  "mtn_glacier": {
+   "es": "Alta montaña y glaciares",
+   "en": "High mountains and glaciers"
+  },
+  "mtn_lake": {
+   "es": "Pueblo de montaña y lago",
+   "en": "Mountain town and lake"
+  },
+  "mtn_lodging": {
+   "es": "Alojamiento de montaña",
+   "en": "Mountain lodging"
+  },
+  "mtn_town": {
+   "es": "Pueblo de montaña",
+   "en": "Mountain town"
+  },
+  "np_trek": {
+   "es": "Parque nacional",
+   "en": "National park"
+  },
+  "port_city": {
+   "es": "Ciudad y puerto",
+   "en": "Port city"
+  },
+  "province_nature": {
+   "es": "Provincia, naturaleza e historia",
+   "en": "Province, nature and history"
+  },
+  "romanesque_ski": {
+   "es": "Iglesias románicas y ski",
+   "en": "Romanesque churches and skiing"
+  },
+  "ski_glacier": {
+   "es": "Ski y glaciar",
+   "en": "Skiing and glacier"
+  },
+  "ski_lake": {
+   "es": "Ski y lago",
+   "en": "Skiing and lake"
+  },
+  "ski_mtn": {
+   "es": "Ski y alta montaña",
+   "en": "Skiing and high mountains"
+  },
+  "ski_near": {
+   "es": "Pueblo cerca del ski",
+   "en": "Town near skiing"
+  },
+  "ski_town": {
+   "es": "Pueblo de montaña y ski",
+   "en": "Mountain town and skiing"
+  },
+  "ski_trek": {
+   "es": "Ski y trekking",
+   "en": "Skiing and trekking"
+  },
+  "ski_xc": {
+   "es": "Ski alpino y de fondo",
+   "en": "Alpine and cross-country skiing"
+  },
+  "spa_parks": {
+   "es": "Termas y parques nacionales",
+   "en": "Hot springs and national parks"
+  },
+  "summit_views": {
+   "es": "Teleférico y vistas",
+   "en": "Cable car and views"
+  },
+  "trek_climb": {
+   "es": "Trekking y escalada",
+   "en": "Trekking and climbing"
+  },
+  "wine_mtn": {
+   "es": "Vino y montaña",
+   "en": "Wine and mountains"
+  },
+  "wine_rafting": {
+   "es": "Vino y rafting",
+   "en": "Wine and rafting"
   }
  },
  "destinations": [
@@ -315,6 +447,2584 @@
    "kind": "town",
    "label": "city_ski",
    "source": "https://argentina.travel/novedades/los-9-mejores-centros-de-esqui-de-argentina-aventura-nieve-y-paisajes-inolvidables"
+  },
+  {
+   "id": "ae8d0c02-1115-4759-a2ba-5d2abcd25de7",
+   "name": "Andorra la Vella",
+   "kind": "town",
+   "label": "city",
+   "source": "site"
+  },
+  {
+   "id": "15baf8c6-3755-402b-835b-af14d48ccefe",
+   "name": "Canillo",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "45384f4e-48a3-4818-a598-39b899641fd7",
+   "name": "Peretol Grandvalira",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "2ee09356-a78b-4d56-91bf-76784341b9e8",
+   "name": "El Tarter",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "12413e81-0c1b-4aa0-94e3-cc9b32838d78",
+   "name": "Encamp",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "037b20da-b2ac-45a4-9578-a41f1395729c",
+   "name": "Pas de la Casa",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "general"
+  },
+  {
+   "id": "cce5770a-75ef-4861-bb57-8f78d835e2b8",
+   "name": "Grau Roig",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "1d62459d-de37-457a-abb6-fa9cc88f54bc",
+   "name": "Arinsal",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "c8380a46-168b-4dec-a4cf-6cd3ea70bf00",
+   "name": "La Massana",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "general"
+  },
+  {
+   "id": "f3e3131f-7524-48ff-8119-ea00a7eaac33",
+   "name": "Ordino",
+   "kind": "town",
+   "label": "town",
+   "source": "site"
+  },
+  {
+   "id": "2d15761d-8dc2-418a-bbad-c5398191dc37",
+   "name": "Soldeu",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "b9985d8b-77e8-4311-a0c8-510b1577a380",
+   "name": "Bad Kleinkirchheim",
+   "kind": "town",
+   "label": "ski_spa",
+   "source": "https://www.austria.info/en/listicle/ski-and-wellness"
+  },
+  {
+   "id": "8c6edb40-81b6-4c3f-946a-63575199c46e",
+   "name": "Mölltaler Gletscher",
+   "kind": "town",
+   "label": "ski_glacier",
+   "source": "site"
+  },
+  {
+   "id": "5b5ead31-4291-472a-aa35-4b0584e8728e",
+   "name": "Grossglockner/Heiligenblut",
+   "kind": "town",
+   "label": "mtn_glacier",
+   "source": "site"
+  },
+  {
+   "id": "03d90d6d-071e-4c5c-9513-a3a7d2199125",
+   "name": "Katschberg",
+   "kind": "town",
+   "label": "ski_trek",
+   "source": "site"
+  },
+  {
+   "id": "0a2d48a4-350b-4ca6-9f30-20c6ecb5baf9",
+   "name": "Nassfeld-Pressegger",
+   "kind": "town",
+   "label": "ski_lake",
+   "source": "general"
+  },
+  {
+   "id": "05cb0666-4767-45cf-8dcf-be7c8feeca5d",
+   "name": "Altenmarkt-Zauchensee",
+   "kind": "town",
+   "label": "ski_xc",
+   "source": "site"
+  },
+  {
+   "id": "bd180f7d-1a36-4eef-a162-6b7571041aae",
+   "name": "Bad Gastein",
+   "kind": "town",
+   "label": "ski_spa",
+   "source": "https://www.gastein.com/en/vitality/spa/"
+  },
+  {
+   "id": "00932079-d06a-4df5-8b0e-26973afb15c4",
+   "name": "Bad Hofgastein",
+   "kind": "town",
+   "label": "ski_spa",
+   "source": "https://www.gastein.com/en/vitality/spa/"
+  },
+  {
+   "id": "3d660055-5759-47e3-838c-e835441ec24f",
+   "name": "Dachstein West",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "60964505-8971-4cad-9346-813e0fe4d4e7",
+   "name": "Dienten",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "3e5b4a1a-2b9f-40eb-a768-becd514b7167",
+   "name": "Dorfgastein",
+   "kind": "town",
+   "label": "ski_xc",
+   "source": "site"
+  },
+  {
+   "id": "d9976eb4-eeef-45cc-8897-ee17f3490b5f",
+   "name": "Filzmoos",
+   "kind": "town",
+   "label": "ski_xc",
+   "source": "site"
+  },
+  {
+   "id": "8aef548f-c5c2-459c-9284-16f0c1cff4d0",
+   "name": "Flachau",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "d7301a4a-0f47-4448-996c-aad57dcfe1ae",
+   "name": "Wagrain-Kleinarl",
+   "kind": "town",
+   "label": "ski_trek",
+   "source": "site"
+  },
+  {
+   "id": "0c0f20f7-09c0-4600-aefe-75f493d71d42",
+   "name": "Saalbach Hinterglemm",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "49250404-c7e4-4667-b11e-8c6eafb8b838",
+   "name": "Kaprun",
+   "kind": "town",
+   "label": "ski_glacier",
+   "source": "site"
+  },
+  {
+   "id": "a8b04fc4-b192-466e-b764-283e87b0932a",
+   "name": "Leogang",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "b4ba44a0-0cbb-46e2-9616-3c96c406c4bf",
+   "name": "Lofer",
+   "kind": "town",
+   "label": "ski_trek",
+   "source": "site"
+  },
+  {
+   "id": "393725ed-979e-4378-94f4-679e7c32ffd8",
+   "name": "Maria Alm",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "5cb4949c-98f5-42c5-a9f3-c715cefbbd5c",
+   "name": "Obertauern",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "23035549-b02c-4a59-bd52-dcd7606c67a1",
+   "name": "Radstadt",
+   "kind": "town",
+   "label": "ski_spa",
+   "source": "site"
+  },
+  {
+   "id": "c9d8dfa6-6e07-465f-990c-968f57de5cc8",
+   "name": "Mühlbach",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "8b2eda0c-a6f8-448e-94ab-4a60a7e20dae",
+   "name": "St. Johann",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "935de681-71b6-4be5-97c8-73354f679b36",
+   "name": "Schmittenhöhe - Zell am See",
+   "kind": "town",
+   "label": "ski_lake",
+   "source": "site"
+  },
+  {
+   "id": "ec13703c-537f-45d4-80a9-9090f850584f",
+   "name": "Schladming-Dachstein",
+   "kind": "town",
+   "label": "ski_glacier",
+   "source": "site"
+  },
+  {
+   "id": "ff3916d2-e9a6-4ffe-8284-b196b4697fb1",
+   "name": "Alpbachtal - Wildschönau",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "504df8e6-a2a7-4378-b292-f7f4627980c3",
+   "name": "Fieberbrunn",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "0c8e3e1f-0623-444c-8184-b68eabc5b542",
+   "name": "Fügen",
+   "kind": "town",
+   "label": "ski_spa",
+   "source": "site"
+  },
+  {
+   "id": "5f444670-ebde-4d59-be5a-3c293e26ff80",
+   "name": "Galtür",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "6e62f250-3074-418d-901c-05a2e80f7b1c",
+   "name": "Ischgl",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "dd4ae566-d85d-4e3a-99ef-1803018de1da",
+   "name": "Kappl",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "72f8daea-9132-4efb-9fc4-c2e435800b10",
+   "name": "See",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "de36311f-ab5b-4b30-9ace-8dfe0e840ed8",
+   "name": "Jochberg",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "e9cb0d61-cbad-4e18-9b8f-7de44eb549af",
+   "name": "Hochzillertal-Kaltenbach",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "976c4fb9-6ed3-42c1-b7aa-7ea35cbbf337",
+   "name": "Kirchberg",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "a4478170-b0ad-40a8-b605-9f54b9b78f8e",
+   "name": "Kitzbühel",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "general"
+  },
+  {
+   "id": "58122632-aa38-4eaa-a645-fe1ab4c289b3",
+   "name": "Mayrhofen",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "1066e6fb-3be4-4936-88a9-799af5e335ca",
+   "name": "Nauders",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "general"
+  },
+  {
+   "id": "a1fae39a-aed1-4bd5-8ba8-85ddc765383c",
+   "name": "Neustift",
+   "kind": "town",
+   "label": "ski_glacier",
+   "source": "site"
+  },
+  {
+   "id": "2d9f6307-e85b-49e8-9325-13d3634741f7",
+   "name": "Obergurgl-Hochgurgl",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "afd1aa98-fdd0-4495-83bf-afd21ebf7a2e",
+   "name": "Serfaus-Fiss-Ladis",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "3e29a513-1434-4214-a3e8-b1602eaed74e",
+   "name": "Sölden",
+   "kind": "town",
+   "label": "ski_glacier",
+   "source": "site"
+  },
+  {
+   "id": "7c60a013-a5e0-486f-bfa0-ab52edf5cc8d",
+   "name": "St. Anton am Arlberg",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "fd89722c-9c49-4c85-98b2-19f654cf8145",
+   "name": "Damüls-Mellau-Faschina",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "ace4836e-922a-47d2-a863-c3923cd84a5e",
+   "name": "Lech Zürs am Arlberg",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "f560e2df-83c0-43f4-a3ed-4378a5c02cf1",
+   "name": "Montafon",
+   "kind": "town",
+   "label": "ski_trek",
+   "source": "site"
+  },
+  {
+   "id": "28c874c2-b60e-4c4a-bc56-57706ed8622d",
+   "name": "Warth-Schröcken",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "afb50620-f233-4fc2-92ac-5954482d0fea",
+   "name": "Fernie",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "https://www.supernaturalbc.com/experiences/ski-resorts/"
+  },
+  {
+   "id": "0af6cfbc-3d36-41b3-8fc3-5f84416dc01f",
+   "name": "Golden",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "general"
+  },
+  {
+   "id": "485a8c81-366f-4490-8c29-00df0ce7dbb7",
+   "name": "Invermere",
+   "kind": "town",
+   "label": "town",
+   "source": "general"
+  },
+  {
+   "id": "b36dafb2-f689-479e-8b96-69d4b1ba5c04",
+   "name": "Revelstoke",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "https://www.supernaturalbc.com/experiences/ski-resorts/"
+  },
+  {
+   "id": "73de8d20-fbee-4f98-91b0-90ead1bd5c4b",
+   "name": "Vancouver",
+   "kind": "town",
+   "label": "city",
+   "source": "general"
+  },
+  {
+   "id": "154f044c-6ad0-4f96-ace0-2f1dc5ee1b1d",
+   "name": "Whistler",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "https://www.supernaturalbc.com/experiences/ski-resorts/"
+  },
+  {
+   "id": "e9b81a12-8ef5-489f-a79d-061a1317a0cc",
+   "name": "Places in Ontario",
+   "kind": "town",
+   "label": null,
+   "source": "unconfirmed"
+  },
+  {
+   "id": "4fb22431-e93c-4b18-96e6-3b1bab090752",
+   "name": "Mont-Tremblant",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "https://www.onthesnow.com/quebec/tremblant/ski-resort"
+  },
+  {
+   "id": "434012aa-7627-49e5-a6ea-82587625d142",
+   "name": "Places in Quebec",
+   "kind": "town",
+   "label": null,
+   "source": "unconfirmed"
+  },
+  {
+   "id": "2a8979e5-3b6f-4bbf-9446-b6eb6371cc3c",
+   "name": "Cochrane",
+   "kind": "town",
+   "label": "lakes_nature",
+   "source": "site"
+  },
+  {
+   "id": "0e046445-dec0-46af-b564-5f179464ddd4",
+   "name": "Coyhaique",
+   "kind": "town",
+   "label": "city",
+   "source": "site"
+  },
+  {
+   "id": "aae7446e-8971-4749-b570-8e0645296b93",
+   "name": "La Junta",
+   "kind": "town",
+   "label": null,
+   "source": "unconfirmed"
+  },
+  {
+   "id": "3b0e938b-3f13-44ed-8d72-477c7257ae56",
+   "name": "Curacautín",
+   "kind": "town",
+   "label": "spa_parks",
+   "source": "site"
+  },
+  {
+   "id": "01683353-d372-4197-bc9d-3540c8ebe1c0",
+   "name": "Lonquimay",
+   "kind": "town",
+   "label": null,
+   "source": "unconfirmed"
+  },
+  {
+   "id": "f08dd40d-91ed-4d6a-b6b5-97b6eacc04bb",
+   "name": "Pucón",
+   "kind": "town",
+   "label": "adventure",
+   "source": "site"
+  },
+  {
+   "id": "38c45b35-ba99-40cd-bdde-6a74d96529bb",
+   "name": "Corralco",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "a33ef2d7-9c0e-422b-8c90-564f9d33549f",
+   "name": "Temuco",
+   "kind": "town",
+   "label": "city",
+   "source": "site"
+  },
+  {
+   "id": "f6965ccc-4bf7-4eb3-87e7-5ee9eeca4b57",
+   "name": "Antillanca",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "b55a24c4-a146-4bae-8240-1e441351b044",
+   "name": "Osorno",
+   "kind": "town",
+   "label": "city",
+   "source": "site"
+  },
+  {
+   "id": "f094dd8c-45f3-42d6-b20b-3e2b4c2ea8c9",
+   "name": "Puerto Natales",
+   "kind": "town",
+   "label": "gateway_paine",
+   "source": "site"
+  },
+  {
+   "id": "6d2b2821-ebf6-4003-bfed-c5f0945d4cd0",
+   "name": "Punta Arenas",
+   "kind": "town",
+   "label": "city",
+   "source": "site"
+  },
+  {
+   "id": "b312aa3e-c01e-4b1c-bc53-819d1d2168ff",
+   "name": "Torres del Paine",
+   "kind": "attraction",
+   "label": "np_trek",
+   "source": "site"
+  },
+  {
+   "id": "c8cf86a2-f219-4142-96ce-5f4701496798",
+   "name": "El Colorado",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "f8e2f181-e412-4115-b202-9fd59022906a",
+   "name": "La Parva",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "efe04261-ac90-4c53-8e99-ce4de2012a3c",
+   "name": "Las Condes",
+   "kind": "town",
+   "label": "district",
+   "source": "site"
+  },
+  {
+   "id": "54bd151e-7745-46dc-87e5-37df55da44e3",
+   "name": "Lo Barnechea",
+   "kind": "town",
+   "label": "district",
+   "source": "site"
+  },
+  {
+   "id": "3ec6fb89-0a96-4207-bc64-6bf04f6297b2",
+   "name": "Santiago",
+   "kind": "town",
+   "label": "city_near_ski",
+   "source": "site"
+  },
+  {
+   "id": "e5e11185-9705-4462-ae8e-83af5a960ba0",
+   "name": "Valle Nevado",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "8f26dd83-866f-4af3-a73e-935f85399c5d",
+   "name": "Chillán",
+   "kind": "town",
+   "label": "city",
+   "source": "site"
+  },
+  {
+   "id": "46fdcde7-b87a-4db6-a4f7-3eab35f9433b",
+   "name": "Las Trancas",
+   "kind": "town",
+   "label": "ski_spa",
+   "source": "site"
+  },
+  {
+   "id": "bf723b6d-808e-4d05-b169-df14a75b5aab",
+   "name": "Chapa Verde",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "49bfdaa5-7856-4aeb-a6a3-e857a6f8ff6b",
+   "name": "Rancagua",
+   "kind": "town",
+   "label": "city",
+   "source": "site"
+  },
+  {
+   "id": "01647c02-eb3e-4142-959d-0fc53c3e530e",
+   "name": "Portillo",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "6413070d-56d0-40c4-8a02-5d4d24ceb4de",
+   "name": "Valparaíso",
+   "kind": "town",
+   "label": "port_city",
+   "source": "site"
+  },
+  {
+   "id": "e4cd9767-d391-4e4a-a7e8-2e4fa96102da",
+   "name": "Ax 3 Domaines",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "d49fb5a9-b059-42db-bde0-1aa374e505ff",
+   "name": "Guzet",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "7edc639f-cb36-4d76-b2b6-540bbfde5646",
+   "name": "Les Bellevilles",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "https://www.les3vallees.com/en/guide/7-resorts-in-the-alps"
+  },
+  {
+   "id": "f1464c60-7860-49fb-a07a-d1d2706992f5",
+   "name": "Saint-Jean-de-Belleville",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "https://www.les3vallees.com/en/guide/7-resorts-in-the-alps"
+  },
+  {
+   "id": "166d55eb-8a42-474c-b160-33314cf2354e",
+   "name": "Argentière",
+   "kind": "town",
+   "label": "ski_mtn",
+   "source": "site"
+  },
+  {
+   "id": "70fa1ec4-b1cf-4136-952a-34bfa8e08316",
+   "name": "Avoriaz",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "3bf6eed9-70e7-4bf0-9f50-f90afe6d30ba",
+   "name": "Chamonix",
+   "kind": "town",
+   "label": "mtn_glacier",
+   "source": "site"
+  },
+  {
+   "id": "13a8c851-d1b6-4134-a7de-7554d6391449",
+   "name": "Châtel",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "b980998a-8441-4732-b095-874522414cb6",
+   "name": "Combloux",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "cd45b3e8-bef0-41c4-91b1-9ee6917e83cd",
+   "name": "Flaine",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "b685cddf-9a96-4b47-bdbf-cd0335c0c7ed",
+   "name": "La Clusaz",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "b16980ff-e1cd-48e7-9e29-3731fdb29de2",
+   "name": "Le Grand Bornand",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "ab98d449-4d54-4047-8580-7f787864da4b",
+   "name": "Le Grand Bornand Chinaillion",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "e4ed8c5b-60b8-4e2e-8828-c0266c67782b",
+   "name": "Les Carroz",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "295d5ad8-2489-4875-9eda-69405f269093",
+   "name": "Les Contamines-Montjoie",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "b8e7fa11-494a-4e15-b826-60222973c560",
+   "name": "Les Gets",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "c3eafcb7-1962-4536-bfaa-d3ce102db6e5",
+   "name": "Les Houches",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "19d6e323-30fc-4864-8c4e-39fdca812535",
+   "name": "Megève",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "9ecf8360-12af-442c-acde-9cf974a5533e",
+   "name": "Morillon",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "7b397573-f305-4e01-b26e-518ae6c4e703",
+   "name": "Morzine",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "dfcd9f0e-e1dc-4678-8846-33128f830f83",
+   "name": "Samoëns",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "b549930f-cd5c-4520-8a90-af1aaf424329",
+   "name": "Sixt Fer á Cheval",
+   "kind": "town",
+   "label": "trek_climb",
+   "source": "site"
+  },
+  {
+   "id": "763c2994-a1e0-40ea-92ab-1dcb04e5d9b0",
+   "name": "Cauterets",
+   "kind": "town",
+   "label": "ski_spa",
+   "source": "https://www.cauterets.com/"
+  },
+  {
+   "id": "6daf3089-415c-4e7e-bbc6-b9bf37bf81b3",
+   "name": "La Mongie",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "12ff351a-813f-44d8-8833-8a6e4890515f",
+   "name": "Peyragudes",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "cf7bcfa0-a1fd-494c-bf8c-093f06296900",
+   "name": "Piau Engaly",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "5b4991a5-778c-4582-b024-5d00767a94ec",
+   "name": "Pic du Midi",
+   "kind": "attraction",
+   "label": "summit_views",
+   "source": "site"
+  },
+  {
+   "id": "2e824e6d-d6f7-49b1-b9a0-6607a031666c",
+   "name": "Saint-Lary",
+   "kind": "town",
+   "label": "ski_spa",
+   "source": "site"
+  },
+  {
+   "id": "bb55b94c-35ba-4581-8ab0-de4a639f0c7d",
+   "name": "Alpe d’Huez",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "f5dbab80-2702-4deb-bdf3-3af69b2643ae",
+   "name": "Chamrousse",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "7e5034ff-9a80-4e2f-8e41-e1891c7996a7",
+   "name": "Les 7 Laux",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "09de0db7-670d-4a8d-a995-bb14d9712068",
+   "name": "Les Deux Alpes",
+   "kind": "town",
+   "label": "ski_glacier",
+   "source": "site"
+  },
+  {
+   "id": "86414129-b9e0-4970-b6b2-54b600943fa0",
+   "name": "Les Rousses",
+   "kind": "town",
+   "label": "ski_xc",
+   "source": "site"
+  },
+  {
+   "id": "09d1d03b-0a80-4f5f-8f1d-db8bda3162ee",
+   "name": "Métabief",
+   "kind": "town",
+   "label": "ski_xc",
+   "source": "site"
+  },
+  {
+   "id": "7d5890b2-75e6-4932-95da-d3db559e5682",
+   "name": "Font Romeu",
+   "kind": "town",
+   "label": "ski_xc",
+   "source": "site"
+  },
+  {
+   "id": "7bcf8d8d-7d22-4d3c-b061-d7d4ea401e17",
+   "name": "Les Angles",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "48ccf1d2-6441-414a-942d-817b6f3c6c1f",
+   "name": "Pyrénées 2000",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "e595b200-6e5e-47a4-ac02-d050663d6e56",
+   "name": "Aussois",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "9ebf4afc-02e4-4deb-9037-d4eb242be453",
+   "name": "Brides les Bains",
+   "kind": "town",
+   "label": "ski_spa",
+   "source": "site"
+  },
+  {
+   "id": "fc8eca26-3944-4804-bbea-3ca876def5d5",
+   "name": "Champagny en Vanoise",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "07d52790-542d-49a3-bb59-75148ceb06f3",
+   "name": "Courchevel",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "9c1ca9d0-8b97-40c8-9830-9116793b76f4",
+   "name": "La Norma",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "e25afbce-c077-4b92-918c-317e2f789d2c",
+   "name": "La Plagne",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "377a24d9-baf4-452b-886b-936e9029f4d6",
+   "name": "La Rosière",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "fd9c2a2d-acd2-4f46-b328-555bc530d28e",
+   "name": "La Toussuire",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "a8212ab8-ff23-4230-8dfc-ff984b078bcb",
+   "name": "Les Arcs",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "75811661-d956-452f-883d-733fa335e8cd",
+   "name": "Les Coches",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "b3302037-3b0a-45bc-9604-2ba2bd314d76",
+   "name": "Les Menuires",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "099085da-4374-470e-9456-42903d95994e",
+   "name": "Les Saisies",
+   "kind": "town",
+   "label": "ski_xc",
+   "source": "site"
+  },
+  {
+   "id": "31682224-7f74-4256-94fd-5dcf9acdc171",
+   "name": "Méribel",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "cd27c542-f388-4b41-826e-9d897a4e6b63",
+   "name": "Montchavin",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "ed85aa53-4b7a-4223-a863-6e62430d68e4",
+   "name": "Saint Martin de Belleville",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "d5de4cd8-e42f-4cee-8923-dda44e3472b7",
+   "name": "Tignes",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "49ecc771-113c-4d6e-99b0-67a134634d64",
+   "name": "Val d'Isère",
+   "kind": "town",
+   "label": "ski_glacier",
+   "source": "site"
+  },
+  {
+   "id": "b220b6e8-256f-4acf-b5c1-22dc9c24a5d2",
+   "name": "Val Thorens",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "b4744ba0-0f22-4a34-9f6b-72aa8f00196c",
+   "name": "Valloire",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "5d9537b0-525a-49d0-84a0-7764e17cdee6",
+   "name": "Valmeinier",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "f589a02c-6633-4e1f-8572-99eed4aad378",
+   "name": "Valmorel",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "26ec73f5-f7ac-45e7-b7f6-52bc9d84abf7",
+   "name": "Auron",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "afc24891-6fb8-4af5-89a3-cef9f6cddb0e",
+   "name": "Briançon",
+   "kind": "town",
+   "label": "hist_ski",
+   "source": "site"
+  },
+  {
+   "id": "300a34d2-6ca1-4bd2-96fd-f4b2a048dd0d",
+   "name": "Chantemerle / Saint-Chaffrey",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "4d8c2a30-4ed9-492f-b0d7-ea10b77d8b02",
+   "name": "Isola 2000",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "83091649-41bc-4f6e-904d-f5cf22939f22",
+   "name": "La Grave-La Meije",
+   "kind": "town",
+   "label": "mtn_town",
+   "source": "site"
+  },
+  {
+   "id": "138e8859-48bc-4cc9-bc93-fc8075bfe058",
+   "name": "La Joue du Loup",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "5a348307-eec9-483b-b833-4209556881b2",
+   "name": "Monêtier les Bains",
+   "kind": "town",
+   "label": "ski_spa",
+   "source": "site"
+  },
+  {
+   "id": "7c9b4052-3eec-404f-a004-f9be3edbfa77",
+   "name": "Montgenèvre",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "3020065c-07d4-4bee-b37f-07dbad06ae4e",
+   "name": "Pra Loup",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "7c721480-df37-42c2-a4ed-05d7b54244f8",
+   "name": "Puy Saint Vincent",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "8f78874f-4dc7-4199-951a-680a55a2d0a7",
+   "name": "Risoul",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "62939a69-21ed-4ed5-8212-2ee1a86981dd",
+   "name": "SuperDévoluy",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "ae0ffd25-243f-428f-bba2-cf1ddd279837",
+   "name": "Val d’Allos-La Foux",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "701b1501-b1bc-447c-ac7c-37bfd923fa2b",
+   "name": "Vars",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "f5ff0ec8-d506-4ec0-9d22-1144dd0f5423",
+   "name": "Villeneuve - La Salle les Alpes",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "40c60de9-8bd0-4838-adc2-78116016889d",
+   "name": "Breuil / Cervinia",
+   "kind": "town",
+   "label": "ski_mtn",
+   "source": "site"
+  },
+  {
+   "id": "4d0b5b8d-6c7a-4c7b-9a85-f064fae1d447",
+   "name": "Champoluc Monterosa",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "general"
+  },
+  {
+   "id": "6469a34e-43cf-4208-ad6f-c8f6b61710d6",
+   "name": "Courmayeur",
+   "kind": "town",
+   "label": "ski_mtn",
+   "source": "site"
+  },
+  {
+   "id": "de44ab14-1856-4773-a8ed-82f890da440f",
+   "name": "Gressoney La Trinité",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "853c6972-27e8-4a2a-ad66-07310ecd70b7",
+   "name": "Gressoney Saint Jean",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "4058386b-d1e8-429a-90d0-8c18352668f6",
+   "name": "La Thuile",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "d490ec4b-440f-44ef-ba01-44fd1d0b9b93",
+   "name": "Valtournenche",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "ebaf6089-0f8c-4084-b2b4-023007652137",
+   "name": "Alleghe",
+   "kind": "town",
+   "label": "ski_lake",
+   "source": "site"
+  },
+  {
+   "id": "56b15ccd-c38d-4d01-8d16-9093ea102380",
+   "name": "Alpe Lusia - San Pellegrino",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "https://www.dolomitisuperski.com/it/comprensori/alpe-lusia-san-pellegrino"
+  },
+  {
+   "id": "c63ee41a-f6d0-4e64-a524-491b5ce022dc",
+   "name": "Padola",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "https://moveo.telepass.com/dove-sciare-in-veneto/"
+  },
+  {
+   "id": "bd67dd2f-00aa-41c5-b2c4-7c4157d5903b",
+   "name": "Val Comelico",
+   "kind": "town",
+   "label": null,
+   "source": "unconfirmed"
+  },
+  {
+   "id": "15577589-59e5-4616-95aa-95cc9b28e78c",
+   "name": "Castelnovo ne' Monti",
+   "kind": "town",
+   "label": null,
+   "source": "unconfirmed"
+  },
+  {
+   "id": "287573b2-856c-4460-ba37-0fb0484bce76",
+   "name": "Cerreto Alpi",
+   "kind": "town",
+   "label": null,
+   "source": "unconfirmed"
+  },
+  {
+   "id": "2ab38f25-d5f4-4a41-94cf-bdcbcc081201",
+   "name": "Cimone Sci",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "16848a6a-da36-462c-b106-de946c629f2b",
+   "name": "Sestola",
+   "kind": "town",
+   "label": "mtn_town",
+   "source": "site"
+  },
+  {
+   "id": "e0595dec-ea65-4a33-bc46-7473fc20eae8",
+   "name": "Valfurva",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "https://moveo.telepass.com/dove-sciare-in-lombardia/"
+  },
+  {
+   "id": "f3bd97fb-b792-4651-8363-83682b38e274",
+   "name": "Aprica",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "https://moveo.telepass.com/dove-sciare-in-lombardia/"
+  },
+  {
+   "id": "bdab2998-b3bb-4c94-9339-b98540590fe0",
+   "name": "Bormio",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "2aad3811-47b3-4eab-8374-d8bcee22b409",
+   "name": "Alagna Valsesia",
+   "kind": "town",
+   "label": "ski_mtn",
+   "source": "site"
+  },
+  {
+   "id": "fbf157aa-af98-464f-9fe8-57a2d575fa05",
+   "name": "Bardonecchia",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "2d1b134c-240b-4e2a-bd37-df8400bc3acc",
+   "name": "Claviere",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "https://moveo.telepass.com/dove-sciare-in-piemonte/"
+  },
+  {
+   "id": "9941448a-f0a7-471d-bc29-d25a277e6245",
+   "name": "Crissolo",
+   "kind": "attraction",
+   "label": "trek",
+   "source": "https://www.italia.it/en/italy/things-to-do/hiking-in-monviso-natural-park-along-the-po-river"
+  },
+  {
+   "id": "c9ffdcab-c2cd-4a00-8f5b-c9530dc43c9d",
+   "name": "Limone Piemonte",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "https://moveo.telepass.com/dove-sciare-in-piemonte/"
+  },
+  {
+   "id": "c4346614-c539-4ad9-acf5-ec610b4dbeba",
+   "name": "Prato Nevoso",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "dec11cd7-9a4b-4953-98cb-91962ba78217",
+   "name": "Sauze d’Oulx",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "https://moveo.telepass.com/dove-sciare-in-piemonte/"
+  },
+  {
+   "id": "8a2144b2-d70f-4e37-ba19-738c6ce6f464",
+   "name": "Alpe di Mera",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "https://moveo.telepass.com/dove-sciare-in-piemonte/"
+  },
+  {
+   "id": "579ca4f7-c4ed-4e95-81c7-36c694210c0a",
+   "name": "Sestriere",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "https://moveo.telepass.com/dove-sciare-in-piemonte/"
+  },
+  {
+   "id": "3ac74636-115e-4377-8158-d9d3879cc786",
+   "name": "Turin",
+   "kind": "town",
+   "label": "city",
+   "source": "site"
+  },
+  {
+   "id": "d497ade7-ed14-416d-830a-c31c944b0c55",
+   "name": "Livigno",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "https://moveo.telepass.com/dove-sciare-in-lombardia/"
+  },
+  {
+   "id": "8494e2ef-23e5-4765-ae32-9be405e31144",
+   "name": "Alta Badia",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "af2becf2-6d18-491f-b0e8-d760086dbfcb",
+   "name": "Colfosco",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "general"
+  },
+  {
+   "id": "318adc80-691a-43e8-a9ba-fd242d9f285e",
+   "name": "Corvara",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "2e0aee6d-d310-4a78-84ff-2fe88ceea9eb",
+   "name": "La Villa",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "d8bea7de-5dcf-4809-869c-6159f83af7fb",
+   "name": "San Cassiano",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "35530bda-d3e1-4b3b-9f1f-531772b22a12",
+   "name": "Andalo",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "5a5a9814-5d02-41f3-93d3-2a78a2118a49",
+   "name": "Brunico / Riscone",
+   "kind": "town",
+   "label": "city_ski",
+   "source": "site"
+  },
+  {
+   "id": "3c256ed8-ebde-4595-a108-96ec347b2d0e",
+   "name": "Kronplatz / Plan de Corones",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "43286369-b70b-4691-839e-c5449e573fb4",
+   "name": "Carezza",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "63ea2b38-0748-4439-bf0c-f2ec24f6989c",
+   "name": "Castelrotto",
+   "kind": "town",
+   "label": "mtn_town",
+   "source": "site"
+  },
+  {
+   "id": "05059d25-4aa3-4577-9159-e4a683c1e152",
+   "name": "Dobbiaco / Toblach",
+   "kind": "town",
+   "label": "mtn_lake",
+   "source": "site"
+  },
+  {
+   "id": "c951eda5-d9a5-4a95-955b-4b8856d006cc",
+   "name": "Folgarida",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "99cfc642-cb80-4b8c-a49e-3de65ba7fda3",
+   "name": "Madonna di Campiglio",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "a17be698-3307-4563-abe4-fdd67fa27e10",
+   "name": "Marilleva",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "0bb8b9f6-7a86-4f85-8828-f47fc1735f5c",
+   "name": "Nova Levante",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "c09aa340-541d-41fa-8319-76146b23dd66",
+   "name": "Obereggen",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "a758aa2b-9700-4a5b-9490-7947ab0732c0",
+   "name": "Passo Tonale",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "fe16fe44-dccf-4ac3-94fa-3a1a22929937",
+   "name": "Peio",
+   "kind": "town",
+   "label": "ski_spa",
+   "source": "https://www.visittrentino.info/en/localita/peio"
+  },
+  {
+   "id": "e1efad53-a372-4e7b-a741-9f7407a53ba3",
+   "name": "Pinzolo",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "de7b0684-6445-49cd-9c2b-a129ad45bfd4",
+   "name": "Gitschberg Jochtal",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "https://www.dolomiti.it/en/skiarea/rio-pusteria-bressanone"
+  },
+  {
+   "id": "e10ec32f-a67f-4ac8-aeb2-b6e109b57ea0",
+   "name": "San Candido / Innichen",
+   "kind": "town",
+   "label": "hist_town",
+   "source": "site"
+  },
+  {
+   "id": "0c369487-c4df-4aa0-b2bc-1e34748e8c56",
+   "name": "San Martino di Castrozza",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "30bced0a-6b80-439e-97e2-7fdc189eb297",
+   "name": "San Vigilio di Marebbe",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "02a3b0ec-477a-4f19-8cdd-79a6c7dec159",
+   "name": "Alpe di Siusi / Seiser Alm",
+   "kind": "town",
+   "label": "ski_trek",
+   "source": "site"
+  },
+  {
+   "id": "fd430bd4-10ac-449c-aaf9-ae754f35ffc8",
+   "name": "Sesto / Sexten",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "d5c08d5b-10db-4581-ac23-b2db8e9f6725",
+   "name": "3 Zinnen Dolomites",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "cc7f61ed-32e5-4200-89c4-1099841542c8",
+   "name": "Mount Bondone",
+   "kind": "town",
+   "label": "ski_trek",
+   "source": "site"
+  },
+  {
+   "id": "a3b27161-8e6c-485f-bae4-2bd54d08c345",
+   "name": "Trento",
+   "kind": "town",
+   "label": "city",
+   "source": "site"
+  },
+  {
+   "id": "6c73897f-2c4d-4bb5-a269-e06bb7893685",
+   "name": "Campitello di Fassa",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "2eb6a1b6-408d-44c2-9f9e-db4c5683a057",
+   "name": "Canazei",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "a3699735-84f7-4a56-860e-29cb61ccf354",
+   "name": "Moena",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "7e7854be-0e1e-4f6a-b8ab-59f15df52073",
+   "name": "Val di Fassa",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "2dd9d560-a54b-4a66-a2a6-a9056f09bffa",
+   "name": "Castello di Fiemme",
+   "kind": "town",
+   "label": "ski_xc",
+   "source": "site"
+  },
+  {
+   "id": "4c767f55-129d-4bdc-9cc3-ed1e57f6baaa",
+   "name": "Cavalese",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "4f7b8411-c46c-4e4f-b086-2cc7e348d1ae",
+   "name": "Predazzo",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "0f1d9555-3f6d-4848-9f7f-134eda029cbe",
+   "name": "Val di Fiemme",
+   "kind": "town",
+   "label": "ski_xc",
+   "source": "site"
+  },
+  {
+   "id": "adcc7d93-5caa-4d17-bb68-51b2917f20e2",
+   "name": "Ortisei",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "675837a6-41f5-40c9-89c3-155a27783c97",
+   "name": "Santa Cristina",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "52c2aa55-4849-4c2e-a3e2-9cf3e9f78cb6",
+   "name": "Selva di Val Gardena",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "general"
+  },
+  {
+   "id": "8f1f4f7b-269f-405a-bfd5-11efbcae7211",
+   "name": "Val Gardena",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "b234b640-946d-4252-9667-a6871ae6d78f",
+   "name": "Arabba",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "47b7d95c-38ee-41f5-9de2-21a3ff9d81f4",
+   "name": "Marmolada",
+   "kind": "town",
+   "label": "ski_glacier",
+   "source": "site"
+  },
+  {
+   "id": "35871631-e56f-4134-9f52-350b449b7176",
+   "name": "Passo Campolongo",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "e017cd2c-98b7-4fbc-86e4-46191756d18d",
+   "name": "Cortina d'Ampezzo",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "80c2a658-2673-430d-8561-d254b689f321",
+   "name": "San Vito di Cadore",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "e593cb02-efe5-4400-90ea-605e4ba598a4",
+   "name": "Selva di Cadore",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "de66f54c-6511-44f4-a588-90129f6b1cb8",
+   "name": "Ski Civetta",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "https://moveo.telepass.com/dove-sciare-in-veneto/"
+  },
+  {
+   "id": "f2ff0292-cc21-4a62-95c1-97423b5a76de",
+   "name": "Val di Zoldo",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "https://moveo.telepass.com/dove-sciare-in-veneto/"
+  },
+  {
+   "id": "616e1dcf-299f-4680-b406-c4c9e48a5472",
+   "name": "La Molina",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "26e1bd93-27f9-44f2-abc9-ae5efa04940b",
+   "name": "Masella",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "ca7a10ac-96f0-4191-b244-6c17506189c9",
+   "name": "Sierra Nevada",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "https://www.iloveski.org/es/2021/06/03/estaciones-esqui-espana/"
+  },
+  {
+   "id": "7e6e99f6-3961-4d5a-8451-2c64aeb4ac6b",
+   "name": "Astún",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "5de1e3c0-766a-485f-bd1a-92050ebb07cf",
+   "name": "Benasque",
+   "kind": "town",
+   "label": "mtn_town",
+   "source": "site"
+  },
+  {
+   "id": "819c3734-3533-4948-9beb-36d6f604b75b",
+   "name": "Biescas",
+   "kind": "town",
+   "label": null,
+   "source": "unconfirmed"
+  },
+  {
+   "id": "d42e8ae8-f8ad-44d2-bf34-1bf535ba98fa",
+   "name": "Candanchú",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "80dd3fac-8cc5-406f-b427-9ac06c9e043b",
+   "name": "Cerler",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "80122f38-691d-4a53-99dd-ee05d9a9ac86",
+   "name": "Formigal",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "e6a2140d-fdd3-4c5f-9320-ee1986d3f9bf",
+   "name": "Jaca",
+   "kind": "town",
+   "label": "hist_city",
+   "source": "site"
+  },
+  {
+   "id": "2f5dc133-96f8-4f79-a4c0-6f18b4689570",
+   "name": "Panticosa",
+   "kind": "town",
+   "label": "ski_spa",
+   "source": "site"
+  },
+  {
+   "id": "8cd41820-7729-4068-bd12-51d57a34ce34",
+   "name": "Ezcaray",
+   "kind": "town",
+   "label": "ski_near",
+   "source": "https://www.iloveski.org/es/2021/06/03/estaciones-esqui-espana/"
+  },
+  {
+   "id": "0d72a129-70b7-417c-8783-d011af386666",
+   "name": "Baqueira Beret",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "a231849d-6036-438a-b5c2-9b5efdb5101a",
+   "name": "Betren",
+   "kind": "town",
+   "label": null,
+   "source": "unconfirmed"
+  },
+  {
+   "id": "ae27bebd-2868-4f2b-9a4f-59f6ca51dac4",
+   "name": "Taüll",
+   "kind": "town",
+   "label": "romanesque_ski",
+   "source": "https://www.spain.info/es/destino/taull/"
+  },
+  {
+   "id": "73249f43-95b4-4928-b4d8-deeb3232e72a",
+   "name": "Madrid",
+   "kind": "town",
+   "label": "city",
+   "source": "site"
+  },
+  {
+   "id": "7a0eb10e-6c30-49aa-a559-8eead986b7b1",
+   "name": "Javalambre",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "https://www.iloveski.org/es/2021/06/03/estaciones-esqui-espana/"
+  },
+  {
+   "id": "e308d3cd-8e4d-4c96-a12e-7c51b84d5f73",
+   "name": "Valdelinares",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "https://www.iloveski.org/es/2021/06/03/estaciones-esqui-espana/"
+  },
+  {
+   "id": "6d09484e-5326-4a80-930e-3a8becc7afff",
+   "name": "Adelboden-Lenk",
+   "kind": "town",
+   "label": "ski_trek",
+   "source": "general"
+  },
+  {
+   "id": "ba58cead-bcc3-4a36-a548-79fa4d28bf60",
+   "name": "Andermatt",
+   "kind": "town",
+   "label": "mtn_town",
+   "source": "site"
+  },
+  {
+   "id": "f4689b8c-f886-48da-b148-12a71165a92b",
+   "name": "Grindelwald",
+   "kind": "town",
+   "label": "ski_trek",
+   "source": "site"
+  },
+  {
+   "id": "12fd60c2-9373-4ec7-9442-08faf61fba5e",
+   "name": "Gstaad",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "4d6da9af-33d0-45a6-8ed6-a36b38ade29e",
+   "name": "Wengen",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "8f81dbab-851c-4c20-9045-42faad780dbd",
+   "name": "Flumserberg",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "f5322524-131d-4b32-a3b5-8e68c139949b",
+   "name": "Wildhaus-Alt St. Johann",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "https://www.skiresort.info/ski-resort/toggenburg-wildhausunterwasseralt-st-johann/"
+  },
+  {
+   "id": "417cf275-dac5-44c2-b8a8-4c258950f985",
+   "name": "Arosa-Lenzerheide",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "edb5a7b6-8990-4cb8-958f-b9ef86f5e0a4",
+   "name": "Davos Klosters",
+   "kind": "town",
+   "label": "ski_trek",
+   "source": "site"
+  },
+  {
+   "id": "fb8c8b4a-6023-4f51-9d02-26c1bbcacfc6",
+   "name": "Flims-Laax-Falera",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "https://flimslaax.com/en/outdoor-activities/ski-resort"
+  },
+  {
+   "id": "9f05861a-361e-4e93-aaa0-bc376724ae02",
+   "name": "Samnaun",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "032f437b-fede-4bf1-9678-83476cad489a",
+   "name": "Silvaplana",
+   "kind": "town",
+   "label": "lake_sports",
+   "source": "https://www.nationalgeographic.com/travel/article/what-to-do-in-silvaplana-switzerland"
+  },
+  {
+   "id": "2607d3c4-19c2-4f25-ad69-7224ee761866",
+   "name": "St. Moritz",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "6bd76775-85e2-4148-b227-742aa71d8615",
+   "name": "Anzère",
+   "kind": "town",
+   "label": "ski_trek",
+   "source": "site"
+  },
+  {
+   "id": "f2746d45-e77b-4c12-8230-c2577588d27f",
+   "name": "Champéry",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "9b072413-48e6-4351-80af-13c60523698c",
+   "name": "Grimentz-Zinal",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "0b1752d5-1d98-4577-81c1-4f9add11b738",
+   "name": "Crans-Montana",
+   "kind": "town",
+   "label": "ski_trek",
+   "source": "site"
+  },
+  {
+   "id": "fad605e5-9441-4b29-9b5b-54b4eeae107c",
+   "name": "Morgins",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "7b8af019-c136-48c8-b741-abf9e8388eac",
+   "name": "Nendaz",
+   "kind": "town",
+   "label": "ski_trek",
+   "source": "site"
+  },
+  {
+   "id": "ae7f9e7c-c21d-4907-82cf-7628511b5d0f",
+   "name": "La Tzoumaz",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "c5e5019d-ea3e-480a-a90a-e2090e972e5f",
+   "name": "Aletsch Arena",
+   "kind": "town",
+   "label": "glacier_trek",
+   "source": "site"
+  },
+  {
+   "id": "c417c38b-3b26-430d-9c19-18a93c0d4475",
+   "name": "Saas-Fee",
+   "kind": "town",
+   "label": "mtn_glacier",
+   "source": "site"
+  },
+  {
+   "id": "1418268a-21fe-4b91-942e-167928167331",
+   "name": "Les Crosets",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "9fa8a37b-bc41-43ed-9b24-de3df351dd1f",
+   "name": "Verbier",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "ba4dcfb3-47a7-4346-9dd9-4b2850b81efc",
+   "name": "Veysonnaz",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "408f319e-112a-4991-a937-bad86dabd78a",
+   "name": "Zermatt",
+   "kind": "town",
+   "label": "ski_mtn",
+   "source": "site"
+  },
+  {
+   "id": "2b3f9865-96b6-493b-a129-90f4fa3308a8",
+   "name": "Girdwood",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "f298d0e7-779e-48d5-8ae5-4e9d9d8a42e5",
+   "name": "Valdez",
+   "kind": "town",
+   "label": "heliski",
+   "source": "site"
+  },
+  {
+   "id": "81fe7c8a-55a6-4ec9-856f-32db9056e046",
+   "name": "Big Bear Lake",
+   "kind": "town",
+   "label": "ski_lake",
+   "source": "site"
+  },
+  {
+   "id": "77d8a53a-1668-4430-a01d-4aaeb38aceca",
+   "name": "Lake Tahoe",
+   "kind": "town",
+   "label": "ski_lake",
+   "source": "site"
+  },
+  {
+   "id": "30ca9daf-91ab-4519-8b61-3b4f548ad487",
+   "name": "Mammoth Lakes",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "4851f967-8ed2-495c-a71f-186b2e982c17",
+   "name": "South Lake Tahoe",
+   "kind": "town",
+   "label": "ski_lake",
+   "source": "general"
+  },
+  {
+   "id": "8ecf6be9-4a33-49db-8eea-f8970a86d563",
+   "name": "Truckee",
+   "kind": "town",
+   "label": "ski_near",
+   "source": "general"
+  },
+  {
+   "id": "e81015fa-4b87-4e47-9e95-3d5d857675ff",
+   "name": "Aspen",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "a80853e3-1603-400b-8510-ae4f620cf43c",
+   "name": "Beaver Creek",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "b8d2113a-067e-43ee-85bc-8beb2fd11ff5",
+   "name": "Breckenridge",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "dc8d47a6-cc60-427a-8dd6-bed7aa6f6de7",
+   "name": "Copper Mountain",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "7e6e8bde-66c1-41f7-93f5-f927d25c0187",
+   "name": "Frisco",
+   "kind": "town",
+   "label": "mtn_town",
+   "source": "site"
+  },
+  {
+   "id": "c339772e-ffd1-4fa5-ab65-178a54837605",
+   "name": "Keystone",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "57ce041f-26cb-4e05-b7cf-fb5d5844202e",
+   "name": "Steamboat",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "220631f3-e734-48be-a05b-eae10caa9e2a",
+   "name": "Vail",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "90c649bf-0572-4704-a94d-567ba8f8c1c2",
+   "name": "Winter Park",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "406a7e16-5b77-466d-a9a6-fc78954d7d26",
+   "name": "Places in Connecticut",
+   "kind": "town",
+   "label": null,
+   "source": "unconfirmed"
+  },
+  {
+   "id": "73a1d2f5-5e07-4ff0-88e0-ae7e592019de",
+   "name": "Places in Idaho",
+   "kind": "town",
+   "label": null,
+   "source": "unconfirmed"
+  },
+  {
+   "id": "cb231eff-e803-4e81-bbfe-6d48e6a1f92a",
+   "name": "Places in Indiana",
+   "kind": "town",
+   "label": null,
+   "source": "unconfirmed"
+  },
+  {
+   "id": "e1a6ca40-c062-4a13-980e-e56d2165089e",
+   "name": "Maine",
+   "kind": "town",
+   "label": null,
+   "source": "unconfirmed"
+  },
+  {
+   "id": "5c88c0a9-728a-42a5-a0d3-d0561aa86196",
+   "name": "Maryland",
+   "kind": "town",
+   "label": null,
+   "source": "unconfirmed"
+  },
+  {
+   "id": "3ba991e6-bc1f-462f-9264-37bdc90477c7",
+   "name": "Massachusetts",
+   "kind": "town",
+   "label": null,
+   "source": "unconfirmed"
+  },
+  {
+   "id": "4264924c-f1b5-4319-bf3a-10cb7696572c",
+   "name": "Places in Michigan",
+   "kind": "town",
+   "label": null,
+   "source": "unconfirmed"
+  },
+  {
+   "id": "829d0619-a67f-4521-947d-0e11b3d8e4f3",
+   "name": "Places in Minnesota",
+   "kind": "town",
+   "label": null,
+   "source": "unconfirmed"
+  },
+  {
+   "id": "90f2afce-b6c6-4f1e-8b5d-16290c801d09",
+   "name": "Places in Missouri",
+   "kind": "town",
+   "label": null,
+   "source": "unconfirmed"
+  },
+  {
+   "id": "1b3a063c-5af9-4dd8-b1c5-7b07eef01c14",
+   "name": "Big Sky",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "5d26e425-6544-4f66-8f73-9bed618e2f10",
+   "name": "Incline Village",
+   "kind": "town",
+   "label": "ski_lake",
+   "source": "general"
+  },
+  {
+   "id": "e4e31443-e5f1-42d7-a986-13ec962cc62f",
+   "name": "Las Vegas",
+   "kind": "town",
+   "label": "city",
+   "source": "site"
+  },
+  {
+   "id": "7c6bc594-dd22-4422-9485-1a5f9f124806",
+   "name": "New Jersey",
+   "kind": "town",
+   "label": null,
+   "source": "unconfirmed"
+  },
+  {
+   "id": "4aff8637-2a41-476f-ab8a-7a5a6a856e43",
+   "name": "New York",
+   "kind": "town",
+   "label": null,
+   "source": "unconfirmed"
+  },
+  {
+   "id": "3b50e470-759a-426c-97a7-26e320a91122",
+   "name": "North Carolina",
+   "kind": "town",
+   "label": null,
+   "source": "unconfirmed"
+  },
+  {
+   "id": "d98ae888-5c2d-4e13-af63-94d4fcc8088b",
+   "name": "Places in Ohio",
+   "kind": "town",
+   "label": null,
+   "source": "unconfirmed"
+  },
+  {
+   "id": "c31679de-ddda-4f02-80d5-eef2818df8df",
+   "name": "Bend",
+   "kind": "town",
+   "label": "adventure",
+   "source": "site"
+  },
+  {
+   "id": "7a4de9d5-4523-4f94-b48a-e5b71ade5a1a",
+   "name": "Government Camp",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "a004eccf-3cc3-4758-981f-0e760205822f",
+   "name": "Portland",
+   "kind": "town",
+   "label": "city",
+   "source": "site"
+  },
+  {
+   "id": "d59a3df1-8938-43aa-a2be-c6cf233faf17",
+   "name": "Places in Rhode Island",
+   "kind": "town",
+   "label": null,
+   "source": "unconfirmed"
+  },
+  {
+   "id": "904aa90c-bfb4-4167-a69d-dad848ef053c",
+   "name": "Places in Tennessee",
+   "kind": "town",
+   "label": null,
+   "source": "unconfirmed"
+  },
+  {
+   "id": "0e7753cc-b522-4d45-8fed-c29e1adfb196",
+   "name": "Park City",
+   "kind": "town",
+   "label": "ski_town",
+   "source": "site"
+  },
+  {
+   "id": "cd9ca090-256b-4c24-b4e7-215c15f31245",
+   "name": "Salt Lake City",
+   "kind": "town",
+   "label": "city_near_ski",
+   "source": "site"
+  },
+  {
+   "id": "658d2acd-8d8f-4184-996b-42c5d47e1598",
+   "name": "Other places in Washington",
+   "kind": "town",
+   "label": null,
+   "source": "unconfirmed"
+  },
+  {
+   "id": "2b7d19a8-cb05-4b8f-a116-169735fdfb0d",
+   "name": "Seattle",
+   "kind": "town",
+   "label": "city",
+   "source": "site"
+  },
+  {
+   "id": "ecb01611-25b5-45ad-a4d1-dcde340aeb58",
+   "name": "Places in West Virginia",
+   "kind": "town",
+   "label": null,
+   "source": "unconfirmed"
+  },
+  {
+   "id": "260f66ea-7645-4976-8842-d4e6211b389d",
+   "name": "Places in Wisconsin",
+   "kind": "town",
+   "label": null,
+   "source": "unconfirmed"
+  },
+  {
+   "id": "e1682b24-6970-4615-980a-6cf95de9d01b",
+   "name": "Jackson",
+   "kind": "town",
+   "label": "mtn_town",
+   "source": "site"
+  },
+  {
+   "id": "dff2d29d-e9b2-4751-9217-05015c50ea24",
+   "name": "Buenos Aires",
+   "kind": "town",
+   "label": "city",
+   "source": "site"
+  },
+  {
+   "id": "aa313ea6-813c-468b-9297-1f39d84bbb95",
+   "name": "Mar del Plata",
+   "kind": "town",
+   "label": "beach_city",
+   "source": "general"
+  },
+  {
+   "id": "03ce6711-2362-435d-bca9-9a5517008baf",
+   "name": "Catamarca",
+   "kind": "town",
+   "label": "province_nature",
+   "source": "site"
+  },
+  {
+   "id": "44d93765-e53c-4c31-a9f1-b32e39aad76f",
+   "name": "Londres & Fiambala",
+   "kind": "town",
+   "label": null,
+   "source": "unconfirmed"
+  },
+  {
+   "id": "4eb40cab-2371-4400-ba57-d7b88939604d",
+   "name": "Ojo del Salado",
+   "kind": "attraction",
+   "label": "high_mtn",
+   "source": "https://tilcara-trekking.com/mountaineering/"
+  },
+  {
+   "id": "0b576cdf-ef4f-4725-95ad-d8b305fd5dda",
+   "name": "Volcan Pissis",
+   "kind": "attraction",
+   "label": "high_mtn",
+   "source": "https://en.wikipedia.org/wiki/Monte_Pissis"
+  },
+  {
+   "id": "3acba0d2-774c-4b55-a89d-37f5ed2605ba",
+   "name": "Volcan San Francisco",
+   "kind": "attraction",
+   "label": "high_mtn",
+   "source": "https://tilcara-trekking.com/mountaineering/"
+  },
+  {
+   "id": "dfadf7d0-15b8-41cc-bc43-85dab0858cfa",
+   "name": "Ciudad Autónoma de Buenos Aires",
+   "kind": "town",
+   "label": "city",
+   "source": "site"
+  },
+  {
+   "id": "008cde18-da9f-49a4-912d-950a58ef2241",
+   "name": "Alta Gracia",
+   "kind": "town",
+   "label": "city",
+   "source": "site"
+  },
+  {
+   "id": "00876d7c-7cdb-4305-91a8-93f8ff6f0c18",
+   "name": "Capilla del Monte",
+   "kind": "attraction",
+   "label": "trek",
+   "source": "site"
+  },
+  {
+   "id": "77e56b86-91d9-4e2d-9040-ea09f53f03c3",
+   "name": "Córdoba",
+   "kind": "town",
+   "label": "hist_city",
+   "source": "site"
+  },
+  {
+   "id": "50aa8a46-5260-4b8d-9438-c7cdc42ea0a0",
+   "name": "Río Cuarto",
+   "kind": "town",
+   "label": "city",
+   "source": "site"
+  },
+  {
+   "id": "86be7101-66ff-4aea-b9cb-45afdf4f8a41",
+   "name": "Jujuy",
+   "kind": "town",
+   "label": "province_nature",
+   "source": "site"
+  },
+  {
+   "id": "b7aa4308-c43c-4f4c-ac39-067e848f8e2e",
+   "name": "Nevado de Chani",
+   "kind": "attraction",
+   "label": "high_mtn",
+   "source": "https://tilcara-trekking.com/mountaineering/"
+  },
+  {
+   "id": "c01886b8-2e3b-473b-a992-1cfdd5f17a03",
+   "name": "Tilcara",
+   "kind": "town",
+   "label": "archaeology",
+   "source": "site"
+  },
+  {
+   "id": "014bc0ad-0023-4a9a-810f-238959df19bb",
+   "name": "Volcán Granada",
+   "kind": "attraction",
+   "label": "high_mtn",
+   "source": "https://tilcara-trekking.com/mountaineering/"
+  },
+  {
+   "id": "76afbd4a-fb43-47fc-b7ab-b45011d63bda",
+   "name": "Volcán Llullaillaco",
+   "kind": "attraction",
+   "label": "high_mtn",
+   "source": "https://tilcara-trekking.com/mountaineering/"
+  },
+  {
+   "id": "a29b7a92-5c61-430b-bc4d-21c32dc0f5e8",
+   "name": "Monte Pisis",
+   "kind": "attraction",
+   "label": "high_mtn",
+   "source": "https://en.wikipedia.org/wiki/Monte_Pissis"
+  },
+  {
+   "id": "18fe5be8-5ac2-4941-baea-80b026594cd3",
+   "name": "Places in La Rioja",
+   "kind": "town",
+   "label": null,
+   "source": "unconfirmed"
+  },
+  {
+   "id": "280c01eb-8422-4408-877c-b32ae490eb39",
+   "name": "Volcan Veladero",
+   "kind": "town",
+   "label": null,
+   "source": "unconfirmed"
+  },
+  {
+   "id": "32b885ba-d707-4d04-85bc-ed99ada336d7",
+   "name": "Las Leñas",
+   "kind": "ski_resort",
+   "label": "ski",
+   "source": "site"
+  },
+  {
+   "id": "bedf4e37-97d8-4475-97ee-64570c84360d",
+   "name": "Los Molles",
+   "kind": "town",
+   "label": "mtn_lodging",
+   "source": "site"
+  },
+  {
+   "id": "53f040cd-79bc-4b3b-95ae-e681ca38fb47",
+   "name": "Malargüe",
+   "kind": "town",
+   "label": "adventure",
+   "source": "site"
+  },
+  {
+   "id": "e3c5e18f-ad71-491a-9123-1cd0b2e498b8",
+   "name": "Mendoza",
+   "kind": "town",
+   "label": "wine_mtn",
+   "source": "site"
+  },
+  {
+   "id": "84866e58-6fb6-4c61-8620-29f4c181d969",
+   "name": "San Rafael",
+   "kind": "town",
+   "label": "wine_rafting",
+   "source": "site"
+  },
+  {
+   "id": "53dc07d8-3062-4411-88d9-88a194e274d3",
+   "name": "Nevado de Cachi",
+   "kind": "attraction",
+   "label": "high_mtn",
+   "source": "https://tilcara-trekking.com/mountaineering/"
+  },
+  {
+   "id": "c0965b54-a297-41c0-beba-c6db9af35eed",
+   "name": "Salta",
+   "kind": "town",
+   "label": "city",
+   "source": "site"
+  },
+  {
+   "id": "8b4c5407-b3af-45da-bae1-5be11252afcf",
+   "name": "Trekking a las Nubes",
+   "kind": "attraction",
+   "label": "trek",
+   "source": "general"
+  },
+  {
+   "id": "43e81cad-15fc-4bb2-9d21-17910e6df4bf",
+   "name": "Volcan Socompa",
+   "kind": "attraction",
+   "label": "high_mtn",
+   "source": "https://tilcara-trekking.com/mountaineering/"
+  },
+  {
+   "id": "93973d2e-fe6d-423b-bd65-0519e6fca82b",
+   "name": "Balcón de los 6 mil",
+   "kind": "attraction",
+   "label": "trek",
+   "source": "https://www.argentinaextrema.com/balcon-de-los-seismiles-trekking-y-exploracion-mas-alto-que-los-condores-san-juan-es-336.php"
+  },
+  {
+   "id": "f1a6f41e-3d2b-487d-8436-f5cc1408e097",
+   "name": "Cerro Mercedario",
+   "kind": "attraction",
+   "label": "high_mtn",
+   "source": "https://www.ascenso23.tur.ar/expedicion-cerro-mercedario-san-juan-montanismo-de-altura-es-406.php"
+  },
+  {
+   "id": "a6df6513-c783-4965-85cb-6ff747a1a737",
+   "name": "Cordillera de Ansilta",
+   "kind": "town",
+   "label": null,
+   "source": "unconfirmed"
+  },
+  {
+   "id": "e74e9afd-3522-4d2a-9661-9124f88d9801",
+   "name": "San Juan",
+   "kind": "town",
+   "label": "mountaineering",
+   "source": "site"
+  },
+  {
+   "id": "76acdcca-2ae8-4291-9cc1-0f8f9550ef76",
+   "name": "Trekking Arroyo Turquesa",
+   "kind": "attraction",
+   "label": "trek",
+   "source": "https://www.argentinaextrema.com/balcon-de-los-seismiles-trekking-y-exploracion-mas-alto-que-los-condores-san-juan-es-336.php"
+  },
+  {
+   "id": "39b12688-64ef-462d-992a-b60e817be48f",
+   "name": "San Luis",
+   "kind": "town",
+   "label": "province_nature",
+   "source": "site"
+  },
+  {
+   "id": "dbeb0bb8-4ad9-4216-b2af-1a08b5bf23d9",
+   "name": "Rosario",
+   "kind": "town",
+   "label": "port_city",
+   "source": "site"
+  },
+  {
+   "id": "c8c6f490-3c00-4561-89bb-398587da32c4",
+   "name": "Hochkönig",
+   "kind": "town",
+   "label": "ski_trek",
+   "source": "site"
   }
- ]
+ ],
+ "areaDisplay": {
+  "Lombardy": "Lombardia",
+  "Sondrio": "Lombardia",
+  "Belluno": "Veneto",
+  "Auvergne-Rhône-Alpes": "Savoie"
+ },
+ "countryFix": {
+  "Hochkönig": "Austria"
+ }
 }

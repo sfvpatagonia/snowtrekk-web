@@ -66,6 +66,30 @@ assert.equal(neuquen.blocks[0].towns, true);
 assert.equal(neuquen.title, undefined);
 assert.equal(search(index, passes, "colorado").grouped, false);
 
+// ski pass groups win over the areas, even in a long region of several states
+const rocky = [];
+for (let i = 0; i < 14; i++) rocky.push(dest(`r${i}`, `Peak ${i}`, area(i % 2 ? "Utah" : "Colorado", "United States", ["Rocky Mountains"])));
+const rockyPasses = { ...passes, destinations: rocky.slice(0, 8).map((d) => ({ id: d.id, pass: "epic" })) };
+const rockies = search(buildIndex(rocky, rockyPasses, {}), rockyPasses, "rocky mountains");
+assert.equal(rockies.grouped, false);
+assert.deepEqual(rockies.blocks.map((b) => b.heading.key), ["with", "also"]);
+
+// joined areas, a country filled in, and the original names still found
+const joined = buildIndex(
+  [dest("l", "Bormio", area("Lombardy", "Italy")), dest("p", "Aprica", area("Lombardia", "Italy")), dest("k", "Alone", { name: "Salzburger" })],
+  passes,
+  {},
+  { areaDisplay: { Lombardy: "Lombardia" }, countryFix: { Alone: "Austria" } },
+);
+assert.deepEqual(joined.map((i) => [i.name, i.area, i.country]), [["Alone", "Salzburger", "Austria"], ["Aprica", "Lombardia", "Italy"], ["Bormio", "Lombardia", "Italy"]]);
+assert.equal(search(joined, passes, "lombardy").single.name, "Bormio");
+assert.equal(search(joined, passes, "lombardia").total, 2);
+
+// a long area never cuts a town in two
+const cells = (runs) => runs.reduce((n, r) => n + r.cells.length, 0);
+assert.equal(cells(townRuns(all.blocks[0].items, 2, true)), 4);
+assert.equal(cells(townRuns(all.blocks[0].items, 2)), 2);
+
 // the labels in Spanish and English are the ones of the data file
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 for (const lang of ["es", "en"]) {
