@@ -7,3 +7,11 @@ export function errorText(data) {
   if (data?.status === 413) return "El servidor no acepta un archivo tan grande.";
   return message ? `No se pudo: ${message}` : "No se pudo: el servidor no dio una respuesta válida.";
 }
+
+// For an upload line: when it is our side that failed, say so and what to do.
+export function uploadErrorText(data) {
+  const ours = data?.status >= 500 || (!data?.message && ![401, 413].includes(data?.status));
+  return ours
+    ? "Falló nuestro servidor, no tu archivo. Tocá Reintentar. Si vuelve a fallar, avisale a soporte técnico."
+    : errorText(data);
+}

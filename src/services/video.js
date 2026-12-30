@@ -1,4 +1,5 @@
 import api from "@/api/axios";
+import videoFailure from "./videoFailure";
 
 // Obtener todos los videos
 async function getAllVideos() {
@@ -56,7 +57,7 @@ async function createVideo(formData, config) {
     return response.data;
   } catch (error) {
     console.error("Network error:", error);
-    return error.response?.data || { ok: false, message: "Network error" };
+    return videoFailure(error);
   }
 }
 
@@ -67,7 +68,7 @@ async function updateVideo(id, formData, config) {
     return response.data;
   } catch (error) {
     console.error("Network error:", error);
-    return error.response?.data || { ok: false, message: "Network error" };
+    return videoFailure(error);
   }
 }
 
