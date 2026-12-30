@@ -5,7 +5,6 @@ import { useDispatch, useSelector } from "react-redux";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { changeTheme } from "@/redux/themeSlice";
-import useSystemTheme from "@/hooks/useSystemTheme";
 import LanguageSelector from "./components/LanguageSelector.jsx";
 // icons
 import WbSunnyIcon from "@mui/icons-material/WbSunny";
@@ -121,7 +120,6 @@ const Header = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  useSystemTheme();
 
   return (
     <>

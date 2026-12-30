@@ -26,6 +26,10 @@
   .x-search-row { position: sticky; top: 0; z-index: 115; padding: 6px clamp(20px, 4.5vw, 64px); background: var(--bg); }
 }
 
+/* while the top loads, nothing below it shows, so nothing is seen moving */
+.x-loading main { min-height: 100vh; }
+.x-loading :is(.x-more, .x-below, .x-seen) { visibility: hidden; }
+
 /* video and services */
 .x-main { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 40px; padding-top: 12px; }
 .x-video { position: relative; align-self: start; aspect-ratio: 16 / 9; width: 100%; overflow: hidden; border-radius: 6px; background: var(--soft); }
