@@ -44,6 +44,12 @@ export default function DestinationSection({ destination, videos, jobs, reload }
   const [placement, setPlacement] = useState({ inCarousel: false, onPage: true });
   const [error, setError] = useState(null);
 
+  // finished files leave the list; their video carries a mark until the page is reloaded
+  const lines = jobs.filter((job) => job.state !== "done");
+  const recent = new Map(
+    jobs.filter((job) => job.result).map((job) => [job.result, job.videoId ? "Recién cambiado" : "Recién subido"]),
+  );
+
   // whatever happens, the screen then shows what the server has
   const change = async (request) => {
     const data = await request();
@@ -100,10 +106,13 @@ export default function DestinationSection({ destination, videos, jobs, reload }
       </div>
 
       {error && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{error}</p>}
-      {jobs.length > 0 && (
-        <ul className="flex flex-col gap-2">
-          {jobs.map((job) => <JobLine key={job.key} job={job} />)}
-        </ul>
+      {lines.length > 0 && (
+        <div className="flex flex-col gap-2 rounded bg-sky-100 p-2 dark:bg-sky-950">
+          <h4 className="text-sm font-bold">Archivos que estás subiendo</h4>
+          <ul className="flex flex-col gap-2">
+            {lines.map((job) => <JobLine key={job.key} job={job} />)}
+          </ul>
+        </div>
       )}
 
       {videos.length === 0 ? (
@@ -122,6 +131,7 @@ export default function DestinationSection({ destination, videos, jobs, reload }
                 position={i + 1}
                 visibleCount={visible.length}
                 onPageNow={video.id === onPageNow}
+                recent={recent.get(video.id)}
                 change={change}
                 onMove={move}
               />

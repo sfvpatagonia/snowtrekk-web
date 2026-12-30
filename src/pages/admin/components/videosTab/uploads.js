@@ -2,7 +2,8 @@
 // forget it. One file at a time; a failure does not stop the others.
 import videoService from "@/services/video";
 import prepareVideo from "./prepareVideo";
-import { errorText } from "./errorText";
+import { errorText, uploadErrorText } from "./errorText";
+import { BUSY, queued } from "./jobRules";
 
 let jobs = [];
 let running = false;
@@ -24,7 +25,6 @@ const set = (next) => {
 };
 const patch = (key, changes) => set(jobs.map((job) => (job.key === key ? { ...job, ...changes } : job)));
 
-const BUSY = ["waiting", "downloading", "preparing", "uploading"];
 export const isBusy = (job) => BUSY.includes(job.state);
 
 window.addEventListener("beforeunload", (event) => {
@@ -74,15 +74,18 @@ async function work({ key }) {
       ? await videoService.updateVideo(videoId, form, config)
       : await videoService.createVideo(form, config);
     signal.throwIfAborted();
-    if (!data?.ok) throw new Error(errorText(data));
+    if (!data?.ok) throw new Error(uploadErrorText(data));
     facts[data.video.url] = { bytes: prepared.file.size, slow: false };
-    patch(key, { state: "done", prepared: null, file: null, duration: prepared.duration, bytes: prepared.file.size });
+    // the line leaves the screen; `result` marks that video until the page is reloaded
+    patch(key, { state: "done", result: data.video.id, prepared: null, file: null });
   } catch (error) {
     const message = signal.aborted
       ? "Cancelado."
       : error.response
-        ? errorText({ message: `El servidor respondió ${error.response.status}`, status: error.response.status })
-        : error.message;
+        ? uploadErrorText({ message: `El servidor respondió ${error.response.status}`, status: error.response.status })
+        : error.isAxiosError
+          ? errorText({ message: "Network error" })
+          : error.message;
     patch(key, { state: "error", error: message });
   } finally {
     aborts.delete(key);
@@ -98,7 +101,7 @@ async function run() {
 }
 
 export const addJob = (job) => {
-  set([...jobs, { fields: {}, ...job, key: nextKey++, state: "waiting" }]);
+  set(queued(jobs, { ...job, key: nextKey++ }));
   run();
 };
 export const retryJob = (key) => {

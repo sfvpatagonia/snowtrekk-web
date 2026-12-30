@@ -22,7 +22,7 @@ function useNear() {
   return [ref, near];
 }
 
-export default function VideoCard({ video, destination, position, visibleCount, onPageNow, change, onMove }) {
+export default function VideoCard({ video, destination, position, visibleCount, onPageNow, recent, change, onMove }) {
   const [ref, near] = useNear();
   const [duration, setDuration] = useState(null);
   const [draft, setDraft] = useState(null);
@@ -68,6 +68,11 @@ export default function VideoCard({ video, destination, position, visibleCount, 
         onLoadedMetadata={(e) => setDuration(e.target.duration)}
       />
       <div className="flex flex-col gap-2 px-3">
+        {recent && (
+          <p className="self-start rounded bg-sky-100 px-2 py-1 text-xs font-bold text-sky-900 dark:bg-sky-950 dark:text-sky-200">
+            {recent}
+          </p>
+        )}
         {onPageNow && (
           <p className="rounded bg-green-100 px-2 py-1 text-xs font-bold text-green-900 dark:bg-green-950 dark:text-green-200">
             Es el que se ve arriba en la página
