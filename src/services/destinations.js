@@ -1,3 +1,4 @@
+import { orderPlaces } from "@/utils/orderPlaces";
 const apiUrl = import.meta.env.VITE_API_URL;
 
 export async function getFeaturedDestination() {
@@ -9,7 +10,7 @@ export async function getFeaturedDestination() {
       },
     });
     const data = await response.json();
-    return data;
+    return orderPlaces(data);
   } catch (error) {
     return { ok: false, message: "Network error" };
   }
@@ -24,7 +25,7 @@ export async function getDestinationById(destinationId) {
 
     const data = await response.json();
 
-    return data;
+    return orderPlaces(data);
   } catch (error) {
     return { ok: false, message: "Network error" };
   }
