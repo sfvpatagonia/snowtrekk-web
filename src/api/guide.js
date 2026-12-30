@@ -1,3 +1,4 @@
+import { orderPlaces } from "@/utils/orderPlaces";
 import axios from "./axios";
 
 export const getCountriesGuide = async () => {
@@ -37,7 +38,7 @@ export const getGuideCities = async () => {
   let url = "/city/guide";
   try {
     const response = await axios.get(url);
-    return response.data;
+    return orderPlaces(response.data);
   } catch (error) {
     console.error(error.response);
     console.error(error.request);
@@ -51,7 +52,7 @@ export const getGuideDestinations = async () => {
     url = `/destination/guide/`;
 
     const response = await axios.get(url);
-    return response.data;
+    return orderPlaces(response.data);
   } catch (error) {
     console.error(error.response);
     console.error(error.request);
