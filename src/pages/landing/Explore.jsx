@@ -30,10 +30,19 @@ const Explore = () => {
   const [services, setServices] = useState([]);
   const [destinationOnSpotlight, setDestinationOnSpotlight] = useState(null);
   const [hasSeen, setHasSeen] = useState(false);
+  // what is below the video waits, unseen, until the top has its final height
+  const [ready, setReady] = useState(false);
+  const onReady = useCallback(() => setReady(true), []);
   const darkMode = useSelector((state) => state.theme.darkMode);
   const [searchParams] = useSearchParams();
   const destino = searchParams.get("destino");
   const onSeenChange = useCallback((value) => setHasSeen(value), []);
+
+  // a slow or failing top never keeps the rest hidden
+  useEffect(() => {
+    const limit = setTimeout(onReady, 8000);
+    return () => clearTimeout(limit);
+  }, [onReady]);
 
   useEffect(() => {
     let cancelled = false;
@@ -60,7 +69,7 @@ const Explore = () => {
   }, [destino]);
 
   return (
-    <div className={hasSeen ? "st-explore x-has-seen" : "st-explore"} data-tema={darkMode ? "noche" : "nieve"}>
+    <div className={`st-explore${hasSeen ? " x-has-seen" : ""}${ready ? "" : " x-loading"}`} data-tema={darkMode ? "noche" : "nieve"}>
       <link
         rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap"
@@ -68,7 +77,7 @@ const Explore = () => {
       <ExploreHeader />
 
       <main>
-        <ExploreTop onSeenChange={onSeenChange} />
+        <ExploreTop onSeenChange={onSeenChange} onReady={onReady} />
         <div className="x-wrap x-below">
           {services.length > 0 && (
             <Reveal>

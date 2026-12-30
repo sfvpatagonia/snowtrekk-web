@@ -10,7 +10,7 @@ import { groupBusinesses, groupPhoto } from "@/pages/destination/groupBusinesses
 
 const cache = new Map();
 
-export default function ServicesPanel({ id, name, country, panelRef, openKey, onToggle, onOpen }) {
+export default function ServicesPanel({ id, name, country, panelRef, openKey, onToggle, onOpen, onReady }) {
   const { t } = useTranslation();
   const labelOf = useGroupLabel();
   const storeActivities = useSelector((state) => state.activities.activities);
@@ -26,6 +26,11 @@ export default function ServicesPanel({ id, name, country, panelRef, openKey, on
       setLoaded({ id, list: cache.get(id) });
     });
   }, [id]);
+
+  const settled = Boolean(businesses && name);
+  useEffect(() => {
+    if (settled) onReady();
+  }, [settled, onReady]);
 
   const count = businesses?.length ?? 0;
   const meta = [

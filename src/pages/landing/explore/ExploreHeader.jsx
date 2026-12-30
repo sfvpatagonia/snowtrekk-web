@@ -11,7 +11,6 @@ import defaultAvatar from "@/assets/bonfire.png";
 import SearchBox from "@/components/search/SearchBox";
 import { useMediaQuery } from "@mui/material";
 import LanguageSelector from "@/components/header/components/LanguageSelector.jsx";
-import useSystemTheme from "@/hooks/useSystemTheme";
 import { changeTheme } from "@/redux/themeSlice";
 import { fetchDestinations } from "@/redux/destinationSlice";
 import { fetchAreas } from "@/redux/areaSlice";
@@ -39,7 +38,6 @@ export default function ExploreHeader() {
   );
   const [menuOpen, setMenuOpen] = useState(false);
   const narrow = useMediaQuery("(max-width:1023px)", { noSsr: true });
-  useSystemTheme();
 
   // The search reads the destinations; the service rows use the activity photos.
   useEffect(() => {

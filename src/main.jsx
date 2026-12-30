@@ -6,6 +6,7 @@ import { Provider } from "react-redux";
 import { store, persistor } from "./redux/store";
 
 import { PersistGate } from "redux-persist/integration/react";
+import followSystemTheme from "./utils/followSystemTheme";
 
 // Cross-tab login sync: a magic-link email opens in a new tab, which logs in
 // correctly (dispatch(addUser(...)) updates redux-persist's localStorage
@@ -53,7 +54,7 @@ const root = ReactDOM.createRoot(document.getElementById("root"));
 // the dictionary of the visitor first, so nothing shows in another language
 i18nReady.then(() => root.render(
   <Provider store={store}>
-    <PersistGate loading={null} persistor={persistor}>
+    <PersistGate loading={null} persistor={persistor} onBeforeLift={() => followSystemTheme(store)}>
       <App />
     </PersistGate>
   </Provider>,

@@ -21,7 +21,7 @@ const readSeen = () => {
   }
 };
 
-export default function ExploreTop({ onSeenChange }) {
+export default function ExploreTop({ onSeenChange, onReady }) {
   const { t } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const destino = searchParams.get("destino");
@@ -149,6 +149,7 @@ export default function ExploreTop({ onSeenChange }) {
       <section className="x-wrap x-main">
         <VideoStage
           url={video?.url}
+          size={video}
           nextUrl={next?.url}
           photo={photoOf(id)}
           name={name}
@@ -167,6 +168,7 @@ export default function ExploreTop({ onSeenChange }) {
           openKey={openKey}
           onToggle={(key) => setOpen(key === openKey ? {} : { id, key })}
           onOpen={markSeen}
+          onReady={onReady}
         />
       </section>
 

@@ -11,7 +11,7 @@ import useAutoVideo from "@/components/useAutoVideo";
 const FAILED_PHOTO_TIME = 6000;
 
 // The photo of the place is always underneath: no frame is ever black or empty.
-export default function VideoStage({ url, nextUrl, photo, name, shouldRepeat, onNext, total, position, onStep, announce }) {
+export default function VideoStage({ url, size, nextUrl, photo, name, shouldRepeat, onNext, total, position, onStep, announce }) {
   const { t } = useTranslation();
   const askedToPlay = useRef(false); // pressed play under reduced motion
   const failedInARow = useRef(new Set());
@@ -35,8 +35,10 @@ export default function VideoStage({ url, nextUrl, photo, name, shouldRepeat, on
 
   const playable = Boolean(url) && !current.failed;
   const visible = playable && current.ready;
-  const vertical = playable && current.ratio < 1;
-  const contain = current.ratio && (current.ratio < 1.6 || current.ratio > 1.95);
+  // the saved size gives the box its shape before the file answers
+  const ratio = current.ratio ?? (size?.width / size?.height || undefined);
+  const vertical = playable && ratio < 1;
+  const contain = ratio && (ratio < 1.6 || ratio > 1.95);
   const count = total > 1 && position > 0 ? t("explore.videoOf", { n: position, total }) : null;
 
   return (
