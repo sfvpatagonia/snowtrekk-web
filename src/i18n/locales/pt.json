@@ -474,5 +474,15 @@
     "Trips - Activity": "Excursões e atividades",
     "Trips on 4x4": "Passeios 4x4",
     "Winter Activities": "Atividades de inverno"
+  },
+  "itinerary": {
+    "time": "{{h}}h{{mm}}",
+    "timeHours": "{{h}}h",
+    "drive": "Cerca de {{km}} km, {{time}}",
+    "sleep": "Onde dormir: {{places}}",
+    "openMaps": "Abrir o percurso no Google Maps",
+    "versions": "Versões do roteiro",
+    "mapAlt": "Mapa do percurso: {{stops}}",
+    "day": "Dia {{n}}"
   }
 }

@@ -405,3 +405,77 @@ a.st-row:hover > span { color: var(--link); text-decoration: underline; }
   .st-video-buttons { left: 12px; bottom: 12px; }
   .st-video-buttons span { display: none; }
 }
+
+/* itinerary of several days (Itinerary) */
+.st-sec.st-itin { padding-bottom: 8px; }
+.st-sec.st-itin > h2 { margin-bottom: 0; font-size: 38px; }
+.st-itin > .st-sub { margin-top: 10px; }
+.st-versions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.st-versions button { min-height: 48px; padding: 0 20px; border: 2px solid var(--tx); border-radius: 6px; font-size: 17px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.st-versions button[aria-pressed="true"] { background: var(--tx); color: var(--bg); }
+.st-summary { max-width: 62ch; margin-top: 16px; color: var(--tx2); }
+.st-itin-cols { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: start; margin-top: 28px; }
+.st-itin-map { position: sticky; top: calc(var(--stuck) + 16px); }
+.st-map { position: relative; overflow: hidden; border-radius: 6px; }
+.st-map > :is(img, svg, ul) { position: absolute; inset: 0; width: 100%; height: 100%; }
+.st-map path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.st-map .st-casing { stroke: var(--bg); stroke-width: 14; }
+.st-map .st-road { stroke: var(--warm, var(--act)); stroke-width: 6; }
+.st-map li { position: absolute; width: 0; height: 0; }
+.st-map i { position: absolute; width: 14px; height: 14px; border: 3px solid var(--warm, var(--act)); border-radius: 50%; background: var(--bg); transform: translate(-50%, -50%); }
+.st-map .st-town i { width: 9px; height: 9px; border-width: 2px; border-color: var(--tx); }
+.st-map .st-start i { width: 18px; height: 18px; border-color: var(--bg); background: var(--tx); }
+.st-map .st-day i { z-index: 2; width: 28px; height: 28px; border: 2px solid var(--bg); background: var(--warm, var(--act)); color: #fff; font-size: 15px; font-style: normal; font-weight: 700; line-height: 24px; text-align: center; }
+.st-dest[data-tema="noche"] :is(.st-map .st-day i, .st-num) { color: #10202e; }
+.st-map span { position: absolute; font-size: 16px; font-weight: 600; line-height: 20px; white-space: nowrap; text-shadow: 0 0 3px var(--bg), 0 0 3px var(--bg), 0 0 5px var(--bg), 0 0 5px var(--bg); }
+.st-map .st-side-r span { left: 14px; top: -10px; }
+.st-map .st-side-l span { right: 14px; top: -10px; }
+.st-map .st-side-up span { bottom: 12px; transform: translateX(-50%); }
+.st-map .st-side-br span { left: 12px; top: 8px; }
+.st-map .st-side-b span { top: 12px; transform: translateX(-50%); }
+.st-map .st-day.st-side-r span { left: 21px; }
+.st-map .st-day.st-side-l span { right: 21px; }
+.st-map .st-day.st-side-b span { top: 17px; }
+.st-map .st-town span { font-size: 14px; font-weight: 500; }
+.st-map :is(.st-start, .st-end) span { font-size: 18px; font-weight: 700; }
+.st-credit { margin-top: 8px; font-size: 13px; color: var(--tx2); }
+.st-credit a { display: inline-block; min-height: 44px; padding-block: 12px; margin-block: -12px; text-decoration: underline; }
+.st-openmaps a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; color: var(--link); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.st-days > li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 16px; padding-block: 22px; border-top: 1px solid var(--ln); }
+.st-days > li:first-child { padding-top: 0; border-top: 0; }
+.st-num { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--warm, var(--act)); color: #fff; font-weight: 700; }
+.st-days h3 { margin-top: 3px; font-size: 24px; font-weight: 700; line-height: 1.25; }
+.st-drive { margin-top: 2px; font-size: 16px; font-weight: 600; color: var(--warm, var(--act)); }
+.st-days ul a { display: block; min-height: 44px; margin-top: 14px; padding-block: 8px; line-height: 1.35; }
+.st-days ul a :is(b, .st-what-line, small) { display: block; }
+.st-days b { font-size: 18px; }
+.st-days ul a :is(.st-what-line, small) { font-size: 16px; }
+.st-days ul a :is(.st-what-line, small) { color: var(--tx2); }
+.st-days small { font-weight: 500; }
+.st-days ul a:hover b { color: var(--link); text-decoration: underline; }
+.st-sleep { margin-top: 14px; font-size: 16px; line-height: 1.7; }
+.st-sleep a { display: inline-block; min-height: 44px; padding-block: 9px; margin-block: -9px; color: var(--link); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.st-itin-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 40px; margin-top: 36px; font-size: 16px; color: var(--tx2); }
+.st-itin-notes li { padding-top: 14px; border-top: 1px solid var(--ln); }
+
+@media (max-width: 720px) {
+  .st-sec.st-itin { padding-top: 24px; padding-bottom: 4px; }
+  .st-dest .st-sec.st-itin > h2 { font-size: 23px; }
+  .st-itin > .st-sub { margin-top: 4px; font-size: 15px; }
+  .st-versions { gap: 8px; margin-top: 16px; }
+  .st-versions button { flex: 1; padding: 0 6px; font-size: 15px; }
+  .st-summary { margin-top: 12px; font-size: 15px; }
+  .st-itin-cols { grid-template-columns: 1fr; gap: 28px; margin-top: 16px; }
+  .st-itin-map { position: static; }
+  .st-map span { font-size: 14px; }
+  .st-map .st-town span { font-size: 12px; }
+  .st-map :is(.st-start, .st-end) span { font-size: 15px; }
+  .st-map .st-day i { width: 24px; height: 24px; font-size: 13px; line-height: 20px; }
+  .st-credit { font-size: 12px; }
+  .st-days > li { grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding-block: 18px; }
+  .st-num { width: 32px; height: 32px; }
+  .st-days h3 { font-size: 20px; }
+  .st-days ul a :is(.st-what-line, small), .st-sleep, .st-drive { font-size: 15px; }
+  .st-days b { font-size: 17px; }
+  .st-itin-notes { grid-template-columns: 1fr; gap: 12px; margin-top: 20px; font-size: 15px; }
+}

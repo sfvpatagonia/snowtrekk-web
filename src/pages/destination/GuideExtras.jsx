@@ -1,5 +1,6 @@
 import useText from "./guideText";
 import { ExternalLink, Head } from "./GuideSections";
+import Itinerary from "./Itinerary";
 
 // The extra blocks of a destination, one component per `type` of guiaDestino.json.
 
@@ -142,7 +143,7 @@ function Places({ block }) {
   );
 }
 
-const TYPES = { zones: Zones, journey: Journey, timeline: Timeline, places: Places };
+const TYPES = { zones: Zones, journey: Journey, timeline: Timeline, places: Places, itinerary: Itinerary };
 
 export default function GuideExtras({ extras, businesses }) {
   return extras.map((block) => {

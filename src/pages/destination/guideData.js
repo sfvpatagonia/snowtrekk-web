@@ -7,6 +7,7 @@ const hasContent = {
   journey: (block) => block.stops?.length || block.facts?.length,
   timeline: (block) => block.items?.length,
   places: (block) => block.items?.length,
+  itinerary: (block) => block.options?.length,
 };
 
 // A plain `stay.items` is one group without a heading.

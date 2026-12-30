@@ -549,5 +549,15 @@
   "messages": {
     "shop": "Mensajes de tiendas",
     "user": "Mensajes de usuarios"
+  },
+  "itinerary": {
+    "time": "{{h}} h {{mm}}",
+    "timeHours": "{{h}} h",
+    "drive": "Unos {{km}} km, {{time}}",
+    "sleep": "Dormir: {{places}}",
+    "openMaps": "Abrir el recorrido en Google Maps",
+    "versions": "Versiones del itinerario",
+    "mapAlt": "Mapa del recorrido: {{stops}}",
+    "day": "Día {{n}}"
   }
 }
