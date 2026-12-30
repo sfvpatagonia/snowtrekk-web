@@ -15,6 +15,8 @@ const PAGE = 24;
 const AREA_MAX = 12;
 const AREA_FIRST = 8;
 const KINDS = new Map(placeKinds.destinations.map((d) => [d.id, d.label]));
+// some "towns" are catch-all records ("Places in La Rioja"): nothing is "in" them
+const CATCH_ALL = /^\s*(other )?places in /i;
 // Spanish and English are searchable whatever the page shows, plus the visitor's language.
 // The Spanish names are here so its whole dictionary is not loaded for them.
 const SPANISH = {
@@ -249,7 +251,7 @@ export default function SearchBox({ autoFocus = false, onClose }) {
           <b>{item.name}</b>
           {kind(item)}
           {extra ?? lines(item, block)}
-          {town && <small className="st-in st-in-town">{t("search.inTown", { town: town.name })}</small>}
+          {town && !CATCH_ALL.test(town.name) && <small className="st-in st-in-town">{t("search.inTown", { town: town.name })}</small>}
         </span>
       </a>
     );
