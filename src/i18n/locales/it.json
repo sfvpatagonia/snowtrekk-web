@@ -570,5 +570,8 @@
     "notice": "Si apre Booking.com o un altro sito di prenotazioni. Se prenoti, Snowtrekk riceve una commissione.",
     "errorPast": "L’arrivo non può essere nel passato.",
     "errorOrder": "La partenza deve essere dopo l’arrivo."
+  },
+  "privacyNote": {
+    "englishOnly": "Questa pagina è disponibile in inglese."
   }
 }

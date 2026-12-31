@@ -483,5 +483,158 @@
     "notice": "Booking.com or another booking site opens. If you book, Snowtrekk receives a commission.",
     "errorPast": "Arrival cannot be in the past.",
     "errorOrder": "Departure has to be after arrival."
+  },
+  "privacyNote": {
+    "englishOnly": "This page is in English."
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "updated": "Last updated: December 31, 2026",
+    "intro": "This page describes what the Snowtrekk website and app do with your data today.",
+    "contents": "Contents",
+    "linkTo": "Link to this section",
+    "who": {
+      "title": "Who is responsible",
+      "p": [
+        "Data controller: [RESPONSABLE]. Address: [DOMICILIO].",
+        "Contact for anything about your data: info@snowtrekk.com."
+      ]
+    },
+    "data": {
+      "title": "What data we use and why",
+      "p": [
+        "Depending on what you do on Snowtrekk:"
+      ],
+      "li": [
+        "Visiting the site: a random identifier stored in your browser, language, device type, browser, landing page, the page you came from and campaign tags (UTM). Used to count visits.",
+        "Creating an account or completing your profile: email, first and last name, country, phone, date of birth, photo, encrypted password and whether you want news. Used to give you access and handle your requests.",
+        "Signing in: your IP address, as a security record.",
+        "Booking or buying: the order, the messages with the store and, for each participant, first and last name, age, phone, email and, if you enter it, passport number. We do not ask for card details.",
+        "Posting questions or reviews, or saving favourites: what you write or choose. Questions and reviews may be shown with your name.",
+        "Using the chat: your question is sent to an artificial intelligence provider to answer it. We do not store it in the database; part of a question rejected by the filter stays in the server logs. We store usage with the IP address turned into a code.",
+        "Using the contact form: email, name and message.",
+        "Registering a business: business and owner name, email, phone, website, social accounts, city and logo.",
+        "Using Snowtrekk Track: the name you choose, a device identifier, position, altitude, speed, battery and GPS routes. Anyone with the group code can see the positions. Uploaded route files and images can be opened by anyone who has their address."
+      ]
+    },
+    "basis": {
+      "title": "Legal basis (visitors from the European Union)",
+      "li": [
+        "Account, bookings and purchases: performing the service you ask for.",
+        "News and offers: your consent, which you can withdraw.",
+        "Security and abuse prevention: legitimate interest.",
+        "Visit counting: [CONFIRMAR: legal basis. Today it runs even if you reject cookies]."
+      ]
+    },
+    "cookies": {
+      "title": "Cookies and browser storage",
+      "p": [
+        "Important: today the choices in the cookie notice are saved, but they do not switch anything on or off. Visit counting works even if you choose “Reject”. You can delete or block cookies and site data in your browser; without them you will not be able to stay signed in.",
+        "Some pages load fonts from Google Fonts, so Google receives your IP address."
+      ],
+      "head": [
+        "Name",
+        "Purpose",
+        "How long"
+      ],
+      "rows": [
+        [
+          "session_token (cookie)",
+          "Keeps you signed in",
+          "180 days; 12 hours for business and admin accounts"
+        ],
+        [
+          "traveler_session (cookie)",
+          "Remembers your device",
+          "180 days"
+        ],
+        [
+          "mfa_pending, webauthn_challenge (cookies)",
+          "Administrator sign-in",
+          "5 minutes"
+        ],
+        [
+          "snowtrekk_cookie_consent (cookie)",
+          "Remembers your choice in the notice",
+          "1 year"
+        ],
+        [
+          "persist:root (local storage)",
+          "Your session details, cart and theme",
+          "Until you delete it"
+        ],
+        [
+          "st_session_id (local storage)",
+          "Visit counting",
+          "Until you delete it"
+        ],
+        [
+          "snowtrekk_lang, st_seen_destinations, videoPlayed (local storage)",
+          "Language, destinations already seen and video already played",
+          "Until you delete it"
+        ],
+        [
+          "st_tracked, st_opening_seen (session storage)",
+          "Avoids counting a visit twice or repeating the opening screen",
+          "Until you close the tab"
+        ]
+      ]
+    },
+    "sharing": {
+      "title": "Who receives the data and in which countries",
+      "li": [
+        "Amazon Web Services: server in Brazil; database and files in the United States.",
+        "Google: delivery of the site's emails and Google Fonts.",
+        "Anthropic (a United States company): chat questions, without your account name or email.",
+        "The store you book or buy from: order and participant details.",
+        "Booking sites, WhatsApp or maps: what is described below or what you send when you use those links. A video from another site may collect data under that site's policy."
+      ],
+      "p": [
+        "Safeguards for transfers outside your country: [CONFIRMAR: applicable safeguards]."
+      ]
+    },
+    "retention": {
+      "title": "How long",
+      "li": [
+        "Session: up to 180 days. Email sign-in link: 24 hours.",
+        "Database backups: 7 days.",
+        "Account, orders, visits, sign-in records, messages and Track data: the system does not delete them on its own. [CONFIRMAR: retention periods].",
+        "Server logs: [CONFIRMAR: period].",
+        "Chat questions held by Anthropic: [CONFIRMAR: period]."
+      ]
+    },
+    "rights": {
+      "title": "Your rights and how to ask",
+      "p": [
+        "You can ask to access, correct, update or delete your data, object to its use, withdraw your consent and, if you are in the European Union, ask for a copy to take to another service or restrict its use. You can also complain to the data protection authority of your country (in Argentina, the Agencia de Acceso a la Información Pública).",
+        "Write to info@snowtrekk.com from your account's email address. The site does not have a button to delete your account yet: it is done on request."
+      ]
+    },
+    "businesses": {
+      "title": "Business data",
+      "p": [
+        "The business contact details we show or use come from their public pages and listings. To correct or remove them, write to info@snowtrekk.com with the business name and the change you want."
+      ]
+    },
+    "minors": {
+      "title": "Minors",
+      "p": [
+        "The site does not check age. A booking may include participants who are minors, with the details entered by the person booking. [CONFIRMAR: minimum age to hold an account]. If you are a parent or guardian and want us to delete a minor's data, write to us."
+      ]
+    },
+    "links": {
+      "title": "Links to booking sites and commissions",
+      "p": [
+        "Some links to booking sites pay Snowtrekk a commission. When you open them, that site applies its own policy and may set its own cookies.",
+        "Snowtrekk sends the place, the dates, the number of adults and the language, never your name or email. The link address also carries Snowtrekk's affiliate identifier and the destination you left from.",
+        "Flight search opens Google Flights with no commission, with the airport and language. Some links to other sites show that the visit comes from Snowtrekk."
+      ]
+    },
+    "changes": {
+      "title": "Changes",
+      "p": [
+        "If what we do with data changes, we update this page and its date."
+      ]
+    }
   }
 }

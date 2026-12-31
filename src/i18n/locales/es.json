@@ -645,5 +645,158 @@
     "notice": "Se abre Booking.com u otro sitio de reservas. Si reservás, Snowtrekk recibe una comisión.",
     "errorPast": "La llegada no puede ser en el pasado.",
     "errorOrder": "La salida tiene que ser después de la llegada."
+  },
+  "privacyNote": {
+    "englishOnly": "Esta página está en español."
+  },
+  "privacy": {
+    "title": "Política de privacidad",
+    "updated": "Última actualización: 31 de diciembre de 2026",
+    "intro": "Esta página describe lo que el sitio y la app de Snowtrekk hacen hoy con tus datos.",
+    "contents": "Contenido",
+    "linkTo": "Enlace a esta sección",
+    "who": {
+      "title": "Quién es responsable",
+      "p": [
+        "Responsable del tratamiento: [RESPONSABLE]. Domicilio: [DOMICILIO].",
+        "Contacto para todo lo relacionado con tus datos: info@snowtrekk.com."
+      ]
+    },
+    "data": {
+      "title": "Qué datos usamos y para qué",
+      "p": [
+        "Según lo que hagas en Snowtrekk:"
+      ],
+      "li": [
+        "Al visitar el sitio: un identificador aleatorio guardado en tu navegador, idioma, tipo de equipo, navegador, página de entrada, página de la que llegaste y etiquetas de campaña (UTM). Sirve para contar visitas.",
+        "Al crear una cuenta o completar tu perfil: email, nombre, apellido, país, teléfono, fecha de nacimiento, foto, contraseña cifrada y si querés recibir novedades. Sirve para darte acceso y atender tus pedidos.",
+        "Al iniciar sesión: la dirección IP, como registro de seguridad.",
+        "Al reservar o comprar: el pedido, los mensajes con la tienda y, de cada participante, nombre, apellido, edad, teléfono, email y, si lo cargás, número de pasaporte. No pedimos datos de tarjeta.",
+        "Al publicar preguntas o reseñas, o guardar favoritos: lo que escribís o elegís. Las preguntas y reseñas pueden mostrarse con tu nombre.",
+        "Al usar el chat: tu pregunta se envía a un proveedor de inteligencia artificial para responderla. No la guardamos en la base de datos; una pregunta que el filtro rechaza queda en parte en los registros del servidor. Guardamos el consumo con la IP transformada en un código.",
+        "Al usar el formulario de contacto: email, nombre y mensaje.",
+        "Al inscribir un comercio: nombre del comercio y del responsable, email, teléfono, web, redes, ciudad y logo.",
+        "Al usar Snowtrekk Track: el nombre que elegís, un identificador del equipo, posición, altura, velocidad, batería y recorridos GPS. Quien tenga el código del grupo puede ver las posiciones. Los archivos de recorridos y las imágenes que se suben se pueden abrir por quien tenga su dirección."
+      ]
+    },
+    "basis": {
+      "title": "Base legal (visitantes de la Unión Europea)",
+      "li": [
+        "Cuenta, reservas y compras: ejecución del servicio que pedís.",
+        "Novedades y ofertas: tu consentimiento, que podés retirar.",
+        "Seguridad y prevención de abusos: interés legítimo.",
+        "Conteo de visitas: [CONFIRMAR: base legal. Hoy se hace aunque rechaces las cookies]."
+      ]
+    },
+    "cookies": {
+      "title": "Cookies y almacenamiento en tu navegador",
+      "p": [
+        "Importante: hoy las opciones del aviso de cookies se guardan, pero no activan ni apagan nada. El conteo de visitas funciona aunque elijas «Rechazar». Podés borrar o bloquear cookies y datos del sitio desde tu navegador; sin ellos no vas a poder mantener la sesión.",
+        "Algunas páginas cargan letras desde Google Fonts, así que Google recibe tu dirección IP."
+      ],
+      "head": [
+        "Nombre",
+        "Para qué",
+        "Cuánto dura"
+      ],
+      "rows": [
+        [
+          "session_token (cookie)",
+          "Mantener tu sesión",
+          "180 días; 12 horas en cuentas de comercio y administración"
+        ],
+        [
+          "traveler_session (cookie)",
+          "Recordar tu equipo",
+          "180 días"
+        ],
+        [
+          "mfa_pending, webauthn_challenge (cookies)",
+          "Ingreso de administradores",
+          "5 minutos"
+        ],
+        [
+          "snowtrekk_cookie_consent (cookie)",
+          "Recordar tu elección en el aviso",
+          "1 año"
+        ],
+        [
+          "persist:root (almacenamiento local)",
+          "Datos de tu sesión, carrito y tema",
+          "Hasta que lo borres"
+        ],
+        [
+          "st_session_id (almacenamiento local)",
+          "Contar visitas",
+          "Hasta que lo borres"
+        ],
+        [
+          "snowtrekk_lang, st_seen_destinations, videoPlayed (almacenamiento local)",
+          "Idioma, destinos ya vistos y video ya reproducido",
+          "Hasta que lo borres"
+        ],
+        [
+          "st_tracked, st_opening_seen (almacenamiento de sesión)",
+          "No contar dos veces la visita ni repetir la portada",
+          "Hasta cerrar la pestaña"
+        ]
+      ]
+    },
+    "sharing": {
+      "title": "Quién recibe los datos y en qué países",
+      "li": [
+        "Amazon Web Services: servidor en Brasil; base de datos y archivos en Estados Unidos.",
+        "Google: envío de correos del sitio y letras de Google Fonts.",
+        "Anthropic (empresa de Estados Unidos): las preguntas del chat, sin el nombre ni el email de tu cuenta.",
+        "La tienda a la que le reservás o comprás: los datos del pedido y de los participantes.",
+        "Sitios de reservas, WhatsApp o mapas: lo que se indica abajo o lo que envíes al tocar esos enlaces. Un video de otro sitio puede juntar datos según la política de ese sitio."
+      ],
+      "p": [
+        "Garantías para las transferencias fuera de tu país: [CONFIRMAR: garantías aplicables]."
+      ]
+    },
+    "retention": {
+      "title": "Cuánto tiempo",
+      "li": [
+        "Sesión: hasta 180 días. Enlace de ingreso por email: 24 horas.",
+        "Copias de seguridad de la base de datos: 7 días.",
+        "Cuenta, pedidos, visitas, registros de ingreso, mensajes y datos de Track: el sistema no los borra solo. [CONFIRMAR: plazos de conservación].",
+        "Registros del servidor: [CONFIRMAR: plazo].",
+        "Preguntas del chat en Anthropic: [CONFIRMAR: plazo]."
+      ]
+    },
+    "rights": {
+      "title": "Tus derechos y cómo pedirlos",
+      "p": [
+        "Podés pedir acceso, corrección, actualización o borrado de tus datos, oponerte a su uso, retirar tu consentimiento y, si estás en la Unión Europea, pedir una copia para llevarla a otro servicio o limitar su uso. También podés reclamar ante la autoridad de protección de datos de tu país (en Argentina, la Agencia de Acceso a la Información Pública).",
+        "Escribí a info@snowtrekk.com desde el email de tu cuenta. El sitio no tiene todavía un botón para borrar la cuenta: se hace a pedido."
+      ]
+    },
+    "businesses": {
+      "title": "Datos de comercios",
+      "p": [
+        "Los datos de contacto de comercios que mostramos o usamos vienen de sus páginas y fichas públicas. Para corregirlos o sacarlos, escribí a info@snowtrekk.com con el nombre del comercio y el cambio que pedís."
+      ]
+    },
+    "minors": {
+      "title": "Menores",
+      "p": [
+        "El sitio no verifica la edad. Una reserva puede incluir participantes menores, con los datos que cargue quien reserva. [CONFIRMAR: edad mínima para tener cuenta]. Si sos madre, padre o tutor y querés que borremos datos de un menor, escribinos."
+      ]
+    },
+    "links": {
+      "title": "Enlaces a sitios de reservas y comisiones",
+      "p": [
+        "Algunos enlaces a sitios de reservas le pagan una comisión a Snowtrekk. Cuando los abrís, ese sitio aplica su propia política y puede guardar sus propias cookies.",
+        "Snowtrekk envía el lugar, las fechas, la cantidad de adultos y el idioma, nunca tu nombre ni tu email. La dirección del enlace lleva además el identificador de Snowtrekk como afiliado y el destino desde el que saliste.",
+        "La búsqueda de vuelos abre Google Vuelos sin comisión, con el aeropuerto y el idioma. Algunos enlaces a otros sitios indican que la visita viene de Snowtrekk."
+      ]
+    },
+    "changes": {
+      "title": "Cambios",
+      "p": [
+        "Si cambia lo que hacemos con los datos, actualizamos esta página y su fecha."
+      ]
+    }
   }
 }

@@ -1,4 +1,4 @@
-﻿import { BrowserRouter as Router, Route, Routes, useLocation } from "react-router-dom";
+﻿import { BrowserRouter as Router, Route, Routes, useLocation, Navigate } from "react-router-dom";
 import NotFound from "./pages/notFound/NotFound";
 import "./App.css";
 import ActivityGuide from "./pages/ActivityGuide";
@@ -175,10 +175,11 @@ function App() {
         LEGAL
          */}
 
+          <Route path="/privacidad" Component={PrivacyPolicyPage} />
+          {/* the old address keeps working */}
           <Route
-            exact
             path="/legal/privacy-policy"
-            Component={PrivacyPolicyPage}
+            element={<Navigate to="/privacidad" replace />}
           />
           <Route
             exact

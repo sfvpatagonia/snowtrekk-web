@@ -570,5 +570,8 @@
     "notice": "Booking.com oder eine andere Buchungsseite öffnet sich. Wenn du buchst, erhält Snowtrekk eine Provision.",
     "errorPast": "Die Anreise kann nicht in der Vergangenheit liegen.",
     "errorOrder": "Die Abreise muss nach der Anreise liegen."
+  },
+  "privacyNote": {
+    "englishOnly": "Diese Seite ist auf Englisch verfügbar."
   }
 }

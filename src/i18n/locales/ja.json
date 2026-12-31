@@ -559,5 +559,8 @@
     "notice": "Booking.comなどの予約サイトが開きます。予約すると、Snowtrekkが手数料を受け取ります。",
     "errorPast": "到着日に過去の日付は指定できません。",
     "errorOrder": "出発日は到着日より後にしてください。"
+  },
+  "privacyNote": {
+    "englishOnly": "このページは英語で表示されています。"
   }
 }

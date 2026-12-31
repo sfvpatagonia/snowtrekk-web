@@ -84,7 +84,7 @@ const Footer = () => {
           <li>
             <Link
               className="text-main-1000 hover:text-green-700 duration-300 ease-in border-b border-transparent hover:border-green-700"
-              to={"/legal/privacy-policy"}
+              to={"/privacidad"}
             >
               {t("footer.privacy")}
             </Link>

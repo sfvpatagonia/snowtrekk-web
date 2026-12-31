@@ -2,6 +2,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { acceptAll, rejectAll, openPreferences } from "../redux/cookieSlice";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 import { setConsentFromCookie } from "../redux/cookieSlice";
 
 export default function ConsentManager() {
@@ -29,7 +30,10 @@ export default function ConsentManager() {
     <div className="cookie-banner fixed bottom-0 left-0 w-full z-120 bg-main-200  text-white  shadow-2xl">
       <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div className="text-sm md:text-base text-black">
-          {t("cookies.message")}
+          {t("cookies.message")}{" "}
+          <Link to="/privacidad" className="underline">
+            {t("footer.privacy")}
+          </Link>
         </div>
 
         <div className="flex flex-wrap gap-3">
