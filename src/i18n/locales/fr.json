@@ -547,5 +547,12 @@
     "versions": "Versions de l’itinéraire",
     "mapAlt": "Carte de l’itinéraire : {{stops}}",
     "day": "Jour {{n}}"
+  },
+  "flights": {
+    "title": "Venir en avion",
+    "subtitle": "Aéroports pour rejoindre {{place}}.",
+    "search": "Voir les vols",
+    "searchLabel": "Voir les vols vers {{airport}}, s’ouvre dans un nouvel onglet",
+    "note": "La recherche s’ouvre dans Google Flights. Certains aéroports n’ont de vols qu’en saison."
   }
 }

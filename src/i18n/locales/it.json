@@ -547,5 +547,12 @@
     "versions": "Versioni dell’itinerario",
     "mapAlt": "Mappa del percorso: {{stops}}",
     "day": "Giorno {{n}}"
+  },
+  "flights": {
+    "title": "Come arrivare in aereo",
+    "subtitle": "Aeroporti per raggiungere {{place}}.",
+    "search": "Vedi i voli",
+    "searchLabel": "Vedi i voli per {{airport}}, si apre in un’altra scheda",
+    "note": "La ricerca si apre in Google Voli. Alcuni aeroporti hanno voli solo in stagione."
   }
 }

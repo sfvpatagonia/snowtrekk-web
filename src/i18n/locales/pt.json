@@ -547,5 +547,12 @@
     "versions": "Versões do roteiro",
     "mapAlt": "Mapa do percurso: {{stops}}",
     "day": "Dia {{n}}"
+  },
+  "flights": {
+    "title": "Como chegar de avião",
+    "subtitle": "Aeroportos para chegar a {{place}}.",
+    "search": "Ver voos",
+    "searchLabel": "Ver voos para {{airport}}, abre em outra aba",
+    "note": "A busca abre no Google Voos. Alguns aeroportos só têm voos na temporada."
   }
 }

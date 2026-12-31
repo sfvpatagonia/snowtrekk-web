@@ -479,3 +479,24 @@ a.st-row:hover > span { color: var(--link); text-decoration: underline; }
   .st-days b { font-size: 17px; }
   .st-itin-notes { grid-template-columns: 1fr; gap: 12px; margin-top: 20px; font-size: 15px; }
 }
+
+/* airports (Flights) */
+.st-dest .st-flights > h2 { margin-bottom: 0; font-size: 38px; }
+.st-flights ul { margin-top: 24px; border-top: 1px solid var(--ln); }
+.st-flights li { border-bottom: 1px solid var(--ln); }
+.st-flights a { display: grid; grid-template-columns: 86px 1fr auto; gap: 24px; align-items: center; min-height: 76px; padding-block: 12px; }
+.st-iata { font-size: 26px; letter-spacing: 0.01em; }
+.st-flights b { min-width: 0; font-size: 21px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.st-go { font-size: 17px; font-weight: 600; color: var(--link); white-space: nowrap; }
+.st-flights a:hover b { color: var(--link); text-decoration: underline; }
+
+@media (max-width: 720px) {
+  .st-dest .st-flights > h2 { font-size: 23px; }
+  .st-flights > .st-sub { margin-top: 4px; font-size: 15px; }
+  .st-flights ul { margin-top: 16px; }
+  .st-flights a { grid-template-columns: 58px 1fr auto; gap: 12px; min-height: 64px; }
+  .st-iata { font-size: 19px; }
+  .st-flights b { font-size: 17px; }
+  .st-go { font-size: 16px; }
+  .st-flights .st-note { font-size: 15px; }
+}

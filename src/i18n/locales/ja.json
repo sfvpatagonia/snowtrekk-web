@@ -537,5 +537,12 @@
     "versions": "旅程の種類",
     "mapAlt": "ルートの地図：{{stops}}",
     "day": "{{n}}日目"
+  },
+  "flights": {
+    "title": "飛行機でのアクセス",
+    "subtitle": "{{place}}へ行くための空港。",
+    "search": "フライトを見る",
+    "searchLabel": "{{airport}}行きのフライトを見る（新しいタブで開きます）",
+    "note": "検索はGoogle フライトで開きます。一部の空港はシーズン中のみ運航しています。"
   }
 }
