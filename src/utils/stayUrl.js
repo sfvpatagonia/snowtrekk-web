@@ -13,5 +13,5 @@ export function stayUrl({ aid, name, place, country, language, adults, checkin, 
     lang: language,
     ...(checkin && checkout && { checkin, checkout }),
   });
-  return `https://www.stay22.com/allez/roam?${params}`;
+  return `https://www.stay22.com/allez/booking?${params}`;
 }

@@ -567,7 +567,7 @@
     "more": "Aggiungi un adulto",
     "submit": "Vedi i prezzi",
     "newTab": "si apre in un’altra scheda",
-    "notice": "Si apre Booking.com o un altro sito di prenotazioni. Se prenoti, Snowtrekk riceve una commissione.",
+    "notice": "Si apre Booking.com. Se prenoti, Snowtrekk riceve una commissione.",
     "errorPast": "L’arrivo non può essere nel passato.",
     "errorOrder": "La partenza deve essere dopo l’arrivo."
   },

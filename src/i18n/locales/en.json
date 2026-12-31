@@ -480,7 +480,7 @@
     "more": "Add one adult",
     "submit": "See prices",
     "newTab": "opens in a new tab",
-    "notice": "Booking.com or another booking site opens. If you book, Snowtrekk receives a commission.",
+    "notice": "Booking.com opens. If you book, Snowtrekk receives a commission.",
     "errorPast": "Arrival cannot be in the past.",
     "errorOrder": "Departure has to be after arrival."
   },
