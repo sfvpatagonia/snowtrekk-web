@@ -18,7 +18,7 @@ export default function ConsentPreferencesModal() {
   if (!showPreferences) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-[1300] px-4">
+    <div className="cookie-modal fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-[1300] px-4">
       <div className="bg-white dark:bg-main-900 w-full max-w-md rounded-2xl shadow-2xl p-8 space-y-6">
         <h2 className="text-2xl font-semibold text-zinc-800 dark:text-white">
           {t("cookies.title")}
