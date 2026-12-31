@@ -806,15 +806,24 @@
     }
   },
   "transfer": {
-    "title": "Del aeropuerto a {{place}}",
-    "subtitle": "El recorrido, con las opciones para hacerlo.",
+    "title": "Entre el aeropuerto y {{place}}",
     "from": "Desde {{airport}} ({{code}})",
-    "route": "Ver el camino",
-    "routeLabel": "Ver el camino desde {{airport}} hasta {{place}}, se abre en otra pestaña",
-    "note": "El camino se abre en Google Maps, con auto y con transporte público donde hay datos.",
-    "optionsTitle": "Traslados y micros",
+    "note": "El recorrido se abre en Google Maps. No todos los micros y trenes figuran ahí.",
+    "optionsTitle": "Micros, trenes y traslados",
     "mailSubject": "Consulta de traslado: {{place}}",
     "mailHello": "Hola, quiero consultar el traslado privado a {{place}}.",
-    "mailAirport": "Aeropuerto:"
+    "mailAirport": "Aeropuerto:",
+    "car": "En auto",
+    "transit": "En micro o tren",
+    "carLabel": "En auto, {{from}} a {{to}}, se abre en otra pestaña",
+    "transitLabel": "En micro o tren, {{from}} a {{to}}, se abre en otra pestaña",
+    "direction": "Sentido del viaje",
+    "outbound": "Ida",
+    "return": "Vuelta",
+    "to": "Hasta {{airport}} ({{code}})"
+  },
+  "moving": {
+    "title": "Moverse en {{place}}",
+    "checked": "Temporada {{season}}. Verificado el {{date}}."
   }
 }

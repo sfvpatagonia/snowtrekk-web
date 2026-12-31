@@ -576,15 +576,24 @@
     "englishOnly": "Esta página está disponível em inglês."
   },
   "transfer": {
-    "title": "Do aeroporto a {{place}}",
-    "subtitle": "O trajeto e as opções para fazê-lo.",
+    "title": "Entre o aeroporto e {{place}}",
     "from": "De {{airport}} ({{code}})",
-    "route": "Ver o trajeto",
-    "routeLabel": "Ver o trajeto de {{airport}} a {{place}}, abre em outra aba",
-    "note": "O trajeto abre no Google Maps, de carro e de transporte público onde há dados.",
-    "optionsTitle": "Traslados e ônibus",
+    "note": "O trajeto abre no Google Maps. Nem todos os ônibus e trens aparecem lá.",
+    "optionsTitle": "Ônibus, trens e traslados",
     "mailSubject": "Consulta de traslado: {{place}}",
     "mailHello": "Olá, quero consultar o traslado privado para {{place}}.",
-    "mailAirport": "Aeroporto:"
+    "mailAirport": "Aeroporto:",
+    "car": "De carro",
+    "transit": "De ônibus ou trem",
+    "carLabel": "De carro, {{from}} a {{to}}, abre em outra aba",
+    "transitLabel": "De ônibus ou trem, {{from}} a {{to}}, abre em outra aba",
+    "direction": "Sentido da viagem",
+    "outbound": "Ida",
+    "return": "Volta",
+    "to": "Até {{airport}} ({{code}})"
+  },
+  "moving": {
+    "title": "Como circular em {{place}}",
+    "checked": "Temporada {{season}}. Verificado em {{date}}."
   }
 }

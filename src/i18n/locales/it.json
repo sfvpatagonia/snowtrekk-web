@@ -576,15 +576,24 @@
     "englishOnly": "Questa pagina è disponibile in inglese."
   },
   "transfer": {
-    "title": "Dall’aeroporto a {{place}}",
-    "subtitle": "Il percorso e i modi per farlo.",
+    "title": "Tra l’aeroporto e {{place}}",
     "from": "Da {{airport}} ({{code}})",
-    "route": "Vedi il percorso",
-    "routeLabel": "Vedi il percorso da {{airport}} a {{place}}, si apre in un’altra scheda",
-    "note": "Il percorso si apre in Google Maps, in auto e con i mezzi pubblici dove ci sono dati.",
-    "optionsTitle": "Transfer e autobus",
+    "note": "Il percorso si apre in Google Maps. Non tutti gli autobus e i treni vi compaiono.",
+    "optionsTitle": "Autobus, treni e transfer",
     "mailSubject": "Richiesta di transfer: {{place}}",
     "mailHello": "Buongiorno, vorrei informazioni sul transfer privato per {{place}}.",
-    "mailAirport": "Aeroporto:"
+    "mailAirport": "Aeroporto:",
+    "car": "In auto",
+    "transit": "In autobus o treno",
+    "carLabel": "In auto, {{from}} a {{to}}, si apre in un’altra scheda",
+    "transitLabel": "In autobus o treno, {{from}} a {{to}}, si apre in un’altra scheda",
+    "direction": "Direzione del viaggio",
+    "outbound": "Andata",
+    "return": "Ritorno",
+    "to": "Fino a {{airport}} ({{code}})"
+  },
+  "moving": {
+    "title": "Muoversi a {{place}}",
+    "checked": "Stagione {{season}}. Verificato il {{date}}."
   }
 }

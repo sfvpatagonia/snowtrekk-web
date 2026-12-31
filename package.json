@@ -9,7 +9,8 @@
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
     "check:guide": "node scripts/check-guide.mjs",
-    "check:i18n": "node scripts/check-i18n.mjs"
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "check:transport": "node scripts/check-transport.mjs"
   },
   "dependencies": {
     "@date-io/dayjs": "^3.2.0",

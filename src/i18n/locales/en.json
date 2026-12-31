@@ -644,15 +644,24 @@
     }
   },
   "transfer": {
-    "title": "From the airport to {{place}}",
-    "subtitle": "The route, and the ways to travel it.",
+    "title": "Between the airport and {{place}}",
     "from": "From {{airport}} ({{code}})",
-    "route": "See the route",
-    "routeLabel": "See the route from {{airport}} to {{place}}, opens in a new tab",
-    "note": "The route opens in Google Maps, by car and by public transport where data is available.",
-    "optionsTitle": "Transfers and buses",
+    "note": "The route opens in Google Maps. Not every bus and train is listed there.",
+    "optionsTitle": "Buses, trains and transfers",
     "mailSubject": "Transfer enquiry: {{place}}",
     "mailHello": "Hello, I would like to ask about the private transfer to {{place}}.",
-    "mailAirport": "Airport:"
+    "mailAirport": "Airport:",
+    "car": "By car",
+    "transit": "By bus or train",
+    "carLabel": "By car, {{from}} to {{to}}, opens in a new tab",
+    "transitLabel": "By bus or train, {{from}} to {{to}}, opens in a new tab",
+    "direction": "Direction of travel",
+    "outbound": "Arriving",
+    "return": "Leaving",
+    "to": "To {{airport}} ({{code}})"
+  },
+  "moving": {
+    "title": "Getting around {{place}}",
+    "checked": "Season {{season}}. Checked on {{date}}."
   }
 }
