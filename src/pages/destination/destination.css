@@ -500,3 +500,43 @@ a.st-row:hover > span { color: var(--link); text-decoration: underline; }
   .st-go { font-size: 16px; }
   .st-flights .st-note { font-size: 15px; }
 }
+
+/* lodging search (StayForm) */
+.st-stayform { margin-top: clamp(40px, 5vw, 72px); padding-block: clamp(28px, 4vw, 56px); background: var(--soft); }
+.st-dest .st-stayform h2 { font-size: 38px; }
+.st-fields { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 16px; align-items: end; margin-top: 26px; }
+.st-fields > div { min-width: 0; }
+.st-fields :is(label, .st-label) { display: block; margin-bottom: 8px; font-size: 16px; font-weight: 600; }
+.st-date, .st-people > div { display: flex; align-items: center; height: 56px; border: 2px solid var(--tx); border-radius: 6px; background: var(--bg); }
+.st-date { position: relative; }
+.st-date input { width: 100%; height: 100%; min-width: 0; padding: 0 16px; border: 0; background: transparent; color: var(--tx); font: inherit; color-scheme: light; }
+.st-dest[data-tema="noche"] .st-date input { color-scheme: dark; }
+.st-date span { position: absolute; inset: 0; display: flex; align-items: center; padding-inline: 16px; overflow: hidden; white-space: nowrap; pointer-events: none; }
+.st-written input { opacity: 0; }
+.st-written input:focus { opacity: 1; }
+.st-written input:focus + span { display: none; }
+.st-date:focus-within { outline: 3px solid var(--foc); outline-offset: 3px; }
+.st-date:has([aria-invalid="true"]) { border-color: var(--err); }
+.st-stayform { --err: #a3001b; }
+.st-dest[data-tema="noche"] .st-stayform { --err: #ffb4ab; }
+.st-people > div { padding-left: 16px; padding-right: 6px; }
+.st-people output { flex: 1; min-width: 0; white-space: nowrap; }
+.st-people button { width: 44px; height: 44px; font-size: 24px; font-weight: 700; color: var(--tx); cursor: pointer; }
+.st-people button:disabled { color: var(--tx2); opacity: 0.45; cursor: default; }
+.st-fields > .st-btn { height: 56px; padding-inline: 30px; font-size: 18px; white-space: nowrap; }
+.st-error { margin-top: 12px; font-size: 16px; font-weight: 600; color: var(--err); }
+.st-error:empty { margin: 0; }
+.st-stayform .st-note { margin-top: 18px; }
+
+@media (max-width: 1023px) {
+  .st-fields { grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+  .st-fields > :is(.st-people, .st-btn) { grid-column: span 2; }
+}
+@media (max-width: 720px) {
+  .st-dest .st-stayform h2 { font-size: 23px; }
+  .st-stayform .st-sub { margin-top: 4px; font-size: 15px; }
+  .st-stayform .st-note { font-size: 15px; }
+  .st-date input, .st-date span { padding-inline: 12px; }
+  /* a long written date (pt, fr, ja) takes two lines in half a phone screen */
+  .st-date span { padding-inline: 10px; font-size: 16px; line-height: 1.2; white-space: normal; }
+}

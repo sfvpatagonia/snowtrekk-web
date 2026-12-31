@@ -554,5 +554,21 @@
     "search": "Vedi i voli",
     "searchLabel": "Vedi i voli per {{airport}}, si apre in un’altra scheda",
     "note": "La ricerca si apre in Google Voli. Alcuni aeroporti hanno voli solo in stagione."
+  },
+  "stayForm": {
+    "subtitle": "Scegli le date e guarda cosa è libero a {{place}}, con i prezzi.",
+    "base": "La base è {{town}}.",
+    "arrival": "Arrivo",
+    "departure": "Partenza",
+    "people": "Persone",
+    "adults_one": "{{count}} adulto",
+    "adults_other": "{{count}} adulti",
+    "less": "Togli un adulto",
+    "more": "Aggiungi un adulto",
+    "submit": "Vedi i prezzi",
+    "newTab": "si apre in un’altra scheda",
+    "notice": "Si apre Booking.com o un altro sito di prenotazioni. Se prenoti, Snowtrekk riceve una commissione.",
+    "errorPast": "L’arrivo non può essere nel passato.",
+    "errorOrder": "La partenza deve essere dopo l’arrivo."
   }
 }

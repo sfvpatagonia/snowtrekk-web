@@ -467,5 +467,21 @@
     "search": "See flights",
     "searchLabel": "See flights to {{airport}}, opens in a new tab",
     "note": "The search opens in Google Flights. Some airports only have flights in season."
+  },
+  "stayForm": {
+    "subtitle": "Pick your dates and see what is free in {{place}}, with prices.",
+    "base": "The base town is {{town}}.",
+    "arrival": "Arrival",
+    "departure": "Departure",
+    "people": "Guests",
+    "adults_one": "{{count}} adult",
+    "adults_other": "{{count}} adults",
+    "less": "Remove one adult",
+    "more": "Add one adult",
+    "submit": "See prices",
+    "newTab": "opens in a new tab",
+    "notice": "Booking.com or another booking site opens. If you book, Snowtrekk receives a commission.",
+    "errorPast": "Arrival cannot be in the past.",
+    "errorOrder": "Departure has to be after arrival."
   }
 }

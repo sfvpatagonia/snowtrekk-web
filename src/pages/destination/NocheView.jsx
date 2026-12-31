@@ -26,6 +26,7 @@ export default function NocheView({
   sectionRef,
   before,
   stayCount,
+  hasStay,
   after,
   actions,
   caption,
@@ -83,7 +84,7 @@ export default function NocheView({
           ))}
           <div className={`st-w st-head${longName ? " st-long" : ""}${actions.length ? " st-acted" : ""}`} style={{ "--len": name?.length }}>
             <div>{heading}</div>
-            <HeadActions actions={actions} hasStay={Boolean(stayCount)}>
+            <HeadActions actions={actions} hasStay={hasStay}>
               {count > 0 && (
                 <a className="st-btn" href="#providers">
                   {t("destination.choose")}

@@ -554,5 +554,21 @@
     "search": "Flüge ansehen",
     "searchLabel": "Flüge nach {{airport}} ansehen, öffnet in einem neuen Tab",
     "note": "Die Suche öffnet sich in Google Flüge. Manche Flughäfen werden nur in der Saison angeflogen."
+  },
+  "stayForm": {
+    "subtitle": "Wähle deine Daten und sieh, was in {{place}} frei ist, mit Preisen.",
+    "base": "Ausgangsort ist {{town}}.",
+    "arrival": "Anreise",
+    "departure": "Abreise",
+    "people": "Personen",
+    "adults_one": "{{count}} Erwachsener",
+    "adults_other": "{{count}} Erwachsene",
+    "less": "Einen Erwachsenen entfernen",
+    "more": "Einen Erwachsenen hinzufügen",
+    "submit": "Preise ansehen",
+    "newTab": "öffnet in einem neuen Tab",
+    "notice": "Booking.com oder eine andere Buchungsseite öffnet sich. Wenn du buchst, erhält Snowtrekk eine Provision.",
+    "errorPast": "Die Anreise kann nicht in der Vergangenheit liegen.",
+    "errorOrder": "Die Abreise muss nach der Anreise liegen."
   }
 }

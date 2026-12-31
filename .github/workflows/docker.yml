@@ -44,6 +44,7 @@ jobs:
         run: |
           docker build \
           --build-arg VITE_API_URL=/api \
+          --build-arg VITE_STAY22_AID=snowtrekk \
           -t ghcr.io/sfvpatagonia/snowtrekk-web:latest .
 
       - name: Push image
