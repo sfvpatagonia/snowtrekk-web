@@ -547,5 +547,12 @@
     "versions": "Varianten der Route",
     "mapAlt": "Karte der Route: {{stops}}",
     "day": "Tag {{n}}"
+  },
+  "flights": {
+    "title": "Anreise mit dem Flugzeug",
+    "subtitle": "Flughäfen für die Anreise nach {{place}}.",
+    "search": "Flüge ansehen",
+    "searchLabel": "Flüge nach {{airport}} ansehen, öffnet in einem neuen Tab",
+    "note": "Die Suche öffnet sich in Google Flüge. Manche Flughäfen werden nur in der Saison angeflogen."
   }
 }

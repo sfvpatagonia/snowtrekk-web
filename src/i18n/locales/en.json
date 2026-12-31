@@ -460,5 +460,12 @@
     "versions": "Itinerary versions",
     "mapAlt": "Map of the route: {{stops}}",
     "day": "Day {{n}}"
+  },
+  "flights": {
+    "title": "Getting there by air",
+    "subtitle": "Airports for reaching {{place}}.",
+    "search": "See flights",
+    "searchLabel": "See flights to {{airport}}, opens in a new tab",
+    "note": "The search opens in Google Flights. Some airports only have flights in season."
   }
 }

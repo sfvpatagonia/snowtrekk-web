@@ -22,6 +22,8 @@ import { Evening, HeadActions, Stay } from "./destination/GuideSections";
 import GuideExtras from "./destination/GuideExtras";
 import { readGuide } from "./destination/guideData";
 import useText from "./destination/guideText";
+import Flights from "./destination/Flights";
+import useAirports from "./destination/useAirports";
 import { isPlaceholderService } from "./destination/isPlaceholderService";
 import { getDestinationById } from "@/services/destinations";
 
@@ -53,7 +55,8 @@ const DestinationGuide = () => {
   // on mobile what follows sits right under the photo: the video's room is kept from the first paint
   const reserve = mobile;
   const [video, dropVideo, listed] = useDestinationVideo(destination, reserve);
-  const waiting = loading || (reserve && listed === undefined);
+  const airports = useAirports(destination);
+  const waiting = loading || (reserve && listed === undefined) || airports === undefined;
 
   // ======================================================
   // Refs para secciones: usamos un object-ref estable
@@ -296,9 +299,10 @@ const DestinationGuide = () => {
   // the evening photo is shown once, in its own section
   const [cover, ...gallery] = (currentDestination?.Images ?? []).filter((img) => img.url !== evening?.photo);
   const blocks = extras.length > 0 && <GuideExtras extras={extras} businesses={clientLeads} />;
-  // lodging, plus the extras of a destination that puts them ahead of its businesses
+  // flights, lodging, plus the extras of a destination that puts them ahead of its businesses
   const beforeBusinesses = (
     <>
+      {airports.length > 0 && <Flights name={name} airports={airports} />}
       {stayData && <Stay name={name} stay={stayData} />}
       {extrasFirst && blocks}
     </>

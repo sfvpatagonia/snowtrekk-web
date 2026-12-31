@@ -104,8 +104,21 @@ for (const [id, guide] of Object.entries(destinations)) {
     if (!sections.some((s) => s.id === action.to)) errors.push(`${at}: action points to "${action.to}", which does not exist`);
 }
 
+// Airports by destination (src/flightAirports.json, or the file given as second argument).
+const airportsFile = readFileSync(process.argv[3] ?? new URL("../src/flightAirports.json", import.meta.url), "utf8");
+const flights = JSON.parse(airportsFile);
+for (const [code, names] of Object.entries(flights.airports))
+  for (const lang of SUPPORTED_LANGUAGES) if (!names[lang]?.trim?.()) errors.push(`airports.${code}: missing ${lang}`);
+for (const [id, codes] of Object.entries(flights.destinations)) {
+  if (codes.length < 1 || codes.length > 3 || new Set(codes).size !== codes.length) errors.push(`airports of ${id}: one to three, none repeated`);
+  for (const code of codes) if (!flights.airports[code]) errors.push(`airports of ${id}: unknown code "${code}"`);
+}
+// JSON.parse keeps only the last of two equal keys, so ids are compared as written
+const written = airportsFile.match(/"[0-9a-f-]{36}"(?=\s*:)/g) ?? [];
+if (written.length !== new Set(written).size) errors.push("airports: a destination id is repeated");
+
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
 }
-console.log(`guide ok: ${Object.keys(destinations).length} destinations`);
+console.log(`guide ok: ${Object.keys(destinations).length} destinations, ${Object.keys(flights.destinations).length} with airports`);
