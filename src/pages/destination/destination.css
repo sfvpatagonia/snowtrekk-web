@@ -540,3 +540,13 @@ a.st-row:hover > span { color: var(--link); text-decoration: underline; }
   /* a long written date (pt, fr, ja) takes two lines in half a phone screen */
   .st-date span { padding-inline: 10px; font-size: 16px; line-height: 1.2; white-space: normal; }
 }
+
+/* from the airport: the rows of the flights block, without the code column */
+.st-flights.st-transfer a { grid-template-columns: 1fr auto; }
+.st-transfer b { display: block; }
+.st-desc { display: block; margin-top: 3px; font-size: 17px; line-height: 1.4; color: var(--tx2); }
+.st-transfer h3 { margin-top: 40px; font-size: 25px; line-height: 1.2; }
+@media (max-width: 720px) {
+  .st-desc { font-size: 16px; }
+  .st-transfer h3 { margin-top: 30px; font-size: 20px; }
+}

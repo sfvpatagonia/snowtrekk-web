@@ -143,6 +143,22 @@ for (const [id, { lat, lng, country, baseTown }] of Object.entries(stayPlaces)) 
   if (baseTown !== undefined && !baseTown.trim?.()) errors.push(`stayPlaces ${id}: empty baseTown`);
 }
 
+// Curated transfers by destination (src/transferOptions.json, or the file given as fourth argument).
+const transfers = JSON.parse(readFileSync(process.argv[5] ?? new URL("../src/transferOptions.json", import.meta.url), "utf8"));
+for (const [id, { options, note }] of Object.entries(transfers)) {
+  const at = `transfers ${id}`;
+  if (!stayPlaces[id]) errors.push(`${at}: the destination has no point in stayPlaces`);
+  unique(options, `${at}.options`);
+  const texts = [["note", note], ...options.flatMap((o) => ["title", "text", "action"].map((key) => [`${o.id}.${key}`, o[key]]))];
+  for (const [path, value] of texts)
+    for (const lang of SUPPORTED_LANGUAGES) if (!value?.[lang]?.trim?.()) errors.push(`${at}.${path}: missing ${lang}`);
+  for (const option of options) {
+    if (!option.id) errors.push(`${at}: an option has no id`);
+    if (Boolean(option.email) === Boolean(option.url)) errors.push(`${at}.${option.id}: exactly one of email or url`);
+    else if (option.url && !option.url.startsWith("https://")) errors.push(`${at}.${option.id}: not https`);
+  }
+}
+
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);

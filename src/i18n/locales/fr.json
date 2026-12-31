@@ -574,5 +574,17 @@
   },
   "privacyNote": {
     "englishOnly": "Cette page est disponible en anglais."
+  },
+  "transfer": {
+    "title": "De l’aéroport à {{place}}",
+    "subtitle": "Le trajet et les moyens de le faire.",
+    "from": "Depuis {{airport}} ({{code}})",
+    "route": "Voir le trajet",
+    "routeLabel": "Voir le trajet de {{airport}} à {{place}}, s’ouvre dans un nouvel onglet",
+    "note": "Le trajet s’ouvre dans Google Maps, en voiture et en transports en commun lorsque les données existent.",
+    "optionsTitle": "Transferts et cars",
+    "mailSubject": "Demande de transfert : {{place}}",
+    "mailHello": "Bonjour, je souhaite me renseigner sur le transfert privé vers {{place}}.",
+    "mailAirport": "Aéroport :"
   }
 }

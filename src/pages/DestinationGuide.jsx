@@ -24,6 +24,8 @@ import { readGuide } from "./destination/guideData";
 import useText from "./destination/guideText";
 import Flights from "./destination/Flights";
 import useAirports from "./destination/useAirports";
+import Transfers from "./destination/Transfers";
+import useTransfer from "./destination/useTransfer";
 import StayForm from "./destination/StayForm";
 import useStayPlace from "./destination/useStayPlace";
 import { isPlaceholderService } from "./destination/isPlaceholderService";
@@ -59,7 +61,8 @@ const DestinationGuide = () => {
   const [video, dropVideo, listed] = useDestinationVideo(destination, reserve);
   const airports = useAirports(destination);
   const stayPlace = useStayPlace(destination);
-  const waiting = loading || (reserve && listed === undefined) || airports === undefined || stayPlace === undefined;
+  const transfer = useTransfer(destination);
+  const waiting = loading || (reserve && listed === undefined) || airports === undefined || stayPlace === undefined || transfer === undefined;
 
   // ======================================================
   // Refs para secciones: usamos un object-ref estable
@@ -305,10 +308,11 @@ const DestinationGuide = () => {
   const place = stayData ? null : stayPlace;
   const hasStay = Boolean(stayData || place);
   const blocks = extras.length > 0 && <GuideExtras extras={extras} businesses={clientLeads} />;
-  // flights, lodging, plus the extras of a destination that puts them ahead of its businesses
+  // flights, the way from the airport, lodging, plus the extras of a destination that puts them ahead of its businesses
   const beforeBusinesses = (
     <>
       {airports.length > 0 && <Flights name={name} airports={airports} />}
+      {airports.length > 0 && transfer && <Transfers name={name} airports={airports} {...transfer} />}
       {stayData && <Stay name={name} stay={stayData} />}
       {place && <StayForm key={destination} name={name} country={country} place={place} />}
       {extrasFirst && blocks}

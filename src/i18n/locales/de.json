@@ -574,5 +574,17 @@
   },
   "privacyNote": {
     "englishOnly": "Diese Seite ist auf Englisch verfügbar."
+  },
+  "transfer": {
+    "title": "Vom Flughafen nach {{place}}",
+    "subtitle": "Die Strecke und wie Sie sie zurücklegen können.",
+    "from": "Ab {{airport}} ({{code}})",
+    "route": "Strecke ansehen",
+    "routeLabel": "Strecke von {{airport}} nach {{place}} ansehen, öffnet in einem neuen Tab",
+    "note": "Die Strecke öffnet sich in Google Maps, mit dem Auto und, wo Daten vorliegen, mit öffentlichen Verkehrsmitteln.",
+    "optionsTitle": "Transfers und Busse",
+    "mailSubject": "Transferanfrage: {{place}}",
+    "mailHello": "Hallo, ich interessiere mich für den Privattransfer nach {{place}}.",
+    "mailAirport": "Flughafen:"
   }
 }
