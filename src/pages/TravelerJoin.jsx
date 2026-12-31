@@ -159,7 +159,7 @@ function TravelerJoin() {
                     ? t("auth.sending")
                     : t("auth.sendLink")}
               </button>
-              <Link to="/privacidad" className="text-sm underline self-center">
+              <Link to="/privacidad" className="text-sm underline! self-center">
                 {t("footer.privacy")}
               </Link>
             </form>

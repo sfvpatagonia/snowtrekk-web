@@ -31,7 +31,7 @@ export default function ConsentManager() {
       <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div className="text-sm md:text-base text-black">
           {t("cookies.message")}{" "}
-          <Link to="/privacidad" className="underline">
+          <Link to="/privacidad" className="underline!">
             {t("footer.privacy")}
           </Link>
         </div>

@@ -6,7 +6,7 @@ import Header from "../components/header/Header";
 
 // The ids are the addresses of the headings; the text lives in src/i18n/locales (es and en).
 const SECTIONS = ["who", "data", "basis", "cookies", "sharing", "retention", "rights", "businesses", "minors", "links", "changes"];
-const LINK = "underline text-main-800 dark:text-main-200";
+const LINK = "underline! text-main-800 dark:text-main-200";
 
 export default function PrivacyPolicyPage() {
   const { t, i18n } = useTranslation();
@@ -53,7 +53,7 @@ export default function PrivacyPolicyPage() {
                   </h2>
                   {p.map((text) => <p key={text}>{text}</p>)}
                   {li.length > 0 && (
-                    <ul className="list-disc ml-6 flex flex-col gap-1">
+                    <ul className="list-disc! ml-6 flex flex-col gap-1">
                       {li.map((text) => <li key={text}>{text}</li>)}
                     </ul>
                   )}
