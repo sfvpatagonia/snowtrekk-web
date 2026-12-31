@@ -34,7 +34,6 @@ const PENDING = new Set([
   "src/pages/CheckoutPage.jsx",
   "src/pages/CityGuide.jsx",
   "src/pages/CountryGuide.jsx",
-  "src/pages/PrivacyPolicyPage.jsx",
   "src/pages/RegionGuide.jsx",
   "src/pages/Short/Short.jsx",
   "src/pages/TermsAndConditionsPage.jsx",
@@ -175,7 +174,8 @@ const variables = (text) => [...String(text).matchAll(/{{\s*([\w.]+)/g)].map((m)
 
 // what each language must have for a key of es.json
 const required = (lang, key) => {
-  if (key.startsWith("demoLasLenas.")) return lang === "es" || lang === "en" ? [key] : [];
+  // the privacy text is written in es and en; the other languages fall back to English
+  if (key.startsWith("demoLasLenas.") || key.startsWith("privacy.")) return lang === "es" || lang === "en" ? [key] : [];
   if (lang === "en" && /^(activities|countries)\./.test(key)) return [];
   if (!PLURAL.test(key)) return [key];
   const base = key.replace(PLURAL, "");

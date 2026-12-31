@@ -6,7 +6,7 @@
     "resetYes": "Sí, borrar",
     "cancel": "Cancelar",
     "footer": "Propuesta de Snowtrekk para Las Leñas. No es un sitio oficial del centro.",
-    "counter": "El sitio cuenta las visitas, como en el resto de Snowtrekk. Lo que cargás en la demostración no se envía.",
+    "counter": "Si aceptás, el sitio cuenta visitas, como en el resto de Snowtrekk. Lo que cargues en la demo no se envía.",
     "crumb": "Destinos / Argentina / Mendoza",
     "register": "Registrarme",
     "photo": "Las Leñas nevado",
@@ -469,7 +469,8 @@
     "contactSuccess": "Gracias. Recibimos tu mensaje.",
     "copyright": "Copyright© 1999 - 2026 Snowtrekk",
     "admin": "Admin",
-    "business": "Negocios"
+    "business": "Negocios",
+    "cookies": "Cookies"
   },
   "suggestion": {
     "tab": "Estamos mejorando: dejanos una sugerencia",
@@ -481,14 +482,13 @@
     "thanks": "Gracias por ayudarnos a mejorar"
   },
   "cookies": {
-    "message": "Este sitio usa cookies para darte la mejor experiencia.",
+    "message": "Usamos lo necesario para que el sitio funcione. Si aceptás, además contamos tu visita para saber qué páginas se usan.",
     "config": "Configurar",
     "reject": "Rechazar",
-    "acceptAll": "Aceptar todo",
+    "accept": "Aceptar",
     "title": "Preferencias de cookies",
-    "analytics": "Analíticas",
-    "preferences": "Preferencias",
-    "marketing": "Marketing",
+    "necessary": "Necesarias",
+    "visits": "Conteo de visitas",
     "cancel": "Cancelar",
     "save": "Guardar"
   },
@@ -543,7 +543,8 @@
     "errKey": "No se pudo verificar la llave de seguridad",
     "errKeyCancel": "Se canceló o venció el tiempo. Probá de nuevo.",
     "notActivated": "¿Todavía no activaste tu cuenta?",
-    "registerBusiness": "Registrá tu negocio"
+    "registerBusiness": "Registrá tu negocio",
+    "joinAge": "Al crear la cuenta confirmás que tenés 18 años o más."
   },
   "reset": {
     "title": "Recuperar contraseña",
@@ -629,5 +630,179 @@
     "search": "Ver vuelos",
     "searchLabel": "Ver vuelos a {{airport}}, se abre en otra pestaña",
     "note": "La búsqueda se abre en Google Vuelos. Algunos aeropuertos tienen vuelos solo en temporada."
+  },
+  "stayForm": {
+    "subtitle": "Elegí las fechas y mirá qué hay libre en {{place}}, con precios.",
+    "base": "La base es {{town}}.",
+    "arrival": "Llegada",
+    "departure": "Salida",
+    "people": "Personas",
+    "adults_one": "{{count}} adulto",
+    "adults_other": "{{count}} adultos",
+    "less": "Quitar un adulto",
+    "more": "Agregar un adulto",
+    "submit": "Ver precios",
+    "newTab": "se abre en otra pestaña",
+    "notice": "Se abre Booking.com. Si reservás, Snowtrekk recibe una comisión.",
+    "errorPast": "La llegada no puede ser en el pasado.",
+    "errorOrder": "La salida tiene que ser después de la llegada."
+  },
+  "privacyNote": {
+    "englishOnly": "Esta página está en español."
+  },
+  "privacy": {
+    "title": "Política de privacidad",
+    "updated": "Última actualización: 31 de diciembre de 2026",
+    "intro": "Esta página describe lo que el sitio y la app de Snowtrekk hacen hoy con tus datos.",
+    "contents": "Contenido",
+    "linkTo": "Enlace a esta sección",
+    "who": {
+      "title": "Quién es responsable",
+      "p": [
+        "Responsable de los datos personales: Bigua Group L.L.C. Domicilio: 16192 Coastal Highway, Lewes, Delaware 19958, USA.",
+        "Contacto para todo lo relacionado con tus datos: info@snowtrekk.com."
+      ]
+    },
+    "data": {
+      "title": "Qué datos usamos y para qué",
+      "p": [
+        "Según lo que hagas en Snowtrekk:"
+      ],
+      "li": [
+        "Al visitar el sitio, solo si aceptás el conteo: un identificador aleatorio guardado en tu navegador, idioma, tipo de equipo, navegador, página de entrada, página de la que llegaste y etiquetas de campaña (UTM). Sirve para contar visitas.",
+        "Al crear una cuenta o completar tu perfil: email, nombre, apellido, país, teléfono, fecha de nacimiento, foto, contraseña cifrada y si querés recibir novedades. Sirve para darte acceso y atender tus pedidos.",
+        "Al iniciar sesión: la dirección IP, como registro de seguridad.",
+        "Al reservar o comprar: el pedido, los mensajes con la tienda y, de cada participante, nombre, apellido, edad, teléfono, email y, si lo cargás, número de pasaporte. No pedimos datos de tarjeta.",
+        "Al publicar preguntas o reseñas, o guardar favoritos: lo que escribís o elegís. Las preguntas y reseñas pueden mostrarse con tu nombre.",
+        "Al usar el chat: tu pregunta se envía a un proveedor de inteligencia artificial para responderla. No la guardamos en la base de datos; una pregunta que el filtro rechaza queda en parte en los registros del servidor. Guardamos el consumo con la IP transformada en un código.",
+        "Al usar el formulario de contacto: email, nombre y mensaje.",
+        "Al inscribir un comercio: nombre del comercio y del responsable, email, teléfono, web, redes, ciudad y logo.",
+        "Al usar Snowtrekk Track: el nombre que elegís, un identificador del equipo, posición, altura, velocidad, batería y recorridos GPS. Quien tenga el código del grupo puede ver las posiciones. Los archivos de recorridos y las imágenes que se suben se pueden abrir por quien tenga su dirección."
+      ]
+    },
+    "basis": {
+      "title": "Base legal (visitantes de la Unión Europea)",
+      "li": [
+        "Cuenta, reservas y compras: ejecución del servicio que pedís.",
+        "Novedades y ofertas: tu consentimiento, que podés retirar.",
+        "Seguridad y prevención de abusos: interés legítimo.",
+        "Conteo de visitas: tu consentimiento. Si no lo das, no se cuenta; podés cambiarlo cuando quieras desde «Cookies», al pie del sitio."
+      ]
+    },
+    "cookies": {
+      "title": "Cookies y almacenamiento en tu navegador",
+      "p": [
+        "Lo necesario para que el sitio funcione se usa siempre. El conteo de visitas empieza solo si lo aceptás; si lo rechazás o lo apagás después, borramos el identificador de tu navegador. Podés cambiar tu elección desde «Cookies», al pie del sitio. También podés borrar o bloquear cookies y datos desde tu navegador; sin las necesarias no vas a poder mantener la sesión.",
+        "Algunas páginas cargan letras desde Google Fonts, así que Google recibe tu dirección IP."
+      ],
+      "head": [
+        "Nombre",
+        "Para qué",
+        "Cuánto dura"
+      ],
+      "rows": [
+        [
+          "session_token (cookie)",
+          "Mantener tu sesión",
+          "180 días; 12 horas en cuentas de comercio y administración"
+        ],
+        [
+          "traveler_session (cookie)",
+          "Recordar tu equipo",
+          "180 días"
+        ],
+        [
+          "mfa_pending, webauthn_challenge (cookies)",
+          "Ingreso de administradores",
+          "5 minutos"
+        ],
+        [
+          "snowtrekk_cookie_consent (cookie)",
+          "Recordar tu elección en el aviso",
+          "1 año"
+        ],
+        [
+          "persist:root (almacenamiento local)",
+          "Datos de tu sesión, carrito y tema",
+          "Hasta que lo borres"
+        ],
+        [
+          "st_session_id (almacenamiento local)",
+          "Contar visitas, solo si aceptás",
+          "Hasta que lo borres"
+        ],
+        [
+          "snowtrekk_lang, st_seen_destinations, videoPlayed (almacenamiento local)",
+          "Idioma, destinos ya vistos y video ya reproducido",
+          "Hasta que lo borres"
+        ],
+        [
+          "st_tracked (almacenamiento de sesión)",
+          "No contar dos veces la visita, solo si aceptás",
+          "Hasta cerrar la pestaña"
+        ],
+        [
+          "st_opening_seen (almacenamiento de sesión)",
+          "No repetir la portada",
+          "Hasta cerrar la pestaña"
+        ]
+      ]
+    },
+    "sharing": {
+      "title": "Quién recibe los datos y en qué países",
+      "li": [
+        "Amazon Web Services: servidor en Brasil; base de datos y archivos en Estados Unidos.",
+        "Google: envío de correos del sitio y letras de Google Fonts.",
+        "Anthropic (empresa de Estados Unidos): las preguntas del chat, sin el nombre ni el email de tu cuenta.",
+        "La tienda a la que le reservás o comprás: los datos del pedido y de los participantes.",
+        "Sitios de reservas, WhatsApp o mapas: lo que se indica abajo o lo que envíes al tocar esos enlaces. Un video de otro sitio puede juntar datos según la política de ese sitio."
+      ],
+      "p": [
+        "Tus datos los recibimos directamente de vos y se guardan fuera de la Unión Europea. Los contratos de Amazon Web Services y de Anthropic incluyen las cláusulas contractuales tipo de la Comisión Europea. Los datos de una reserva se envían a la tienda, esté en el país que esté, porque sin ellos no puede atenderte."
+      ]
+    },
+    "retention": {
+      "title": "Cuánto tiempo",
+      "li": [
+        "Sesión: hasta 180 días. Enlace de ingreso por email: 24 horas.",
+        "Copias de seguridad de la base de datos: 7 días.",
+        "Cuenta, pedidos, registros de ingreso, mensajes, visitas y datos de Track: hoy el sistema no los borra solo y no hay un plazo fijo. Los conservamos mientras hagan falta para darte el servicio o para cumplir obligaciones legales. Podés pedir que los borremos escribiendo a info@snowtrekk.com.",
+        "Registros técnicos del servidor: hoy no tienen un plazo fijo definido.",
+        "Preguntas del chat: Anthropic informa que las borra dentro de los 30 días. Puede guardarlas más tiempo si la ley lo exige o si detecta un uso contrario a sus normas (hasta 2 años)."
+      ]
+    },
+    "rights": {
+      "title": "Tus derechos y cómo pedirlos",
+      "p": [
+        "Podés pedir acceso, corrección, actualización o borrado de tus datos, oponerte a su uso, retirar tu consentimiento y, si estás en la Unión Europea, pedir una copia para llevarla a otro servicio o limitar su uso. También podés reclamar ante la autoridad de protección de datos de tu país (en Argentina, la Agencia de Acceso a la Información Pública).",
+        "Escribí a info@snowtrekk.com desde el email de tu cuenta. El sitio no tiene todavía un botón para borrar la cuenta: se hace a pedido."
+      ]
+    },
+    "businesses": {
+      "title": "Datos de comercios",
+      "p": [
+        "Los datos de contacto de comercios que mostramos o usamos vienen de sus páginas y fichas públicas. Para corregirlos o sacarlos, escribí a info@snowtrekk.com con el nombre del comercio y el cambio que pedís."
+      ]
+    },
+    "minors": {
+      "title": "Menores",
+      "p": [
+        "El sitio no verifica la edad. Una reserva puede incluir participantes menores, con los datos que cargue quien reserva. Para tener una cuenta hay que ser mayor de 18 años. Si sos madre, padre o tutor y querés que borremos datos de un menor, escribinos."
+      ]
+    },
+    "links": {
+      "title": "Enlaces a sitios de reservas y comisiones",
+      "p": [
+        "Algunos enlaces a sitios de reservas le pagan una comisión a Snowtrekk. Cuando los abrís, ese sitio aplica su propia política y puede guardar sus propias cookies.",
+        "Snowtrekk envía el lugar, las fechas, la cantidad de adultos y el idioma, nunca tu nombre ni tu email. La dirección del enlace lleva además el identificador de Snowtrekk como afiliado y el destino desde el que saliste.",
+        "La búsqueda de vuelos abre Google Vuelos sin comisión, con el aeropuerto y el idioma. Algunos enlaces a otros sitios indican que la visita viene de Snowtrekk."
+      ]
+    },
+    "changes": {
+      "title": "Cambios",
+      "p": [
+        "Si cambia lo que hacemos con los datos, actualizamos esta página y su fecha."
+      ]
+    }
   }
 }

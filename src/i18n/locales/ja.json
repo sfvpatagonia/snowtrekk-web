@@ -219,7 +219,8 @@
     "contactSuccess": "ありがとうございます。メッセージを受け付けました。",
     "copyright": "Copyright© 1999 - 2026 Snowtrekk",
     "admin": "管理者",
-    "business": "事業者"
+    "business": "事業者",
+    "cookies": "Cookies"
   },
   "suggestion": {
     "tab": "改善中です。ご意見をお寄せください",
@@ -231,14 +232,13 @@
     "thanks": "ご協力ありがとうございます"
   },
   "cookies": {
-    "message": "このサイトでは、より快適にご利用いただくためにCookieを使用しています。",
+    "message": "サイトの動作に必要なものを使用します。「許可する」を選ぶと、どのページが使われているかを知るために、あなたの訪問もカウントします。",
     "config": "設定",
     "reject": "拒否する",
-    "acceptAll": "すべて許可",
+    "accept": "許可する",
     "title": "Cookieの設定",
-    "analytics": "分析",
-    "preferences": "各種設定",
-    "marketing": "マーケティング",
+    "necessary": "必須",
+    "visits": "訪問数のカウント",
     "cancel": "キャンセル",
     "save": "保存"
   },
@@ -293,7 +293,8 @@
     "errKey": "セキュリティキーを確認できませんでした",
     "errKeyCancel": "キャンセルまたはタイムアウトしました。もう一度お試しください。",
     "notActivated": "アカウントをまだ有効化していませんか？",
-    "registerBusiness": "事業を登録する"
+    "registerBusiness": "事業を登録する",
+    "joinAge": "アカウントを作成することで、18歳以上であることを確認したものとします。"
   },
   "reset": {
     "title": "パスワードの再設定",
@@ -544,5 +545,23 @@
     "search": "フライトを見る",
     "searchLabel": "{{airport}}行きのフライトを見る（新しいタブで開きます）",
     "note": "検索はGoogle フライトで開きます。一部の空港はシーズン中のみ運航しています。"
+  },
+  "stayForm": {
+    "subtitle": "日付を選んで、{{place}}の空室と料金をチェック。",
+    "base": "拠点の町は{{town}}です。",
+    "arrival": "到着日",
+    "departure": "出発日",
+    "people": "人数",
+    "adults_other": "大人{{count}}名",
+    "less": "大人を1名減らす",
+    "more": "大人を1名増やす",
+    "submit": "料金を見る",
+    "newTab": "新しいタブで開きます",
+    "notice": "Booking.comが開きます。予約すると、Snowtrekkが手数料を受け取ります。",
+    "errorPast": "到着日に過去の日付は指定できません。",
+    "errorOrder": "出発日は到着日より後にしてください。"
+  },
+  "privacyNote": {
+    "englishOnly": "このページは英語で表示されています。"
   }
 }

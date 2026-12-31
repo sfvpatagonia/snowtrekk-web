@@ -117,8 +117,34 @@ for (const [id, codes] of Object.entries(flights.destinations)) {
 const written = airportsFile.match(/"[0-9a-f-]{36}"(?=\s*:)/g) ?? [];
 if (written.length !== new Set(written).size) errors.push("airports: a destination id is repeated");
 
+// Places with the lodging search (src/stayPlaces.json, or the file given as third argument).
+const stayFile = readFileSync(process.argv[4] ?? new URL("../src/stayPlaces.json", import.meta.url), "utf8");
+const stayPlaces = JSON.parse(stayFile);
+// rough box of each country: south, north, west, east
+const BOXES = {
+  Andorra: [42.4, 42.7, 1.4, 1.8],
+  Argentina: [-55.2, -21.7, -73.6, -53.6],
+  Austria: [46.3, 49.1, 9.5, 17.2],
+  Canada: [41.6, 83.2, -141.1, -52.6],
+  Chile: [-56.0, -17.4, -75.8, -66.4],
+  France: [41.3, 51.2, -5.2, 9.6],
+  Italy: [35.4, 47.1, 6.6, 18.6],
+  Spain: [35.9, 43.9, -9.4, 4.4],
+  Switzerland: [45.8, 47.9, 5.9, 10.5],
+  "United States": [18.9, 71.5, -180, -66.9],
+};
+const stayIds = stayFile.match(/"[0-9a-f-]{36}"(?=\s*:)/g) ?? [];
+if (stayIds.length !== new Set(stayIds).size) errors.push("stayPlaces: a destination id is repeated");
+for (const [id, { lat, lng, country, baseTown }] of Object.entries(stayPlaces)) {
+  const box = BOXES[country];
+  if (!box) errors.push(`stayPlaces ${id}: unknown country "${country}"`);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) errors.push(`stayPlaces ${id}: lat and lng are required`);
+  else if (box && (lat < box[0] || lat > box[1] || lng < box[2] || lng > box[3])) errors.push(`stayPlaces ${id}: ${lat}, ${lng} is outside ${country}`);
+  if (baseTown !== undefined && !baseTown.trim?.()) errors.push(`stayPlaces ${id}: empty baseTown`);
+}
+
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
 }
-console.log(`guide ok: ${Object.keys(destinations).length} destinations, ${Object.keys(flights.destinations).length} with airports`);
+console.log(`guide ok: ${Object.keys(destinations).length} destinations, ${Object.keys(flights.destinations).length} with airports, ${Object.keys(stayPlaces).length} with lodging search`);

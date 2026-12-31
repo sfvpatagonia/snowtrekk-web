@@ -5,13 +5,15 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import Suggestion from "./components/Suggestion";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { openPreferences } from "@/redux/cookieSlice";
 import newSuggestion from "@/services/newSuggestion";
 
 const CONTACT_EMAIL = "info@snowtrekk.com";
 
 const Footer = () => {
   const { t } = useTranslation();
+  const dispatch = useDispatch();
   const user = useSelector((state) => state.user);
   const [contactOpen, setContactOpen] = useState(false);
   const [contactForm, setContactForm] = useState({ name: "", email: "", message: "" });
@@ -84,10 +86,19 @@ const Footer = () => {
           <li>
             <Link
               className="text-main-1000 hover:text-green-700 duration-300 ease-in border-b border-transparent hover:border-green-700"
-              to={"/legal/privacy-policy"}
+              to={"/privacidad"}
             >
               {t("footer.privacy")}
             </Link>
+          </li>
+          <li>
+            <button
+              className="text-main-1000 hover:text-green-700 duration-300 ease-in border-b border-transparent hover:border-green-700 bg-transparent p-0 text-left cursor-pointer"
+              type="button"
+              onClick={() => dispatch(openPreferences())}
+            >
+              {t("footer.cookies")}
+            </button>
           </li>
           <li>
             <Link

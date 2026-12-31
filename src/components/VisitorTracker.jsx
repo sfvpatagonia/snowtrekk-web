@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useSelector } from "react-redux";
 
 const SESSION_KEY = "st_tracked";
 const apiUrl = import.meta.env.VITE_API_URL;
@@ -9,17 +10,21 @@ function getDeviceType(ua) {
   return "desktop";
 }
 
-function getUtmParams() {
-  const p = new URLSearchParams(window.location.search);
-  return {
-    utmSource: p.get("utm_source") || undefined,
-    utmMedium: p.get("utm_medium") || undefined,
-    utmCampaign: p.get("utm_campaign") || undefined,
-  };
-}
+// The first load, kept in memory only: a visit accepted later is recorded with its real entry.
+const params = new URLSearchParams(window.location.search);
+const entry = {
+  landingPage: window.location.pathname,
+  referrer: document.referrer || undefined,
+  utmSource: params.get("utm_source") || undefined,
+  utmMedium: params.get("utm_medium") || undefined,
+  utmCampaign: params.get("utm_campaign") || undefined,
+};
 
 export default function VisitorTracker({ country, language }) {
+  const accepted = useSelector((state) => state.cookies.consent?.analytics === true);
+
   useEffect(() => {
+    if (!accepted) return;
     // Storage can be blocked: skip the visit instead of crashing the app.
     try {
     if (sessionStorage.getItem(SESSION_KEY)) return;
@@ -34,10 +39,8 @@ export default function VisitorTracker({ country, language }) {
       sessionId,
       country: country || undefined,
       language: language || navigator.language?.split("-")[0] || undefined,
-      referrer: document.referrer || undefined,
-      landingPage: window.location.pathname,
       deviceType: getDeviceType(navigator.userAgent),
-      ...getUtmParams(),
+      ...entry,
     };
 
     fetch(`${apiUrl}/visitor/session`, {
@@ -45,12 +48,15 @@ export default function VisitorTracker({ country, language }) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     })
-      .then(() => sessionStorage.setItem(SESSION_KEY, "1"))
+      .then(() => {
+        // turned off while the request was on its way: leave nothing behind
+        if (localStorage.getItem("st_session_id") === sessionId) sessionStorage.setItem(SESSION_KEY, "1");
+      })
       .catch(() => {});
     } catch {
       /* blocked storage */
     }
-  }, [country, language]);
+  }, [accepted, country, language]);
 
   return null;
 }

@@ -229,7 +229,8 @@
     "contactSuccess": "Obrigado. Recebemos sua mensagem.",
     "copyright": "Copyright© 1999 - 2026 Snowtrekk",
     "admin": "Admin",
-    "business": "Empresas"
+    "business": "Empresas",
+    "cookies": "Cookies"
   },
   "suggestion": {
     "tab": "Estamos melhorando: deixe uma sugestão",
@@ -241,14 +242,13 @@
     "thanks": "Obrigado por nos ajudar a melhorar"
   },
   "cookies": {
-    "message": "Este site usa cookies para oferecer a melhor experiência.",
+    "message": "Usamos o necessário para o site funcionar. Se você aceitar, também contamos sua visita para saber quais páginas são usadas.",
     "config": "Configurar",
     "reject": "Recusar",
-    "acceptAll": "Aceitar tudo",
+    "accept": "Aceitar",
     "title": "Preferências de cookies",
-    "analytics": "Análise",
-    "preferences": "Preferências",
-    "marketing": "Marketing",
+    "necessary": "Necessários",
+    "visits": "Contagem de visitas",
     "cancel": "Cancelar",
     "save": "Salvar"
   },
@@ -303,7 +303,8 @@
     "errKey": "Falha na verificação da chave de segurança",
     "errKeyCancel": "Cancelado ou tempo esgotado. Tente novamente.",
     "notActivated": "Ainda não ativou sua conta?",
-    "registerBusiness": "Cadastre sua empresa"
+    "registerBusiness": "Cadastre sua empresa",
+    "joinAge": "Ao criar a conta, você confirma que tem 18 anos ou mais."
   },
   "reset": {
     "title": "Recuperar senha",
@@ -554,5 +555,24 @@
     "search": "Ver voos",
     "searchLabel": "Ver voos para {{airport}}, abre em outra aba",
     "note": "A busca abre no Google Voos. Alguns aeroportos só têm voos na temporada."
+  },
+  "stayForm": {
+    "subtitle": "Escolha as datas e veja o que está livre em {{place}}, com preços.",
+    "base": "A base é {{town}}.",
+    "arrival": "Chegada",
+    "departure": "Saída",
+    "people": "Pessoas",
+    "adults_one": "{{count}} adulto",
+    "adults_other": "{{count}} adultos",
+    "less": "Remover um adulto",
+    "more": "Adicionar um adulto",
+    "submit": "Ver preços",
+    "newTab": "abre em outra aba",
+    "notice": "Abre o Booking.com. Se você reservar, a Snowtrekk recebe uma comissão.",
+    "errorPast": "A chegada não pode ser no passado.",
+    "errorOrder": "A saída precisa ser depois da chegada."
+  },
+  "privacyNote": {
+    "englishOnly": "Esta página está disponível em inglês."
   }
 }

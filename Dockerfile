@@ -12,6 +12,10 @@ ARG VITE_API_URL=/api
 
 ENV VITE_API_URL=$VITE_API_URL
 
+# Stay22 affiliate id: public. Empty hides the lodging search form.
+ARG VITE_STAY22_AID
+ENV VITE_STAY22_AID=$VITE_STAY22_AID
+
 RUN npm run build
 
 RUN npm install -g serve@14.2.8

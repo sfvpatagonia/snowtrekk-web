@@ -24,6 +24,8 @@ import { readGuide } from "./destination/guideData";
 import useText from "./destination/guideText";
 import Flights from "./destination/Flights";
 import useAirports from "./destination/useAirports";
+import StayForm from "./destination/StayForm";
+import useStayPlace from "./destination/useStayPlace";
 import { isPlaceholderService } from "./destination/isPlaceholderService";
 import { getDestinationById } from "@/services/destinations";
 
@@ -56,7 +58,8 @@ const DestinationGuide = () => {
   const reserve = mobile;
   const [video, dropVideo, listed] = useDestinationVideo(destination, reserve);
   const airports = useAirports(destination);
-  const waiting = loading || (reserve && listed === undefined) || airports === undefined;
+  const stayPlace = useStayPlace(destination);
+  const waiting = loading || (reserve && listed === undefined) || airports === undefined || stayPlace === undefined;
 
   // ======================================================
   // Refs para secciones: usamos un object-ref estable
@@ -298,12 +301,16 @@ const DestinationGuide = () => {
   const { stay: stayData, evening, extras, actions, extrasFirst, caption, coverPosition, descriptionEs } = readGuide(destination);
   // the evening photo is shown once, in its own section
   const [cover, ...gallery] = (currentDestination?.Images ?? []).filter((img) => img.url !== evening?.photo);
+  // the search form stands in for a lodging list the destination does not have
+  const place = stayData ? null : stayPlace;
+  const hasStay = Boolean(stayData || place);
   const blocks = extras.length > 0 && <GuideExtras extras={extras} businesses={clientLeads} />;
   // flights, lodging, plus the extras of a destination that puts them ahead of its businesses
   const beforeBusinesses = (
     <>
       {airports.length > 0 && <Flights name={name} airports={airports} />}
       {stayData && <Stay name={name} stay={stayData} />}
+      {place && <StayForm key={destination} name={name} country={country} place={place} />}
       {extrasFirst && blocks}
     </>
   );
@@ -362,7 +369,7 @@ const DestinationGuide = () => {
       first={!mobile && lead}
       firstLang={descriptionLang}
       actions={actions}
-      hasStay={Boolean(stayData)}
+      hasStay={hasStay}
     >
       {count > 0 && (
         <a className="st-btn" href="#providers">
@@ -513,6 +520,7 @@ const DestinationGuide = () => {
             sectionRef={setSectionRef("providers")}
             before={beforeBusinesses}
             stayCount={stayData?.count}
+            hasStay={hasStay}
             after={afterBusinesses}
             actions={actions}
             caption={text(caption)}
@@ -544,7 +552,7 @@ const DestinationGuide = () => {
                         </p>
                       )}
                     </div>
-                    <HeadActions actions={actions} hasStay={Boolean(stayData)}>
+                    <HeadActions actions={actions} hasStay={hasStay}>
                       {count > 0 && (
                         <a className="st-btn" href="#providers">
                           {t("destination.seeBusinesses", { count })}

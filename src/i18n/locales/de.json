@@ -229,7 +229,8 @@
     "contactSuccess": "Vielen Dank. Wir haben Ihre Nachricht erhalten.",
     "copyright": "Copyright© 1999 - 2026 Snowtrekk",
     "admin": "Admin",
-    "business": "Anbieter"
+    "business": "Anbieter",
+    "cookies": "Cookies"
   },
   "suggestion": {
     "tab": "Wir verbessern uns: Schicken Sie uns einen Vorschlag",
@@ -241,14 +242,13 @@
     "thanks": "Danke, dass Sie uns helfen, besser zu werden"
   },
   "cookies": {
-    "message": "Diese Website verwendet Cookies, um Ihnen das beste Erlebnis zu bieten.",
+    "message": "Wir verwenden, was für den Betrieb der Website nötig ist. Wenn du akzeptierst, zählen wir außerdem deinen Besuch, um zu wissen, welche Seiten genutzt werden.",
     "config": "Einstellungen",
     "reject": "Ablehnen",
-    "acceptAll": "Alle akzeptieren",
+    "accept": "Akzeptieren",
     "title": "Cookie-Einstellungen",
-    "analytics": "Analyse",
-    "preferences": "Präferenzen",
-    "marketing": "Marketing",
+    "necessary": "Notwendig",
+    "visits": "Besuchszählung",
     "cancel": "Abbrechen",
     "save": "Speichern"
   },
@@ -303,7 +303,8 @@
     "errKey": "Überprüfung des Sicherheitsschlüssels fehlgeschlagen",
     "errKeyCancel": "Abgebrochen oder Zeit abgelaufen. Bitte versuchen Sie es erneut.",
     "notActivated": "Konto noch nicht aktiviert?",
-    "registerBusiness": "Betrieb registrieren"
+    "registerBusiness": "Betrieb registrieren",
+    "joinAge": "Mit dem Erstellen des Kontos bestätigst du, dass du mindestens 18 Jahre alt bist."
   },
   "reset": {
     "title": "Passwort zurücksetzen",
@@ -554,5 +555,24 @@
     "search": "Flüge ansehen",
     "searchLabel": "Flüge nach {{airport}} ansehen, öffnet in einem neuen Tab",
     "note": "Die Suche öffnet sich in Google Flüge. Manche Flughäfen werden nur in der Saison angeflogen."
+  },
+  "stayForm": {
+    "subtitle": "Wähle deine Daten und sieh, was in {{place}} frei ist, mit Preisen.",
+    "base": "Ausgangsort ist {{town}}.",
+    "arrival": "Anreise",
+    "departure": "Abreise",
+    "people": "Personen",
+    "adults_one": "{{count}} Erwachsener",
+    "adults_other": "{{count}} Erwachsene",
+    "less": "Einen Erwachsenen entfernen",
+    "more": "Einen Erwachsenen hinzufügen",
+    "submit": "Preise ansehen",
+    "newTab": "öffnet in einem neuen Tab",
+    "notice": "Booking.com öffnet sich. Wenn du buchst, erhält Snowtrekk eine Provision.",
+    "errorPast": "Die Anreise kann nicht in der Vergangenheit liegen.",
+    "errorOrder": "Die Abreise muss nach der Anreise liegen."
+  },
+  "privacyNote": {
+    "englishOnly": "Diese Seite ist auf Englisch verfügbar."
   }
 }

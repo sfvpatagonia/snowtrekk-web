@@ -40,6 +40,6 @@
   outline: 1px solid var(--color-800);
 }
 
-/* cookie banner: white text at AA contrast (4.5:1), also on hover */
-.cookie-banner .button:not(:disabled) { background-color: #b5027a; }
-.cookie-banner .button:not(:disabled):hover { background-color: #006b2c; outline-color: #006b2c; }
+/* cookie notice and its settings window: white text at AA contrast (4.5:1), also on hover */
+:is(.cookie-banner, .cookie-modal) .button:not(:disabled) { background-color: #b5027a; }
+:is(.cookie-banner, .cookie-modal) .button:not(:disabled):hover { background-color: #006b2c; outline-color: #006b2c; }
