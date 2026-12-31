@@ -141,13 +141,13 @@
           "ja": "ジュネーブ：直通バス"
         },
         "text": {
-          "es": "FlixBus, Swiss Tours y AlpyTransfers. Paran en el aeropuerto.",
-          "en": "FlixBus, Swiss Tours and AlpyTransfers. They stop at the airport.",
-          "pt": "FlixBus, Swiss Tours e AlpyTransfers. Param no aeroporto.",
-          "fr": "FlixBus, Swiss Tours et AlpyTransfers. Arrêt à l’aéroport.",
-          "de": "FlixBus, Swiss Tours und AlpyTransfers. Halt am Flughafen.",
-          "it": "FlixBus, Swiss Tours e AlpyTransfers. Fermano in aeroporto.",
-          "ja": "FlixBus、Swiss Tours、AlpyTransfers。空港に停車。"
+          "es": "Swiss Tours, AlpyTransfers y otras empresas. Paran en el aeropuerto.",
+          "en": "Swiss Tours, AlpyTransfers and other companies. They stop at the airport.",
+          "pt": "Swiss Tours, AlpyTransfers e outras empresas. Param no aeroporto.",
+          "fr": "Swiss Tours, AlpyTransfers et d’autres compagnies. Arrêt à l’aéroport.",
+          "de": "Swiss Tours, AlpyTransfers und weitere Anbieter. Halt am Flughafen.",
+          "it": "Swiss Tours, AlpyTransfers e altre compagnie. Fermano in aeroporto.",
+          "ja": "Swiss Tours、AlpyTransfersなど。空港に停車。"
         },
         "action": {
           "es": "Comparar horarios",
@@ -161,8 +161,7 @@
         "url": "https://www.chamonix.net/english/airport-transfers/geneva-airport-to-chamonix",
         "source": [
           "https://www.chamonix.net/english/airport-transfers/geneva-airport-to-chamonix",
-          "https://en.chamonix.com/plan-my-stay/usual-information-services/how-to-get-here",
-          "https://www.flixbus.com/bus/chamonix-mont-blanc"
+          "https://en.chamonix.com/plan-my-stay/usual-information-services/how-to-get-here"
         ],
         "checkedOn": "2026-12-31",
         "directions": [
@@ -290,24 +289,24 @@
         ]
       },
       {
-        "id": "micro-lyon",
+        "id": "flixbus",
         "title": {
-          "es": "Lyon en micro",
-          "en": "Lyon by bus",
-          "pt": "Lyon de ônibus",
-          "fr": "Lyon en car",
-          "de": "Lyon mit dem Bus",
-          "it": "Lione in autobus",
-          "ja": "リヨン：バス"
+          "es": "Ginebra y Lyon con FlixBus",
+          "en": "Geneva and Lyon with FlixBus",
+          "pt": "Genebra e Lyon com a FlixBus",
+          "fr": "Genève et Lyon avec FlixBus",
+          "de": "Genf und Lyon mit FlixBus",
+          "it": "Ginevra e Lione con FlixBus",
+          "ja": "ジュネーブ・リヨン：FlixBus"
         },
         "text": {
-          "es": "FlixBus. Para en el aeropuerto.",
-          "en": "FlixBus. It stops at the airport.",
-          "pt": "FlixBus. Para no aeroporto.",
-          "fr": "FlixBus. Arrêt à l’aéroport.",
-          "de": "FlixBus. Halt am Flughafen.",
-          "it": "FlixBus. Ferma in aeroporto.",
-          "ja": "FlixBus。空港に停車。"
+          "es": "Micro. Para en los dos aeropuertos.",
+          "en": "Bus. It stops at both airports.",
+          "pt": "Ônibus. Para nos dois aeroportos.",
+          "fr": "Car. Arrêt aux deux aéroports.",
+          "de": "Bus. Halt an beiden Flughäfen.",
+          "it": "Autobus. Ferma in entrambi gli aeroporti.",
+          "ja": "バス。両空港に停車。"
         },
         "action": {
           "es": "Ver pasajes",
@@ -364,9 +363,10 @@
             "it": "Vedi gli orari",
             "ja": "時刻を見る"
           },
-          "url": "https://en.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2026-2027.pdf",
+          "url": "https://en.chamonix.com/usual-information-services/transports/public-transports",
           "source": [
             "https://en.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2026-2027.pdf",
+            "https://en.chamonix.com/usual-information-services/transports/public-transports",
             "https://www.chamonix.com/sites/default/files/media/brochures/CHX%20OT%20Hiver%20FR-EN%20Oct2026Web_0.pdf",
             "https://www.chamonix.net/english/airport-transfers/geneva-airport-to-chamonix"
           ],
@@ -437,9 +437,10 @@
             "it": "Vedi gli orari",
             "ja": "時刻を見る"
           },
-          "url": "https://en.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2026-2027.pdf",
+          "url": "https://en.chamonix.com/usual-information-services/transports/public-transports",
           "source": [
-            "https://en.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2026-2027.pdf"
+            "https://en.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2026-2027.pdf",
+            "https://en.chamonix.com/usual-information-services/transports/public-transports"
           ],
           "checkedOn": "2026-12-31"
         }
@@ -496,9 +497,10 @@
             "it": "Vedi gli orari",
             "ja": "時刻を見る"
           },
-          "url": "https://en.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2026-2027.pdf",
+          "url": "https://en.chamonix.com/usual-information-services/transports/public-transports",
           "source": [
             "https://en.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2026-2027.pdf",
+            "https://en.chamonix.com/usual-information-services/transports/public-transports",
             "https://www.chamonix.com/sites/default/files/media/brochures/CHX%20OT%20Hiver%20FR-EN%20Oct2026Web_0.pdf",
             "https://www.chamonix.net/english/airport-transfers/geneva-airport-to-chamonix"
           ],
@@ -569,9 +571,10 @@
             "it": "Vedi gli orari",
             "ja": "時刻を見る"
           },
-          "url": "https://en.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2026-2027.pdf",
+          "url": "https://en.chamonix.com/usual-information-services/transports/public-transports",
           "source": [
-            "https://en.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2026-2027.pdf"
+            "https://en.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2026-2027.pdf",
+            "https://en.chamonix.com/usual-information-services/transports/public-transports"
           ],
           "checkedOn": "2026-12-31"
         }

@@ -1,7 +1,6 @@
 // Checks src/guiaDestino.json (or the file given as argument): npm run check:guide
 import { existsSync, readFileSync } from "node:fs";
 import { SUPPORTED_LANGUAGES } from "../src/i18n/languages.js";
-import { fetchGuide, matches } from "./match-destination.mjs";
 
 const file = process.argv[2] ?? new URL("../src/guiaDestino.json", import.meta.url);
 const { destinations } = JSON.parse(readFileSync(file, "utf8"));
@@ -145,19 +144,17 @@ for (const [id, { lat, lng, country, baseTown }] of Object.entries(stayPlaces)) 
 }
 
 // Curated transport by destination (src/transferOptions.json, or the file given as fourth argument).
-// Country, area and name must give exactly one destination of the live guide: this part needs network.
+// Offline: whether each place is one destination of the live guide is checked by check:transport.
 const transfers = JSON.parse(readFileSync(process.argv[5] ?? new URL("../src/transferOptions.json", import.meta.url), "utf8"));
-const guide = await fetchGuide().catch((error) => {
-  errors.push(`transfers: the guide API did not answer (${error.message})`);
-});
+const places = new Set();
 const today = new Date().toLocaleDateString("en-CA");
 for (const [id, entry] of Object.entries(transfers)) {
   const at = `transfers ${entry.name}`;
   const { options = [], note, moving } = entry;
-  if (guide) {
-    const found = matches(guide, entry);
-    if (found.length !== 1 || found[0].id !== id) errors.push(`${at}: ${found.length} destinations match ${entry.country}, ${entry.area}, ${entry.name}`);
-  }
+  const place = `${entry.country}, ${entry.area}, ${entry.name}`;
+  if (!entry.country || !entry.area || !entry.name) errors.push(`${at}: country, area and name are required`);
+  if (places.has(place)) errors.push(`${at}: ${place} is repeated`);
+  places.add(place);
   const items = [...options, ...(moving?.items ?? [])];
   unique(options, `${at}.options`);
   unique(moving?.items ?? [], `${at}.moving.items`);
