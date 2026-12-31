@@ -6,7 +6,7 @@
     "resetYes": "Yes, delete",
     "cancel": "Cancel",
     "footer": "A proposal by Snowtrekk for Las Leñas. Not an official site of the resort.",
-    "counter": "The site counts visits, as on the rest of Snowtrekk. What you enter in the demo is not sent.",
+    "counter": "If you accept, the site counts visits, as on the rest of Snowtrekk. What you enter in the demo is not sent.",
     "crumb": "Destinations / Argentina / Mendoza",
     "register": "Sign up",
     "photo": "Las Leñas covered in snow",
@@ -307,7 +307,8 @@
     "contactSuccess": "Thank you. We received your message.",
     "copyright": "Copyright© 1999 - 2026 Snowtrekk",
     "admin": "Admin",
-    "business": "Business"
+    "business": "Business",
+    "cookies": "Cookies"
   },
   "suggestion": {
     "tab": "We are working to improve, leave us a suggestion",
@@ -319,14 +320,13 @@
     "thanks": "Thank you to help us improve"
   },
   "cookies": {
-    "message": "This website uses cookies to ensure you get the best experience on our site.",
-    "config": "Config",
+    "message": "We use what the site needs to work. If you accept, we also count your visit to know which pages are used.",
+    "config": "Settings",
     "reject": "Reject",
-    "acceptAll": "Accept all",
-    "title": "Cookie Preferences",
-    "analytics": "Analytics",
-    "preferences": "Preferences",
-    "marketing": "Marketing",
+    "accept": "Accept",
+    "title": "Cookie preferences",
+    "necessary": "Necessary",
+    "visits": "Visit counting",
     "cancel": "Cancel",
     "save": "Save"
   },

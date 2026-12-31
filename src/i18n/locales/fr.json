@@ -229,7 +229,8 @@
     "contactSuccess": "Merci. Nous avons bien reçu votre message.",
     "copyright": "Copyright© 1999 - 2026 Snowtrekk",
     "admin": "Admin",
-    "business": "Professionnels"
+    "business": "Professionnels",
+    "cookies": "Cookies"
   },
   "suggestion": {
     "tab": "Nous nous améliorons : laissez-nous une suggestion",
@@ -241,14 +242,13 @@
     "thanks": "Merci de nous aider à nous améliorer"
   },
   "cookies": {
-    "message": "Ce site utilise des cookies pour vous offrir la meilleure expérience.",
+    "message": "Nous utilisons ce qui est nécessaire au fonctionnement du site. Si vous acceptez, nous comptons aussi votre visite pour savoir quelles pages sont utilisées.",
     "config": "Paramétrer",
     "reject": "Refuser",
-    "acceptAll": "Tout accepter",
+    "accept": "Accepter",
     "title": "Préférences de cookies",
-    "analytics": "Mesure d’audience",
-    "preferences": "Préférences",
-    "marketing": "Marketing",
+    "necessary": "Nécessaires",
+    "visits": "Comptage des visites",
     "cancel": "Annuler",
     "save": "Enregistrer"
   },

@@ -219,7 +219,8 @@
     "contactSuccess": "ありがとうございます。メッセージを受け付けました。",
     "copyright": "Copyright© 1999 - 2026 Snowtrekk",
     "admin": "管理者",
-    "business": "事業者"
+    "business": "事業者",
+    "cookies": "Cookies"
   },
   "suggestion": {
     "tab": "改善中です。ご意見をお寄せください",
@@ -231,14 +232,13 @@
     "thanks": "ご協力ありがとうございます"
   },
   "cookies": {
-    "message": "このサイトでは、より快適にご利用いただくためにCookieを使用しています。",
+    "message": "サイトの動作に必要なものを使用します。「許可する」を選ぶと、どのページが使われているかを知るために、あなたの訪問もカウントします。",
     "config": "設定",
     "reject": "拒否する",
-    "acceptAll": "すべて許可",
+    "accept": "許可する",
     "title": "Cookieの設定",
-    "analytics": "分析",
-    "preferences": "各種設定",
-    "marketing": "マーケティング",
+    "necessary": "必須",
+    "visits": "訪問数のカウント",
     "cancel": "キャンセル",
     "save": "保存"
   },

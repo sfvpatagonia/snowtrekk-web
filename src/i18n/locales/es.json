@@ -6,7 +6,7 @@
     "resetYes": "Sí, borrar",
     "cancel": "Cancelar",
     "footer": "Propuesta de Snowtrekk para Las Leñas. No es un sitio oficial del centro.",
-    "counter": "El sitio cuenta las visitas, como en el resto de Snowtrekk. Lo que cargás en la demostración no se envía.",
+    "counter": "Si aceptás, el sitio cuenta visitas, como en el resto de Snowtrekk. Lo que cargues en la demo no se envía.",
     "crumb": "Destinos / Argentina / Mendoza",
     "register": "Registrarme",
     "photo": "Las Leñas nevado",
@@ -469,7 +469,8 @@
     "contactSuccess": "Gracias. Recibimos tu mensaje.",
     "copyright": "Copyright© 1999 - 2026 Snowtrekk",
     "admin": "Admin",
-    "business": "Negocios"
+    "business": "Negocios",
+    "cookies": "Cookies"
   },
   "suggestion": {
     "tab": "Estamos mejorando: dejanos una sugerencia",
@@ -481,14 +482,13 @@
     "thanks": "Gracias por ayudarnos a mejorar"
   },
   "cookies": {
-    "message": "Este sitio usa cookies para darte la mejor experiencia.",
+    "message": "Usamos lo necesario para que el sitio funcione. Si aceptás, además contamos tu visita para saber qué páginas se usan.",
     "config": "Configurar",
     "reject": "Rechazar",
-    "acceptAll": "Aceptar todo",
+    "accept": "Aceptar",
     "title": "Preferencias de cookies",
-    "analytics": "Analíticas",
-    "preferences": "Preferencias",
-    "marketing": "Marketing",
+    "necessary": "Necesarias",
+    "visits": "Conteo de visitas",
     "cancel": "Cancelar",
     "save": "Guardar"
   },

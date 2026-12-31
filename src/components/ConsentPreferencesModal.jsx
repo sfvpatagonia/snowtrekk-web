@@ -8,53 +8,37 @@ export default function ConsentPreferencesModal() {
   const { t } = useTranslation();
   const { showPreferences, consent } = useSelector((state) => state.cookies);
 
-  const [prefs, setPrefs] = useState({
-    analytics: false,
-    preferences: false,
-    marketing: false,
-  });
+  const [visits, setVisits] = useState(false);
 
+  // every time it opens it shows the saved choice
   useEffect(() => {
-    if (consent) {
-      setPrefs({
-        analytics: consent.analytics,
-        preferences: consent.preferences,
-        marketing: consent.marketing,
-      });
-    }
-  }, [consent]);
+    if (showPreferences) setVisits(consent?.analytics === true);
+  }, [showPreferences, consent]);
 
   if (!showPreferences) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50">
+    <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-[1300] px-4">
       <div className="bg-white dark:bg-main-900 w-full max-w-md rounded-2xl shadow-2xl p-8 space-y-6">
         <h2 className="text-2xl font-semibold text-zinc-800 dark:text-white">
           {t("cookies.title")}
         </h2>
 
         <div className="space-y-4">
-          {Object.keys(prefs).map((cat) => (
-            <div
-              key={cat}
-              className="flex items-center justify-between border-b pb-2"
-            >
-              <span className="text-zinc-700 dark:text-zinc-100 font-medium">
-                {t(`cookies.${cat}`)}
-              </span>
-
+          {[
+            ["necessary", true],
+            ["visits", visits],
+          ].map(([key, checked]) => (
+            <label key={key} className="flex items-center justify-between gap-4 border-b pb-2">
+              <span className="text-zinc-700 dark:text-zinc-100 font-medium">{t(`cookies.${key}`)}</span>
               <input
                 type="checkbox"
-                checked={prefs[cat]}
-                onChange={(e) =>
-                  setPrefs({
-                    ...prefs,
-                    [cat]: e.target.checked,
-                  })
-                }
-                className="w-5 h-5 accent-main-400 text-white"
+                checked={checked}
+                disabled={key === "necessary"}
+                onChange={(e) => setVisits(e.target.checked)}
+                className="w-5 h-5 shrink-0 accent-main-400"
               />
-            </div>
+            </label>
           ))}
         </div>
 
@@ -67,7 +51,7 @@ export default function ConsentPreferencesModal() {
           </button>
 
           <button
-            onClick={() => dispatch(savePreferences(prefs))}
+            onClick={() => dispatch(savePreferences({ analytics: visits }))}
             className="button"
           >
             {t("cookies.save")}
