@@ -24,7 +24,7 @@ import { readGuide } from "./destination/guideData";
 import useText from "./destination/guideText";
 import Flights from "./destination/Flights";
 import useAirports from "./destination/useAirports";
-import Transfers from "./destination/Transfers";
+import Transfers, { Moving } from "./destination/Transfers";
 import useTransfer from "./destination/useTransfer";
 import StayForm from "./destination/StayForm";
 import useStayPlace from "./destination/useStayPlace";
@@ -312,7 +312,10 @@ const DestinationGuide = () => {
   const beforeBusinesses = (
     <>
       {airports.length > 0 && <Flights name={name} airports={airports} />}
-      {airports.length > 0 && transfer && <Transfers name={name} airports={airports} {...transfer} />}
+      {airports.length > 0 && transfer.place && <Transfers key={destination} name={name} airports={airports} {...transfer} />}
+      {transfer.extra?.moving && (
+        <Moving name={transfer.place?.baseTown ?? name} moving={transfer.extra.moving} campaign={transfer.extra.campaign} />
+      )}
       {stayData && <Stay name={name} stay={stayData} />}
       {place && <StayForm key={destination} name={name} country={country} place={place} />}
       {extrasFirst && blocks}

@@ -5,10 +5,9 @@ const load = () =>
     default: { places: places.default, transfers: transfers.default },
   }));
 
-// The point of a destination and its curated transfers; null without a point, undefined while loading.
+// The point of a destination and its curated transport; undefined while loading.
 export default function useTransfer(destination) {
   const data = useChunk(load);
   if (data === undefined) return undefined;
-  const place = data?.places[destination];
-  return place ? { place, extra: data.transfers[destination] } : null;
+  return { place: data?.places[destination], extra: data?.transfers[destination] };
 }

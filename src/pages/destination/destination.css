@@ -541,12 +541,26 @@ a.st-row:hover > span { color: var(--link); text-decoration: underline; }
   .st-date span { padding-inline: 10px; font-size: 16px; line-height: 1.2; white-space: normal; }
 }
 
-/* from the airport: the rows of the flights block, without the code column */
+/* airport and local transport: the rows of the flights block, without the code column */
 .st-flights.st-transfer a { grid-template-columns: 1fr auto; }
 .st-transfer b { display: block; }
 .st-desc { display: block; margin-top: 3px; font-size: 17px; line-height: 1.4; color: var(--tx2); }
 .st-transfer h3 { margin-top: 40px; font-size: 25px; line-height: 1.2; }
+.st-dir { display: inline-flex; margin-top: 22px; padding: 0; border: 2px solid var(--tx); border-radius: 6px; overflow: hidden; }
+.st-dir label { position: relative; display: flex; }
+.st-dir span { display: flex; align-items: center; justify-content: center; flex: 1; min-height: 44px; min-width: 104px; padding: 0 22px; font-size: 17px; font-weight: 600; cursor: pointer; }
+.st-dir input:checked + span { background: var(--tx); color: var(--bg); }
+.st-dir input:focus-visible + span { outline: 3px solid var(--foc); outline-offset: -5px; }
+.st-transfer .st-way { display: grid; grid-template-columns: 1fr auto auto; gap: 4px 36px; align-items: center; min-height: 76px; padding-block: 6px; }
+.st-flights.st-transfer .st-way a { display: inline-flex; align-items: center; min-height: 48px; padding: 0; font-size: 17px; font-weight: 600; color: var(--link); white-space: nowrap; }
+.st-flights.st-transfer .st-way a:hover { text-decoration: underline; }
 @media (max-width: 720px) {
   .st-desc { font-size: 16px; }
   .st-transfer h3 { margin-top: 30px; font-size: 20px; }
+  .st-dir { display: flex; margin-top: 18px; }
+  .st-dir label { flex: 1; }
+  .st-transfer .st-way { grid-template-columns: auto 1fr; gap: 0 28px; padding-block: 12px 6px; }
+  .st-way b { grid-column: 1 / -1; }
+  .st-way a { justify-self: start; }
+  .st-flights.st-transfer .st-way a { font-size: 16px; }
 }

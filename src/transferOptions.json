@@ -1,8 +1,18 @@
 {
   "32b885ba-d707-4d04-85bc-ed99ada336d7": {
+    "country": "Argentina",
+    "area": "Mendoza",
     "name": "Las Leñas",
     "campaign": "las-lenas",
-    "checkedOn": "2026-12-31",
+    "note": {
+      "es": "En invierno es obligatorio llevar cadenas para subir por la ruta 222. Confirmá horarios antes de viajar.",
+      "en": "In winter, carrying snow chains is mandatory on route 222. Confirm times before you travel.",
+      "pt": "No inverno, é obrigatório levar correntes para subir pela rota 222. Confirme os horários antes de viajar.",
+      "fr": "En hiver, les chaînes à neige sont obligatoires à bord sur la route 222. Confirmez les horaires avant de partir.",
+      "de": "Im Winter müssen auf der Route 222 Schneeketten mitgeführt werden. Bestätigen Sie die Zeiten vor der Reise.",
+      "it": "In inverno è obbligatorio avere le catene a bordo sulla strada 222. Conferma gli orari prima di partire.",
+      "ja": "冬季は222号線でタイヤチェーンの携行が義務です。出発前に時刻をご確認ください。"
+    },
     "options": [
       {
         "id": "centro",
@@ -34,7 +44,11 @@
           "ja": "送迎を申し込む"
         },
         "email": "reservas@laslenas.com",
-        "source": "https://laslenas.com/en/como-llegar/"
+        "source": "https://laslenas.com/en/como-llegar/",
+        "checkedOn": "2026-12-31",
+        "directions": [
+          "from"
+        ]
       },
       {
         "id": "iselin",
@@ -66,7 +80,11 @@
           "ja": "乗り方を見る"
         },
         "url": "https://laslenas.com/en/como-llegar/",
-        "source": "https://laslenas.com/en/como-llegar/"
+        "source": "https://laslenas.com/en/como-llegar/",
+        "checkedOn": "2026-12-31",
+        "directions": [
+          "from"
+        ]
       },
       {
         "id": "cata",
@@ -98,17 +116,1806 @@
           "ja": "チケットを見る"
         },
         "url": "https://www.catainternacional.com/es/las-lenas",
-        "source": "https://www.catainternacional.com/es/las-lenas"
+        "source": "https://www.catainternacional.com/es/las-lenas",
+        "checkedOn": "2026-12-31",
+        "directions": [
+          "from"
+        ]
+      }
+    ]
+  },
+  "3bf6eed9-70e7-4bf0-9f50-f90afe6d30ba": {
+    "country": "France",
+    "area": "Haute-Savoie",
+    "name": "Chamonix",
+    "options": [
+      {
+        "id": "micro-ginebra",
+        "title": {
+          "es": "Ginebra en micro directo",
+          "en": "Geneva by direct bus",
+          "pt": "Genebra em ônibus direto",
+          "fr": "Genève en car direct",
+          "de": "Genf mit dem Direktbus",
+          "it": "Ginevra in autobus diretto",
+          "ja": "ジュネーブ：直通バス"
+        },
+        "text": {
+          "es": "FlixBus, Swiss Tours y AlpyTransfers. Paran en el aeropuerto.",
+          "en": "FlixBus, Swiss Tours and AlpyTransfers. They stop at the airport.",
+          "pt": "FlixBus, Swiss Tours e AlpyTransfers. Param no aeroporto.",
+          "fr": "FlixBus, Swiss Tours et AlpyTransfers. Arrêt à l’aéroport.",
+          "de": "FlixBus, Swiss Tours und AlpyTransfers. Halt am Flughafen.",
+          "it": "FlixBus, Swiss Tours e AlpyTransfers. Fermano in aeroporto.",
+          "ja": "FlixBus、Swiss Tours、AlpyTransfers。空港に停車。"
+        },
+        "action": {
+          "es": "Comparar horarios",
+          "en": "Compare times",
+          "pt": "Comparar horários",
+          "fr": "Comparer les horaires",
+          "de": "Zeiten vergleichen",
+          "it": "Confronta gli orari",
+          "ja": "時刻を比較"
+        },
+        "url": "https://www.chamonix.net/english/airport-transfers/geneva-airport-to-chamonix",
+        "source": [
+          "https://www.chamonix.net/english/airport-transfers/geneva-airport-to-chamonix",
+          "https://en.chamonix.com/plan-my-stay/usual-information-services/how-to-get-here",
+          "https://www.flixbus.com/bus/chamonix-mont-blanc"
+        ],
+        "checkedOn": "2026-12-31",
+        "directions": [
+          "from",
+          "to"
+        ]
+      },
+      {
+        "id": "combi-ginebra",
+        "title": {
+          "es": "Ginebra en combi compartida",
+          "en": "Geneva by shared shuttle",
+          "pt": "Genebra em van compartilhada",
+          "fr": "Genève en navette partagée",
+          "de": "Genf mit dem Sammeltransfer",
+          "it": "Ginevra in navetta condivisa",
+          "ja": "ジュネーブ：乗合シャトル"
+        },
+        "text": {
+          "es": "Entre el aeropuerto y tu alojamiento. Se reserva antes.",
+          "en": "Between the airport and your lodging. Book ahead.",
+          "pt": "Entre o aeroporto e a sua hospedagem. Reserve antes.",
+          "fr": "Entre l’aéroport et votre hébergement. À réserver à l’avance.",
+          "de": "Zwischen Flughafen und Unterkunft. Vorab buchen.",
+          "it": "Tra l’aeroporto e il tuo alloggio. Da prenotare prima.",
+          "ja": "空港と宿泊先の間を運行。要予約。"
+        },
+        "action": {
+          "es": "Ver traslados",
+          "en": "See transfers",
+          "pt": "Ver traslados",
+          "fr": "Voir les transferts",
+          "de": "Transfers ansehen",
+          "it": "Vedi i transfer",
+          "ja": "送迎を見る"
+        },
+        "url": "https://www.alpytransfers.com/transfers/geneva-chamonix",
+        "source": [
+          "https://www.alpytransfers.com/transfers/geneva-chamonix",
+          "https://www.chamonix.net/english/airport-transfers/geneva-airport-to-chamonix"
+        ],
+        "checkedOn": "2026-12-31",
+        "directions": [
+          "from",
+          "to"
+        ]
+      },
+      {
+        "id": "tren-ginebra",
+        "title": {
+          "es": "Ginebra en tren",
+          "en": "Geneva by train",
+          "pt": "Genebra de trem",
+          "fr": "Genève en train",
+          "de": "Genf mit der Bahn",
+          "it": "Ginevra in treno",
+          "ja": "ジュネーブ：電車"
+        },
+        "text": {
+          "es": "Léman Express y Mont Blanc Express, con cambio en Saint-Gervais. Tarda más que el micro.",
+          "en": "Léman Express and Mont Blanc Express, changing at Saint-Gervais. Slower than the bus.",
+          "pt": "Léman Express e Mont Blanc Express, com troca em Saint-Gervais. Demora mais que o ônibus.",
+          "fr": "Léman Express et Mont-Blanc Express, avec changement à Saint-Gervais. Plus long que le car.",
+          "de": "Léman Express und Mont Blanc Express, Umstieg in Saint-Gervais. Dauert länger als der Bus.",
+          "it": "Léman Express e Mont Blanc Express, con cambio a Saint-Gervais. Più lento dell’autobus.",
+          "ja": "レマン・エクスプレスとモンブラン・エクスプレス。サン・ジェルヴェで乗り換え。バスより時間がかかります。"
+        },
+        "action": {
+          "es": "Cómo hacerlo",
+          "en": "How to do it",
+          "pt": "Como fazer",
+          "fr": "Comment faire",
+          "de": "So geht’s",
+          "it": "Come fare",
+          "ja": "行き方を見る"
+        },
+        "url": "https://en.chamonix.com/plan-my-stay/usual-information-services/how-to-get-here",
+        "source": [
+          "https://en.chamonix.com/plan-my-stay/usual-information-services/how-to-get-here"
+        ],
+        "checkedOn": "2026-12-31",
+        "directions": [
+          "from",
+          "to"
+        ]
+      },
+      {
+        "id": "privado",
+        "title": {
+          "es": "Taxi o traslado privado",
+          "en": "Taxi or private transfer",
+          "pt": "Táxi ou traslado privado",
+          "fr": "Taxi ou transfert privé",
+          "de": "Taxi oder Privattransfer",
+          "it": "Taxi o transfer privato",
+          "ja": "タクシー・専用送迎"
+        },
+        "text": {
+          "es": "Empresas que publica la oficina de turismo de Chamonix.",
+          "en": "Companies listed by the Chamonix tourist office.",
+          "pt": "Empresas publicadas pelo escritório de turismo de Chamonix.",
+          "fr": "Entreprises répertoriées par l’office de tourisme de Chamonix.",
+          "de": "Vom Tourismusbüro Chamonix gelistete Unternehmen.",
+          "it": "Aziende elencate dall’ufficio turistico di Chamonix.",
+          "ja": "シャモニー観光局が掲載している会社。"
+        },
+        "action": {
+          "es": "Ver empresas",
+          "en": "See companies",
+          "pt": "Ver empresas",
+          "fr": "Voir les entreprises",
+          "de": "Unternehmen ansehen",
+          "it": "Vedi le aziende",
+          "ja": "会社を見る"
+        },
+        "url": "https://en.chamonix.com/taxis-shuttles-and-vtc",
+        "source": [
+          "https://en.chamonix.com/taxis-shuttles-and-vtc",
+          "https://www.chamonix.net/english/airport-transfers/geneva-airport-to-chamonix"
+        ],
+        "checkedOn": "2026-12-31",
+        "directions": [
+          "from",
+          "to"
+        ]
+      },
+      {
+        "id": "micro-lyon",
+        "title": {
+          "es": "Lyon en micro",
+          "en": "Lyon by bus",
+          "pt": "Lyon de ônibus",
+          "fr": "Lyon en car",
+          "de": "Lyon mit dem Bus",
+          "it": "Lione in autobus",
+          "ja": "リヨン：バス"
+        },
+        "text": {
+          "es": "FlixBus. Para en el aeropuerto.",
+          "en": "FlixBus. It stops at the airport.",
+          "pt": "FlixBus. Para no aeroporto.",
+          "fr": "FlixBus. Arrêt à l’aéroport.",
+          "de": "FlixBus. Halt am Flughafen.",
+          "it": "FlixBus. Ferma in aeroporto.",
+          "ja": "FlixBus。空港に停車。"
+        },
+        "action": {
+          "es": "Ver pasajes",
+          "en": "See tickets",
+          "pt": "Ver passagens",
+          "fr": "Voir les billets",
+          "de": "Tickets ansehen",
+          "it": "Vedi i biglietti",
+          "ja": "チケットを見る"
+        },
+        "url": "https://www.flixbus.com/bus/chamonix-mont-blanc",
+        "source": [
+          "https://www.flixbus.com/bus/chamonix-mont-blanc"
+        ],
+        "checkedOn": "2026-12-31",
+        "directions": [
+          "from",
+          "to"
+        ]
       }
     ],
+    "moving": {
+      "season": "2026/27",
+      "checkedOn": "2026-12-31",
+      "validUntil": "2027-04-18",
+      "validUntilBasis": "source",
+      "items": [
+        {
+          "id": "ski-bus",
+          "title": {
+            "es": "Micros a las pistas",
+            "en": "Buses to the slopes",
+            "pt": "Ônibus para as pistas",
+            "fr": "Navettes vers les pistes",
+            "de": "Busse zu den Pisten",
+            "it": "Autobus per le piste",
+            "ja": "ゲレンデ行きバス"
+          },
+          "text": {
+            "es": "Gratis de día con tu pase de esquí: validalo en cada viaje. Varias líneas salen de Chamonix Sud, donde llegan los micros del aeropuerto.",
+            "en": "Free by day with your ski pass: validate it on every ride. Several lines leave from Chamonix Sud, where the airport buses arrive.",
+            "pt": "Grátis de dia com o seu passe de esqui: valide em cada viagem. Várias linhas saem de Chamonix Sud, onde chegam os ônibus do aeroporto.",
+            "fr": "Gratuites en journée avec votre forfait de ski, à valider à chaque trajet. Plusieurs lignes partent de Chamonix Sud, où arrivent les cars de l’aéroport.",
+            "de": "Tagsüber kostenlos mit Ihrem Skipass, bei jeder Fahrt entwerten. Mehrere Linien fahren ab Chamonix Sud, wo die Flughafenbusse ankommen.",
+            "it": "Gratis di giorno con lo skipass, da convalidare a ogni corsa. Diverse linee partono da Chamonix Sud, dove arrivano gli autobus dall’aeroporto.",
+            "ja": "日中はスキーパスで無料。乗車のたびに認証してください。空港バスが着くシャモニー・シュッドから複数の路線が出ています。"
+          },
+          "action": {
+            "es": "Ver horarios",
+            "en": "See times",
+            "pt": "Ver horários",
+            "fr": "Voir les horaires",
+            "de": "Zeiten ansehen",
+            "it": "Vedi gli orari",
+            "ja": "時刻を見る"
+          },
+          "url": "https://en.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2026-2027.pdf",
+          "source": [
+            "https://en.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2026-2027.pdf",
+            "https://www.chamonix.com/sites/default/files/media/brochures/CHX%20OT%20Hiver%20FR-EN%20Oct2026Web_0.pdf",
+            "https://www.chamonix.net/english/airport-transfers/geneva-airport-to-chamonix"
+          ],
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "id": "tren-valle",
+          "title": {
+            "es": "Tren del valle",
+            "en": "Valley train",
+            "pt": "Trem do vale",
+            "fr": "Train de la vallée",
+            "de": "Talbahn",
+            "it": "Treno della valle",
+            "ja": "渓谷の電車"
+          },
+          "text": {
+            "es": "De Servoz a Vallorcine, gratis con la tarjeta de huésped que da el alojamiento.",
+            "en": "From Servoz to Vallorcine, free with the guest card your lodging gives you.",
+            "pt": "De Servoz a Vallorcine, grátis com o cartão de hóspede da hospedagem.",
+            "fr": "De Servoz à Vallorcine, gratuit avec la carte d’hôte remise par l’hébergement.",
+            "de": "Von Servoz bis Vallorcine, kostenlos mit der Gästekarte Ihrer Unterkunft.",
+            "it": "Da Servoz a Vallorcine, gratis con la carta ospite dell’alloggio.",
+            "ja": "セルヴォからヴァロルシーヌまで。宿泊先でもらえるゲストカードで無料。"
+          },
+          "action": {
+            "es": "Ver la tarjeta",
+            "en": "See the card",
+            "pt": "Ver o cartão",
+            "fr": "Voir la carte",
+            "de": "Karte ansehen",
+            "it": "Vedi la carta",
+            "ja": "カードを見る"
+          },
+          "url": "https://en.chamonix.com/la-carte-d-hote",
+          "source": [
+            "https://en.chamonix.com/la-carte-d-hote",
+            "https://en.chamonix.com/usual-information-services/transports/public-transports"
+          ],
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "id": "noche",
+          "title": {
+            "es": "Micro de noche",
+            "en": "Night bus",
+            "pt": "Ônibus noturno",
+            "fr": "Bus de nuit",
+            "de": "Nachtbus",
+            "it": "Autobus notturno",
+            "ja": "夜行バス"
+          },
+          "text": {
+            "es": "Chamo’nuit. Se paga aparte, también con pase de esquí.",
+            "en": "Chamo’nuit. Paid separately, even with a ski pass.",
+            "pt": "Chamo’nuit. Pago à parte, mesmo com passe de esqui.",
+            "fr": "Chamo’nuit. Payant, même avec un forfait de ski.",
+            "de": "Chamo’nuit. Kostet extra, auch mit Skipass.",
+            "it": "Chamo’nuit. Si paga a parte, anche con lo skipass.",
+            "ja": "Chamo’nuit。スキーパスがあっても別料金。"
+          },
+          "action": {
+            "es": "Ver horarios",
+            "en": "See times",
+            "pt": "Ver horários",
+            "fr": "Voir les horaires",
+            "de": "Zeiten ansehen",
+            "it": "Vedi gli orari",
+            "ja": "時刻を見る"
+          },
+          "url": "https://en.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2026-2027.pdf",
+          "source": [
+            "https://en.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2026-2027.pdf"
+          ],
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
     "note": {
-      "es": "En invierno es obligatorio llevar cadenas para subir por la ruta 222. Confirmá horarios antes de viajar.",
-      "en": "In winter, carrying snow chains is mandatory on route 222. Confirm times before you travel.",
-      "pt": "No inverno, é obrigatório levar correntes para subir pela rota 222. Confirme os horários antes de viajar.",
-      "fr": "En hiver, les chaînes à neige sont obligatoires à bord sur la route 222. Confirmez les horaires avant de partir.",
-      "de": "Im Winter müssen auf der Route 222 Schneeketten mitgeführt werden. Bestätigen Sie die Zeiten vor der Reise.",
-      "it": "In inverno è obbligatorio avere le catene a bordo sulla strada 222. Conferma gli orari prima di partire.",
-      "ja": "冬季は222号線でタイヤチェーンの携行が義務です。出発前に時刻をご確認ください。"
-    }
+      "es": "En auto, del 1 de noviembre al 31 de marzo hacen falta cadenas o cubiertas de invierno. Confirmá horarios antes de viajar.",
+      "en": "By car, snow chains or winter tires are required from November 1 to March 31. Confirm times before you travel.",
+      "pt": "De carro, de 1º de novembro a 31 de março são exigidas correntes ou pneus de inverno. Confirme os horários antes de viajar.",
+      "fr": "En voiture, chaînes ou pneus hiver obligatoires du 1er novembre au 31 mars. Confirmez les horaires avant de partir.",
+      "de": "Mit dem Auto sind vom 1. November bis 31. März Schneeketten oder Winterreifen Pflicht. Bestätigen Sie die Zeiten vor der Reise.",
+      "it": "In auto, dal 1° novembre al 31 marzo servono catene o pneumatici invernali. Conferma gli orari prima di partire.",
+      "ja": "車の場合、11月1日から3月31日まではチェーンまたは冬用タイヤが必要です。出発前に時刻をご確認ください。"
+    },
+    "campaign": "chamonix"
+  },
+  "166d55eb-8a42-474c-b160-33314cf2354e": {
+    "country": "France",
+    "area": "Haute-Savoie",
+    "name": "Argentière",
+    "options": [],
+    "moving": {
+      "season": "2026/27",
+      "checkedOn": "2026-12-31",
+      "validUntil": "2027-04-18",
+      "validUntilBasis": "source",
+      "items": [
+        {
+          "id": "ski-bus",
+          "title": {
+            "es": "Micros a las pistas",
+            "en": "Buses to the slopes",
+            "pt": "Ônibus para as pistas",
+            "fr": "Navettes vers les pistes",
+            "de": "Busse zu den Pisten",
+            "it": "Autobus per le piste",
+            "ja": "ゲレンデ行きバス"
+          },
+          "text": {
+            "es": "Gratis de día con tu pase de esquí: validalo en cada viaje.",
+            "en": "Free by day with your ski pass: validate it on every ride.",
+            "pt": "Grátis de dia com o seu passe de esqui: valide em cada viagem.",
+            "fr": "Gratuites en journée avec votre forfait de ski, à valider à chaque trajet.",
+            "de": "Tagsüber kostenlos mit Ihrem Skipass, bei jeder Fahrt entwerten.",
+            "it": "Gratis di giorno con lo skipass, da convalidare a ogni corsa.",
+            "ja": "日中はスキーパスで無料。乗車のたびに認証してください。"
+          },
+          "action": {
+            "es": "Ver horarios",
+            "en": "See times",
+            "pt": "Ver horários",
+            "fr": "Voir les horaires",
+            "de": "Zeiten ansehen",
+            "it": "Vedi gli orari",
+            "ja": "時刻を見る"
+          },
+          "url": "https://en.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2026-2027.pdf",
+          "source": [
+            "https://en.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2026-2027.pdf",
+            "https://www.chamonix.com/sites/default/files/media/brochures/CHX%20OT%20Hiver%20FR-EN%20Oct2026Web_0.pdf",
+            "https://www.chamonix.net/english/airport-transfers/geneva-airport-to-chamonix"
+          ],
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "id": "tren-valle",
+          "title": {
+            "es": "Tren del valle",
+            "en": "Valley train",
+            "pt": "Trem do vale",
+            "fr": "Train de la vallée",
+            "de": "Talbahn",
+            "it": "Treno della valle",
+            "ja": "渓谷の電車"
+          },
+          "text": {
+            "es": "De Servoz a Vallorcine, gratis con la tarjeta de huésped que da el alojamiento.",
+            "en": "From Servoz to Vallorcine, free with the guest card your lodging gives you.",
+            "pt": "De Servoz a Vallorcine, grátis com o cartão de hóspede da hospedagem.",
+            "fr": "De Servoz à Vallorcine, gratuit avec la carte d’hôte remise par l’hébergement.",
+            "de": "Von Servoz bis Vallorcine, kostenlos mit der Gästekarte Ihrer Unterkunft.",
+            "it": "Da Servoz a Vallorcine, gratis con la carta ospite dell’alloggio.",
+            "ja": "セルヴォからヴァロルシーヌまで。宿泊先でもらえるゲストカードで無料。"
+          },
+          "action": {
+            "es": "Ver la tarjeta",
+            "en": "See the card",
+            "pt": "Ver o cartão",
+            "fr": "Voir la carte",
+            "de": "Karte ansehen",
+            "it": "Vedi la carta",
+            "ja": "カードを見る"
+          },
+          "url": "https://en.chamonix.com/la-carte-d-hote",
+          "source": [
+            "https://en.chamonix.com/la-carte-d-hote",
+            "https://en.chamonix.com/usual-information-services/transports/public-transports"
+          ],
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "id": "noche",
+          "title": {
+            "es": "Micro de noche",
+            "en": "Night bus",
+            "pt": "Ônibus noturno",
+            "fr": "Bus de nuit",
+            "de": "Nachtbus",
+            "it": "Autobus notturno",
+            "ja": "夜行バス"
+          },
+          "text": {
+            "es": "Chamo’nuit. Se paga aparte, también con pase de esquí.",
+            "en": "Chamo’nuit. Paid separately, even with a ski pass.",
+            "pt": "Chamo’nuit. Pago à parte, mesmo com passe de esqui.",
+            "fr": "Chamo’nuit. Payant, même avec un forfait de ski.",
+            "de": "Chamo’nuit. Kostet extra, auch mit Skipass.",
+            "it": "Chamo’nuit. Si paga a parte, anche con lo skipass.",
+            "ja": "Chamo’nuit。スキーパスがあっても別料金。"
+          },
+          "action": {
+            "es": "Ver horarios",
+            "en": "See times",
+            "pt": "Ver horários",
+            "fr": "Voir les horaires",
+            "de": "Zeiten ansehen",
+            "it": "Vedi gli orari",
+            "ja": "時刻を見る"
+          },
+          "url": "https://en.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2026-2027.pdf",
+          "source": [
+            "https://en.chamonix.com/sites/default/files/media/brochures/Guide-Hiver-Chamonix-2026-2027.pdf"
+          ],
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    "campaign": "argentiere"
+  },
+  "e017cd2c-98b7-4fbc-86e4-46191756d18d": {
+    "country": "Italy",
+    "area": "Veneto",
+    "name": "Cortina d'Ampezzo",
+    "options": [
+      {
+        "id": "atvo",
+        "title": {
+          "es": "Venecia y Treviso en micro",
+          "en": "Venice and Treviso by bus",
+          "pt": "Veneza e Treviso de ônibus",
+          "fr": "Venise et Trévise en car",
+          "de": "Venedig und Treviso mit dem Bus",
+          "it": "Venezia e Treviso in autobus",
+          "ja": "ヴェネツィア・トレヴィーゾ：バス"
+        },
+        "text": {
+          "es": "ATVO, línea 29. Para en el aeropuerto Marco Polo. Se reserva antes.",
+          "en": "ATVO, line 29. It stops at Marco Polo airport. Book ahead.",
+          "pt": "ATVO, linha 29. Para no aeroporto Marco Polo. Reserve antes.",
+          "fr": "ATVO, ligne 29. Arrêt à l’aéroport Marco Polo. À réserver à l’avance.",
+          "de": "ATVO, Linie 29. Halt am Flughafen Marco Polo. Vorab buchen.",
+          "it": "ATVO, linea 29. Ferma all’aeroporto Marco Polo. Da prenotare prima.",
+          "ja": "ATVO 29番線。マルコ・ポーロ空港に停車。要予約。"
+        },
+        "action": {
+          "es": "Ver horarios",
+          "en": "See times",
+          "pt": "Ver horários",
+          "fr": "Voir les horaires",
+          "de": "Zeiten ansehen",
+          "it": "Vedi gli orari",
+          "ja": "時刻を見る"
+        },
+        "url": "https://www.atvo.it/en/services-provided/for-cortina-and-dolomites",
+        "source": [
+          "https://www.atvo.it/en/services-provided/for-cortina-and-dolomites",
+          "https://www.veneziaairport.it/en/transport/mountains.html",
+          "https://www.omio.co.uk/coaches/cortina-dampezzo/venice-marco-polo-airport-jmc2w"
+        ],
+        "checkedOn": "2026-12-31",
+        "directions": [
+          "from",
+          "to"
+        ]
+      },
+      {
+        "id": "flixbus",
+        "title": {
+          "es": "Venecia en micro",
+          "en": "Venice by bus",
+          "pt": "Veneza de ônibus",
+          "fr": "Venise en car",
+          "de": "Venedig mit dem Bus",
+          "it": "Venezia in autobus",
+          "ja": "ヴェネツィア：バス"
+        },
+        "text": {
+          "es": "FlixBus. Para en el aeropuerto Marco Polo.",
+          "en": "FlixBus. It stops at Marco Polo airport.",
+          "pt": "FlixBus. Para no aeroporto Marco Polo.",
+          "fr": "FlixBus. Arrêt à l’aéroport Marco Polo.",
+          "de": "FlixBus. Halt am Flughafen Marco Polo.",
+          "it": "FlixBus. Ferma all’aeroporto Marco Polo.",
+          "ja": "FlixBus。マルコ・ポーロ空港に停車。"
+        },
+        "action": {
+          "es": "Ver pasajes",
+          "en": "See tickets",
+          "pt": "Ver passagens",
+          "fr": "Voir les billets",
+          "de": "Tickets ansehen",
+          "it": "Vedi i biglietti",
+          "ja": "チケットを見る"
+        },
+        "url": "https://www.flixbus.it/tratte-autobus/venezia-aeroporto-cortina-dampezzo",
+        "source": [
+          "https://www.flixbus.it/tratte-autobus/venezia-aeroporto-cortina-dampezzo",
+          "https://www.flixbus.it/tratte-autobus/cortina-dampezzo-aeroporto-di-venezia"
+        ],
+        "checkedOn": "2026-12-31",
+        "directions": [
+          "from",
+          "to"
+        ]
+      }
+    ],
+    "moving": {
+      "season": "2026/27",
+      "checkedOn": "2026-12-31",
+      "validUntil": "2027-02-28",
+      "validUntilBasis": "source",
+      "items": [
+        {
+          "id": "skibus",
+          "title": {
+            "es": "Micros a las pistas",
+            "en": "Buses to the slopes",
+            "pt": "Ônibus para as pistas",
+            "fr": "Navettes vers les pistes",
+            "de": "Busse zu den Pisten",
+            "it": "Autobus per le piste",
+            "ja": "ゲレンデ行きバス"
+          },
+          "text": {
+            "es": "Skibus y micro urbano, gratis para todos. No hace falta el pase de esquí.",
+            "en": "Ski bus and town bus, free for everyone. No ski pass needed.",
+            "pt": "Skibus e ônibus urbano, grátis para todos. Não precisa do passe de esqui.",
+            "fr": "Skibus et bus urbain, gratuits pour tous. Pas besoin de forfait de ski.",
+            "de": "Skibus und Stadtbus, kostenlos für alle. Kein Skipass nötig.",
+            "it": "Skibus e autobus urbano, gratis per tutti. Non serve lo skipass.",
+            "ja": "スキーバスと市内バスはどなたでも無料。スキーパスは不要です。"
+          },
+          "action": {
+            "es": "Ver horarios",
+            "en": "See times",
+            "pt": "Ver horários",
+            "fr": "Voir les horaires",
+            "de": "Zeiten ansehen",
+            "it": "Vedi gli orari",
+            "ja": "時刻を見る"
+          },
+          "url": "https://tourism.dolomitibus.it/en/skibus/",
+          "source": [
+            "https://tourism.dolomitibus.it/en/skibus/",
+            "dolomitibus.it, news 284 (read on 2026-12-31)",
+            "https://www.bellunopress.it/2026/12/04/dolomiti-bus-al-via-il-servizio-skibus-cortina-per-la-stagione-2026-2027/"
+          ],
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    "campaign": "cortina-d-ampezzo"
+  },
+  "8f1f4f7b-269f-405a-bfd5-11efbcae7211": {
+    "country": "Italy",
+    "area": "Trentino - Alto Adige",
+    "name": "Val Gardena",
+    "options": [
+      {
+        "id": "micro-directo",
+        "title": {
+          "es": "Micro directo desde varios aeropuertos",
+          "en": "Direct bus from several airports",
+          "pt": "Ônibus direto de vários aeroportos",
+          "fr": "Car direct depuis plusieurs aéroports",
+          "de": "Direktbus ab mehreren Flughäfen",
+          "it": "Autobus diretto da diversi aeroporti",
+          "ja": "複数の空港からの直通バス"
+        },
+        "text": {
+          "es": "Altoadigebus, según la oficina de turismo de Val Gardena.",
+          "en": "Altoadigebus, according to the Val Gardena tourist office.",
+          "pt": "Altoadigebus, segundo o escritório de turismo de Val Gardena.",
+          "fr": "Altoadigebus, selon l’office de tourisme de Val Gardena.",
+          "de": "Altoadigebus, laut Tourismusbüro Gröden.",
+          "it": "Altoadigebus, secondo l’ufficio turistico della Val Gardena.",
+          "ja": "Altoadigebus。ヴァル・ガルデーナ観光局の案内による。"
+        },
+        "action": {
+          "es": "Cómo hacerlo",
+          "en": "How to do it",
+          "pt": "Como fazer",
+          "fr": "Comment faire",
+          "de": "So geht’s",
+          "it": "Come fare",
+          "ja": "行き方を見る"
+        },
+        "url": "https://www.valgardena.it/en/holidays-dolomites/arrival/by-plane-or-helicopter/",
+        "source": [
+          "https://www.valgardena.it/en/holidays-dolomites/arrival/by-plane-or-helicopter/"
+        ],
+        "checkedOn": "2026-12-31",
+        "directions": [
+          "from"
+        ]
+      }
+    ],
+    "moving": {
+      "season": "2026/27",
+      "checkedOn": "2026-12-31",
+      "validUntil": "2027-03-29",
+      "validUntilBasis": "source",
+      "items": [
+        {
+          "id": "skibus",
+          "title": {
+            "es": "Micros a las pistas",
+            "en": "Buses to the slopes",
+            "pt": "Ônibus para as pistas",
+            "fr": "Navettes vers les pistes",
+            "de": "Busse zu den Pisten",
+            "it": "Autobus per le piste",
+            "ja": "ゲレンデ行きバス"
+          },
+          "text": {
+            "es": "Gratis con la Val Gardena Guest Pass, que dan los alojamientos adheridos. El pase de esquí solo no alcanza.",
+            "en": "Free with the Val Gardena Guest Pass, given by member lodgings. The ski pass alone is not enough.",
+            "pt": "Grátis com o Val Gardena Guest Pass, dado pelas hospedagens associadas. Só o passe de esqui não basta.",
+            "fr": "Gratuites avec le Val Gardena Guest Pass, remis par les hébergements membres. Le forfait de ski seul ne suffit pas.",
+            "de": "Kostenlos mit dem Val Gardena Guest Pass der Mitgliedsbetriebe. Der Skipass allein reicht nicht.",
+            "it": "Gratis con il Val Gardena Guest Pass, dato dagli alloggi aderenti. Lo skipass da solo non basta.",
+            "ja": "加盟宿泊施設でもらえるVal Gardena Guest Passで無料。スキーパスだけでは乗れません。"
+          },
+          "action": {
+            "es": "Ver horarios",
+            "en": "See times",
+            "pt": "Ver horários",
+            "fr": "Voir les horaires",
+            "de": "Zeiten ansehen",
+            "it": "Vedi gli orari",
+            "ja": "時刻を見る"
+          },
+          "url": "https://www.valgardena.it/en/bus-schedule/",
+          "source": [
+            "https://www.valgardena.it/en/bus-schedule/",
+            "https://www.valgardena.it/en/val-gardena-guest-pass/",
+            "https://www.suedtirol.info/en/en/information/mobility/mobility-ski-resorts"
+          ],
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    "campaign": "val-gardena"
+  },
+  "52c2aa55-4849-4c2e-a3e2-9cf3e9f78cb6": {
+    "country": "Italy",
+    "area": "Trentino - Alto Adige",
+    "name": "Selva di Val Gardena",
+    "options": [
+      {
+        "id": "micro-directo",
+        "title": {
+          "es": "Micro directo desde varios aeropuertos",
+          "en": "Direct bus from several airports",
+          "pt": "Ônibus direto de vários aeroportos",
+          "fr": "Car direct depuis plusieurs aéroports",
+          "de": "Direktbus ab mehreren Flughäfen",
+          "it": "Autobus diretto da diversi aeroporti",
+          "ja": "複数の空港からの直通バス"
+        },
+        "text": {
+          "es": "Altoadigebus, según la oficina de turismo de Val Gardena.",
+          "en": "Altoadigebus, according to the Val Gardena tourist office.",
+          "pt": "Altoadigebus, segundo o escritório de turismo de Val Gardena.",
+          "fr": "Altoadigebus, selon l’office de tourisme de Val Gardena.",
+          "de": "Altoadigebus, laut Tourismusbüro Gröden.",
+          "it": "Altoadigebus, secondo l’ufficio turistico della Val Gardena.",
+          "ja": "Altoadigebus。ヴァル・ガルデーナ観光局の案内による。"
+        },
+        "action": {
+          "es": "Cómo hacerlo",
+          "en": "How to do it",
+          "pt": "Como fazer",
+          "fr": "Comment faire",
+          "de": "So geht’s",
+          "it": "Come fare",
+          "ja": "行き方を見る"
+        },
+        "url": "https://www.valgardena.it/en/holidays-dolomites/arrival/by-plane-or-helicopter/",
+        "source": [
+          "https://www.valgardena.it/en/holidays-dolomites/arrival/by-plane-or-helicopter/"
+        ],
+        "checkedOn": "2026-12-31",
+        "directions": [
+          "from"
+        ]
+      }
+    ],
+    "moving": {
+      "season": "2026/27",
+      "checkedOn": "2026-12-31",
+      "validUntil": "2027-03-29",
+      "validUntilBasis": "source",
+      "items": [
+        {
+          "id": "skibus",
+          "title": {
+            "es": "Micros a las pistas",
+            "en": "Buses to the slopes",
+            "pt": "Ônibus para as pistas",
+            "fr": "Navettes vers les pistes",
+            "de": "Busse zu den Pisten",
+            "it": "Autobus per le piste",
+            "ja": "ゲレンデ行きバス"
+          },
+          "text": {
+            "es": "Gratis con la Val Gardena Guest Pass, que dan los alojamientos adheridos. El pase de esquí solo no alcanza.",
+            "en": "Free with the Val Gardena Guest Pass, given by member lodgings. The ski pass alone is not enough.",
+            "pt": "Grátis com o Val Gardena Guest Pass, dado pelas hospedagens associadas. Só o passe de esqui não basta.",
+            "fr": "Gratuites avec le Val Gardena Guest Pass, remis par les hébergements membres. Le forfait de ski seul ne suffit pas.",
+            "de": "Kostenlos mit dem Val Gardena Guest Pass der Mitgliedsbetriebe. Der Skipass allein reicht nicht.",
+            "it": "Gratis con il Val Gardena Guest Pass, dato dagli alloggi aderenti. Lo skipass da solo non basta.",
+            "ja": "加盟宿泊施設でもらえるVal Gardena Guest Passで無料。スキーパスだけでは乗れません。"
+          },
+          "action": {
+            "es": "Ver horarios",
+            "en": "See times",
+            "pt": "Ver horários",
+            "fr": "Voir les horaires",
+            "de": "Zeiten ansehen",
+            "it": "Vedi gli orari",
+            "ja": "時刻を見る"
+          },
+          "url": "https://www.valgardena.it/en/bus-schedule/",
+          "source": [
+            "https://www.valgardena.it/en/bus-schedule/",
+            "https://www.valgardena.it/en/val-gardena-guest-pass/",
+            "https://www.suedtirol.info/en/en/information/mobility/mobility-ski-resorts"
+          ],
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    "campaign": "selva-di-val-gardena"
+  },
+  "675837a6-41f5-40c9-89c3-155a27783c97": {
+    "country": "Italy",
+    "area": "Trentino - Alto Adige",
+    "name": "Santa Cristina",
+    "options": [
+      {
+        "id": "micro-directo",
+        "title": {
+          "es": "Micro directo desde varios aeropuertos",
+          "en": "Direct bus from several airports",
+          "pt": "Ônibus direto de vários aeroportos",
+          "fr": "Car direct depuis plusieurs aéroports",
+          "de": "Direktbus ab mehreren Flughäfen",
+          "it": "Autobus diretto da diversi aeroporti",
+          "ja": "複数の空港からの直通バス"
+        },
+        "text": {
+          "es": "Altoadigebus, según la oficina de turismo de Val Gardena.",
+          "en": "Altoadigebus, according to the Val Gardena tourist office.",
+          "pt": "Altoadigebus, segundo o escritório de turismo de Val Gardena.",
+          "fr": "Altoadigebus, selon l’office de tourisme de Val Gardena.",
+          "de": "Altoadigebus, laut Tourismusbüro Gröden.",
+          "it": "Altoadigebus, secondo l’ufficio turistico della Val Gardena.",
+          "ja": "Altoadigebus。ヴァル・ガルデーナ観光局の案内による。"
+        },
+        "action": {
+          "es": "Cómo hacerlo",
+          "en": "How to do it",
+          "pt": "Como fazer",
+          "fr": "Comment faire",
+          "de": "So geht’s",
+          "it": "Come fare",
+          "ja": "行き方を見る"
+        },
+        "url": "https://www.valgardena.it/en/holidays-dolomites/arrival/by-plane-or-helicopter/",
+        "source": [
+          "https://www.valgardena.it/en/holidays-dolomites/arrival/by-plane-or-helicopter/"
+        ],
+        "checkedOn": "2026-12-31",
+        "directions": [
+          "from"
+        ]
+      }
+    ],
+    "moving": {
+      "season": "2026/27",
+      "checkedOn": "2026-12-31",
+      "validUntil": "2027-03-29",
+      "validUntilBasis": "source",
+      "items": [
+        {
+          "id": "skibus",
+          "title": {
+            "es": "Micros a las pistas",
+            "en": "Buses to the slopes",
+            "pt": "Ônibus para as pistas",
+            "fr": "Navettes vers les pistes",
+            "de": "Busse zu den Pisten",
+            "it": "Autobus per le piste",
+            "ja": "ゲレンデ行きバス"
+          },
+          "text": {
+            "es": "Gratis con la Val Gardena Guest Pass, que dan los alojamientos adheridos. El pase de esquí solo no alcanza.",
+            "en": "Free with the Val Gardena Guest Pass, given by member lodgings. The ski pass alone is not enough.",
+            "pt": "Grátis com o Val Gardena Guest Pass, dado pelas hospedagens associadas. Só o passe de esqui não basta.",
+            "fr": "Gratuites avec le Val Gardena Guest Pass, remis par les hébergements membres. Le forfait de ski seul ne suffit pas.",
+            "de": "Kostenlos mit dem Val Gardena Guest Pass der Mitgliedsbetriebe. Der Skipass allein reicht nicht.",
+            "it": "Gratis con il Val Gardena Guest Pass, dato dagli alloggi aderenti. Lo skipass da solo non basta.",
+            "ja": "加盟宿泊施設でもらえるVal Gardena Guest Passで無料。スキーパスだけでは乗れません。"
+          },
+          "action": {
+            "es": "Ver horarios",
+            "en": "See times",
+            "pt": "Ver horários",
+            "fr": "Voir les horaires",
+            "de": "Zeiten ansehen",
+            "it": "Vedi gli orari",
+            "ja": "時刻を見る"
+          },
+          "url": "https://www.valgardena.it/en/bus-schedule/",
+          "source": [
+            "https://www.valgardena.it/en/bus-schedule/",
+            "https://www.valgardena.it/en/val-gardena-guest-pass/",
+            "https://www.suedtirol.info/en/en/information/mobility/mobility-ski-resorts"
+          ],
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    "campaign": "santa-cristina"
+  },
+  "408f319e-112a-4991-a937-bad86dabd78a": {
+    "country": "Switzerland",
+    "area": "Valais",
+    "name": "Zermatt",
+    "options": [
+      {
+        "id": "tren",
+        "title": {
+          "es": "En tren hasta el pueblo",
+          "en": "By train to the village",
+          "pt": "De trem até a vila",
+          "fr": "En train jusqu’au village",
+          "de": "Mit der Bahn bis ins Dorf",
+          "it": "In treno fino al paese",
+          "ja": "村まで電車で"
+        },
+        "text": {
+          "es": "A Zermatt no se entra en auto: se deja en Täsch y se sigue en tren.",
+          "en": "Cars cannot enter Zermatt: leave yours in Täsch and take the train.",
+          "pt": "Não se entra de carro em Zermatt: deixe em Täsch e siga de trem.",
+          "fr": "Zermatt est sans voitures : laissez la vôtre à Täsch et prenez le train.",
+          "de": "Zermatt ist autofrei: Auto in Täsch abstellen und mit der Bahn weiterfahren.",
+          "it": "A Zermatt non si entra in auto: si lascia a Täsch e si prosegue in treno.",
+          "ja": "ツェルマットには車で入れません。テーシュに停めて電車に乗り換えます。"
+        },
+        "action": {
+          "es": "Cómo hacerlo",
+          "en": "How to do it",
+          "pt": "Como fazer",
+          "fr": "Comment faire",
+          "de": "So geht’s",
+          "it": "Come fare",
+          "ja": "行き方を見る"
+        },
+        "url": "https://zermatt.swiss/en/arrival",
+        "source": [
+          "https://zermatt.swiss/en/arrival"
+        ],
+        "checkedOn": "2026-12-31",
+        "directions": [
+          "from",
+          "to"
+        ]
+      }
+    ],
+    "moving": {
+      "season": "2026/27",
+      "checkedOn": "2026-12-31",
+      "validUntil": "2027-03-28",
+      "validUntilBasis": "source",
+      "items": [
+        {
+          "id": "ebus",
+          "title": {
+            "es": "Micros eléctricos",
+            "en": "Electric buses",
+            "pt": "Ônibus elétricos",
+            "fr": "Bus électriques",
+            "de": "Elektrobusse",
+            "it": "Autobus elettrici",
+            "ja": "電気バス"
+          },
+          "text": {
+            "es": "La línea verde pasa por todas las estaciones de base de los medios de elevación.",
+            "en": "The green line serves every valley station of the lifts.",
+            "pt": "A linha verde passa por todas as estações de base dos teleféricos.",
+            "fr": "La ligne verte dessert toutes les stations de départ des remontées.",
+            "de": "Die grüne Linie bedient alle Talstationen der Bergbahnen.",
+            "it": "La linea verde serve tutte le stazioni a valle degli impianti.",
+            "ja": "グリーン線はすべてのリフト乗り場を回ります。"
+          },
+          "action": {
+            "es": "Ver horarios",
+            "en": "See times",
+            "pt": "Ver horários",
+            "fr": "Voir les horaires",
+            "de": "Zeiten ansehen",
+            "it": "Vedi gli orari",
+            "ja": "時刻を見る"
+          },
+          "url": "https://gemeinde.zermatt.ch/mobilitaet-und-verkehr/e-bus",
+          "source": [
+            "https://gemeinde.zermatt.ch/mobilitaet-und-verkehr/e-bus"
+          ],
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    "campaign": "zermatt"
+  },
+  "12413e81-0c1b-4aa0-94e3-cc9b32838d78": {
+    "country": "Andorra",
+    "area": "Encamp",
+    "name": "Encamp",
+    "options": [
+      {
+        "id": "direct-bus",
+        "title": {
+          "es": "Barcelona en micro",
+          "en": "Barcelona by bus",
+          "pt": "Barcelona de ônibus",
+          "fr": "Barcelone en car",
+          "de": "Barcelona mit dem Bus",
+          "it": "Barcellona in autobus",
+          "ja": "バルセロナ：バス"
+        },
+        "text": {
+          "es": "Direct Bus, entre el aeropuerto y Andorra la Vella, todo el año.",
+          "en": "Direct Bus, between the airport and Andorra la Vella, all year.",
+          "pt": "Direct Bus, entre o aeroporto e Andorra la Vella, o ano todo.",
+          "fr": "Direct Bus, entre l’aéroport et Andorre-la-Vieille, toute l’année.",
+          "de": "Direct Bus, zwischen Flughafen und Andorra la Vella, ganzjährig.",
+          "it": "Direct Bus, tra l’aeroporto e Andorra la Vella, tutto l’anno.",
+          "ja": "Direct Bus。空港とアンドラ・ラ・ベリャの間を通年運行。"
+        },
+        "action": {
+          "es": "Ver horarios",
+          "en": "See times",
+          "pt": "Ver horários",
+          "fr": "Voir les horaires",
+          "de": "Zeiten ansehen",
+          "it": "Vedi gli orari",
+          "ja": "時刻を見る"
+        },
+        "url": "https://www.andorradirectbus.es/en/schedules",
+        "source": [
+          "https://www.andorradirectbus.es/en/schedules"
+        ],
+        "checkedOn": "2026-12-31",
+        "directions": [
+          "from",
+          "to"
+        ]
+      },
+      {
+        "id": "andbus",
+        "title": {
+          "es": "Toulouse en micro",
+          "en": "Toulouse by bus",
+          "pt": "Toulouse de ônibus",
+          "fr": "Toulouse en car",
+          "de": "Toulouse mit dem Bus",
+          "it": "Tolosa in autobus",
+          "ja": "トゥールーズ：バス"
+        },
+        "text": {
+          "es": "Andbus, desde el aeropuerto hasta Andorra.",
+          "en": "Andbus, from the airport to Andorra.",
+          "pt": "Andbus, do aeroporto até Andorra.",
+          "fr": "Andbus, de l’aéroport à Andorre.",
+          "de": "Andbus, vom Flughafen nach Andorra.",
+          "it": "Andbus, dall’aeroporto ad Andorra.",
+          "ja": "Andbus。空港からアンドラまで。"
+        },
+        "action": {
+          "es": "Ver horarios",
+          "en": "See times",
+          "pt": "Ver horários",
+          "fr": "Voir les horaires",
+          "de": "Zeiten ansehen",
+          "it": "Vedi gli orari",
+          "ja": "時刻を見る"
+        },
+        "url": "https://andbus.net/en/next-routes/aeroport-toulouse/",
+        "source": [
+          "https://andbus.net/en/next-routes/aeroport-toulouse/"
+        ],
+        "checkedOn": "2026-12-31",
+        "directions": [
+          "from"
+        ]
+      }
+    ],
+    "moving": {
+      "season": "2026/27",
+      "checkedOn": "2026-12-31",
+      "validUntil": "2027-03-31",
+      "validUntilBasis": "review",
+      "items": [
+        {
+          "id": "encamp",
+          "title": {
+            "es": "Micro al Funicamp",
+            "en": "Bus to the Funicamp",
+            "pt": "Ônibus para o Funicamp",
+            "fr": "Bus vers le Funicamp",
+            "de": "Bus zum Funicamp",
+            "it": "Autobus per il Funicamp",
+            "ja": "Funicamp行きバス"
+          },
+          "text": {
+            "es": "El micro del pueblo hasta la telecabina es gratis.",
+            "en": "The town bus to the gondola is free.",
+            "pt": "O ônibus da cidade até a telecabine é grátis.",
+            "fr": "Le bus communal jusqu’à la télécabine est gratuit.",
+            "de": "Der Ortsbus zur Gondelbahn ist kostenlos.",
+            "it": "L’autobus comunale fino alla telecabina è gratis.",
+            "ja": "ゴンドラ乗り場までの町営バスは無料。"
+          },
+          "action": {
+            "es": "Cómo funciona",
+            "en": "How it works",
+            "pt": "Como funciona",
+            "fr": "Comment ça marche",
+            "de": "So funktioniert’s",
+            "it": "Come funziona",
+            "ja": "利用方法"
+          },
+          "url": "https://www.grandvalira.com/en/how-get-there",
+          "source": [
+            "https://www.grandvalira.com/en/how-get-there"
+          ],
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "id": "ski-bus",
+          "title": {
+            "es": "Ski Bus entre estaciones",
+            "en": "Ski Bus between resorts",
+            "pt": "Ski Bus entre estações",
+            "fr": "Ski Bus entre stations",
+            "de": "Ski Bus zwischen den Skigebieten",
+            "it": "Ski Bus tra le stazioni",
+            "ja": "スキー場間のSki Bus"
+          },
+          "text": {
+            "es": "Gratis para clientes de Grandvalira Resorts, en días fijos. Se reserva antes.",
+            "en": "Free for Grandvalira Resorts customers, on set days. Book ahead.",
+            "pt": "Grátis para clientes da Grandvalira Resorts, em dias fixos. Reserve antes.",
+            "fr": "Gratuit pour les clients de Grandvalira Resorts, à jours fixes. À réserver à l’avance.",
+            "de": "Kostenlos für Gäste von Grandvalira Resorts, an festen Tagen. Vorab buchen.",
+            "it": "Gratis per i clienti di Grandvalira Resorts, in giorni fissi. Da prenotare prima.",
+            "ja": "Grandvalira Resortsの利用者は無料。決まった曜日に運行。要予約。"
+          },
+          "action": {
+            "es": "Cómo funciona",
+            "en": "How it works",
+            "pt": "Como funciona",
+            "fr": "Comment ça marche",
+            "de": "So funktioniert’s",
+            "it": "Come funziona",
+            "ja": "利用方法"
+          },
+          "url": "https://www.grandvalira.com/en/how-get-there",
+          "source": [
+            "https://www.grandvalira.com/en/how-get-there",
+            "https://www.palarinsal.com/en/resort/how-to-get-there"
+          ],
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    "campaign": "encamp"
+  },
+  "15baf8c6-3755-402b-835b-af14d48ccefe": {
+    "country": "Andorra",
+    "area": "Canillo",
+    "name": "Canillo",
+    "options": [
+      {
+        "id": "direct-bus",
+        "title": {
+          "es": "Barcelona en micro",
+          "en": "Barcelona by bus",
+          "pt": "Barcelona de ônibus",
+          "fr": "Barcelone en car",
+          "de": "Barcelona mit dem Bus",
+          "it": "Barcellona in autobus",
+          "ja": "バルセロナ：バス"
+        },
+        "text": {
+          "es": "Direct Bus, entre el aeropuerto y Andorra la Vella, todo el año.",
+          "en": "Direct Bus, between the airport and Andorra la Vella, all year.",
+          "pt": "Direct Bus, entre o aeroporto e Andorra la Vella, o ano todo.",
+          "fr": "Direct Bus, entre l’aéroport et Andorre-la-Vieille, toute l’année.",
+          "de": "Direct Bus, zwischen Flughafen und Andorra la Vella, ganzjährig.",
+          "it": "Direct Bus, tra l’aeroporto e Andorra la Vella, tutto l’anno.",
+          "ja": "Direct Bus。空港とアンドラ・ラ・ベリャの間を通年運行。"
+        },
+        "action": {
+          "es": "Ver horarios",
+          "en": "See times",
+          "pt": "Ver horários",
+          "fr": "Voir les horaires",
+          "de": "Zeiten ansehen",
+          "it": "Vedi gli orari",
+          "ja": "時刻を見る"
+        },
+        "url": "https://www.andorradirectbus.es/en/schedules",
+        "source": [
+          "https://www.andorradirectbus.es/en/schedules"
+        ],
+        "checkedOn": "2026-12-31",
+        "directions": [
+          "from",
+          "to"
+        ]
+      },
+      {
+        "id": "andbus",
+        "title": {
+          "es": "Toulouse en micro",
+          "en": "Toulouse by bus",
+          "pt": "Toulouse de ônibus",
+          "fr": "Toulouse en car",
+          "de": "Toulouse mit dem Bus",
+          "it": "Tolosa in autobus",
+          "ja": "トゥールーズ：バス"
+        },
+        "text": {
+          "es": "Andbus, desde el aeropuerto hasta Andorra.",
+          "en": "Andbus, from the airport to Andorra.",
+          "pt": "Andbus, do aeroporto até Andorra.",
+          "fr": "Andbus, de l’aéroport à Andorre.",
+          "de": "Andbus, vom Flughafen nach Andorra.",
+          "it": "Andbus, dall’aeroporto ad Andorra.",
+          "ja": "Andbus。空港からアンドラまで。"
+        },
+        "action": {
+          "es": "Ver horarios",
+          "en": "See times",
+          "pt": "Ver horários",
+          "fr": "Voir les horaires",
+          "de": "Zeiten ansehen",
+          "it": "Vedi gli orari",
+          "ja": "時刻を見る"
+        },
+        "url": "https://andbus.net/en/next-routes/aeroport-toulouse/",
+        "source": [
+          "https://andbus.net/en/next-routes/aeroport-toulouse/"
+        ],
+        "checkedOn": "2026-12-31",
+        "directions": [
+          "from"
+        ]
+      }
+    ],
+    "moving": {
+      "season": "2026/27",
+      "checkedOn": "2026-12-31",
+      "validUntil": "2027-03-31",
+      "validUntilBasis": "review",
+      "items": [
+        {
+          "id": "ski-bus",
+          "title": {
+            "es": "Ski Bus entre estaciones",
+            "en": "Ski Bus between resorts",
+            "pt": "Ski Bus entre estações",
+            "fr": "Ski Bus entre stations",
+            "de": "Ski Bus zwischen den Skigebieten",
+            "it": "Ski Bus tra le stazioni",
+            "ja": "スキー場間のSki Bus"
+          },
+          "text": {
+            "es": "Gratis para clientes de Grandvalira Resorts, en días fijos. Se reserva antes.",
+            "en": "Free for Grandvalira Resorts customers, on set days. Book ahead.",
+            "pt": "Grátis para clientes da Grandvalira Resorts, em dias fixos. Reserve antes.",
+            "fr": "Gratuit pour les clients de Grandvalira Resorts, à jours fixes. À réserver à l’avance.",
+            "de": "Kostenlos für Gäste von Grandvalira Resorts, an festen Tagen. Vorab buchen.",
+            "it": "Gratis per i clienti di Grandvalira Resorts, in giorni fissi. Da prenotare prima.",
+            "ja": "Grandvalira Resortsの利用者は無料。決まった曜日に運行。要予約。"
+          },
+          "action": {
+            "es": "Cómo funciona",
+            "en": "How it works",
+            "pt": "Como funciona",
+            "fr": "Comment ça marche",
+            "de": "So funktioniert’s",
+            "it": "Come funziona",
+            "ja": "利用方法"
+          },
+          "url": "https://www.grandvalira.com/en/how-get-there",
+          "source": [
+            "https://www.grandvalira.com/en/how-get-there",
+            "https://www.palarinsal.com/en/resort/how-to-get-there"
+          ],
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    "campaign": "canillo"
+  },
+  "037b20da-b2ac-45a4-9578-a41f1395729c": {
+    "country": "Andorra",
+    "area": "Encamp",
+    "name": "Pas de la Casa",
+    "options": [
+      {
+        "id": "direct-bus",
+        "title": {
+          "es": "Barcelona en micro",
+          "en": "Barcelona by bus",
+          "pt": "Barcelona de ônibus",
+          "fr": "Barcelone en car",
+          "de": "Barcelona mit dem Bus",
+          "it": "Barcellona in autobus",
+          "ja": "バルセロナ：バス"
+        },
+        "text": {
+          "es": "Direct Bus, entre el aeropuerto y Andorra la Vella, todo el año.",
+          "en": "Direct Bus, between the airport and Andorra la Vella, all year.",
+          "pt": "Direct Bus, entre o aeroporto e Andorra la Vella, o ano todo.",
+          "fr": "Direct Bus, entre l’aéroport et Andorre-la-Vieille, toute l’année.",
+          "de": "Direct Bus, zwischen Flughafen und Andorra la Vella, ganzjährig.",
+          "it": "Direct Bus, tra l’aeroporto e Andorra la Vella, tutto l’anno.",
+          "ja": "Direct Bus。空港とアンドラ・ラ・ベリャの間を通年運行。"
+        },
+        "action": {
+          "es": "Ver horarios",
+          "en": "See times",
+          "pt": "Ver horários",
+          "fr": "Voir les horaires",
+          "de": "Zeiten ansehen",
+          "it": "Vedi gli orari",
+          "ja": "時刻を見る"
+        },
+        "url": "https://www.andorradirectbus.es/en/schedules",
+        "source": [
+          "https://www.andorradirectbus.es/en/schedules"
+        ],
+        "checkedOn": "2026-12-31",
+        "directions": [
+          "from",
+          "to"
+        ]
+      },
+      {
+        "id": "andbus",
+        "title": {
+          "es": "Toulouse en micro",
+          "en": "Toulouse by bus",
+          "pt": "Toulouse de ônibus",
+          "fr": "Toulouse en car",
+          "de": "Toulouse mit dem Bus",
+          "it": "Tolosa in autobus",
+          "ja": "トゥールーズ：バス"
+        },
+        "text": {
+          "es": "Andbus, desde el aeropuerto hasta Andorra.",
+          "en": "Andbus, from the airport to Andorra.",
+          "pt": "Andbus, do aeroporto até Andorra.",
+          "fr": "Andbus, de l’aéroport à Andorre.",
+          "de": "Andbus, vom Flughafen nach Andorra.",
+          "it": "Andbus, dall’aeroporto ad Andorra.",
+          "ja": "Andbus。空港からアンドラまで。"
+        },
+        "action": {
+          "es": "Ver horarios",
+          "en": "See times",
+          "pt": "Ver horários",
+          "fr": "Voir les horaires",
+          "de": "Zeiten ansehen",
+          "it": "Vedi gli orari",
+          "ja": "時刻を見る"
+        },
+        "url": "https://andbus.net/en/next-routes/aeroport-toulouse/",
+        "source": [
+          "https://andbus.net/en/next-routes/aeroport-toulouse/"
+        ],
+        "checkedOn": "2026-12-31",
+        "directions": [
+          "from"
+        ]
+      }
+    ],
+    "moving": {
+      "season": "2026/27",
+      "checkedOn": "2026-12-31",
+      "validUntil": "2027-03-31",
+      "validUntilBasis": "review",
+      "items": [
+        {
+          "id": "ski-bus",
+          "title": {
+            "es": "Ski Bus entre estaciones",
+            "en": "Ski Bus between resorts",
+            "pt": "Ski Bus entre estações",
+            "fr": "Ski Bus entre stations",
+            "de": "Ski Bus zwischen den Skigebieten",
+            "it": "Ski Bus tra le stazioni",
+            "ja": "スキー場間のSki Bus"
+          },
+          "text": {
+            "es": "Gratis para clientes de Grandvalira Resorts, en días fijos. Se reserva antes.",
+            "en": "Free for Grandvalira Resorts customers, on set days. Book ahead.",
+            "pt": "Grátis para clientes da Grandvalira Resorts, em dias fixos. Reserve antes.",
+            "fr": "Gratuit pour les clients de Grandvalira Resorts, à jours fixes. À réserver à l’avance.",
+            "de": "Kostenlos für Gäste von Grandvalira Resorts, an festen Tagen. Vorab buchen.",
+            "it": "Gratis per i clienti di Grandvalira Resorts, in giorni fissi. Da prenotare prima.",
+            "ja": "Grandvalira Resortsの利用者は無料。決まった曜日に運行。要予約。"
+          },
+          "action": {
+            "es": "Cómo funciona",
+            "en": "How it works",
+            "pt": "Como funciona",
+            "fr": "Comment ça marche",
+            "de": "So funktioniert’s",
+            "it": "Come funziona",
+            "ja": "利用方法"
+          },
+          "url": "https://www.grandvalira.com/en/how-get-there",
+          "source": [
+            "https://www.grandvalira.com/en/how-get-there",
+            "https://www.palarinsal.com/en/resort/how-to-get-there"
+          ],
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    "campaign": "pas-de-la-casa"
+  },
+  "1d62459d-de37-457a-abb6-fa9cc88f54bc": {
+    "country": "Andorra",
+    "area": "La Massana",
+    "name": "Arinsal",
+    "options": [
+      {
+        "id": "direct-bus",
+        "title": {
+          "es": "Barcelona en micro",
+          "en": "Barcelona by bus",
+          "pt": "Barcelona de ônibus",
+          "fr": "Barcelone en car",
+          "de": "Barcelona mit dem Bus",
+          "it": "Barcellona in autobus",
+          "ja": "バルセロナ：バス"
+        },
+        "text": {
+          "es": "Direct Bus, entre el aeropuerto y Andorra la Vella, todo el año.",
+          "en": "Direct Bus, between the airport and Andorra la Vella, all year.",
+          "pt": "Direct Bus, entre o aeroporto e Andorra la Vella, o ano todo.",
+          "fr": "Direct Bus, entre l’aéroport et Andorre-la-Vieille, toute l’année.",
+          "de": "Direct Bus, zwischen Flughafen und Andorra la Vella, ganzjährig.",
+          "it": "Direct Bus, tra l’aeroporto e Andorra la Vella, tutto l’anno.",
+          "ja": "Direct Bus。空港とアンドラ・ラ・ベリャの間を通年運行。"
+        },
+        "action": {
+          "es": "Ver horarios",
+          "en": "See times",
+          "pt": "Ver horários",
+          "fr": "Voir les horaires",
+          "de": "Zeiten ansehen",
+          "it": "Vedi gli orari",
+          "ja": "時刻を見る"
+        },
+        "url": "https://www.andorradirectbus.es/en/schedules",
+        "source": [
+          "https://www.andorradirectbus.es/en/schedules"
+        ],
+        "checkedOn": "2026-12-31",
+        "directions": [
+          "from",
+          "to"
+        ]
+      },
+      {
+        "id": "andbus",
+        "title": {
+          "es": "Toulouse en micro",
+          "en": "Toulouse by bus",
+          "pt": "Toulouse de ônibus",
+          "fr": "Toulouse en car",
+          "de": "Toulouse mit dem Bus",
+          "it": "Tolosa in autobus",
+          "ja": "トゥールーズ：バス"
+        },
+        "text": {
+          "es": "Andbus, desde el aeropuerto hasta Andorra.",
+          "en": "Andbus, from the airport to Andorra.",
+          "pt": "Andbus, do aeroporto até Andorra.",
+          "fr": "Andbus, de l’aéroport à Andorre.",
+          "de": "Andbus, vom Flughafen nach Andorra.",
+          "it": "Andbus, dall’aeroporto ad Andorra.",
+          "ja": "Andbus。空港からアンドラまで。"
+        },
+        "action": {
+          "es": "Ver horarios",
+          "en": "See times",
+          "pt": "Ver horários",
+          "fr": "Voir les horaires",
+          "de": "Zeiten ansehen",
+          "it": "Vedi gli orari",
+          "ja": "時刻を見る"
+        },
+        "url": "https://andbus.net/en/next-routes/aeroport-toulouse/",
+        "source": [
+          "https://andbus.net/en/next-routes/aeroport-toulouse/"
+        ],
+        "checkedOn": "2026-12-31",
+        "directions": [
+          "from"
+        ]
+      }
+    ],
+    "moving": {
+      "season": "2026/27",
+      "checkedOn": "2026-12-31",
+      "validUntil": "2027-03-31",
+      "validUntilBasis": "review",
+      "items": [
+        {
+          "id": "linea-roja",
+          "title": {
+            "es": "Micro entre Arinsal y La Massana",
+            "en": "Bus between Arinsal and La Massana",
+            "pt": "Ônibus entre Arinsal e La Massana",
+            "fr": "Navette entre Arinsal et La Massana",
+            "de": "Bus zwischen Arinsal und La Massana",
+            "it": "Autobus tra Arinsal e La Massana",
+            "ja": "アリンサル〜ラ・マサナのバス"
+          },
+          "text": {
+            "es": "Gratis con el pase de esquí, sin reserva.",
+            "en": "Free with the ski pass, no booking needed.",
+            "pt": "Grátis com o passe de esqui, sem reserva.",
+            "fr": "Gratuite avec le forfait de ski, sans réservation.",
+            "de": "Kostenlos mit dem Skipass, ohne Buchung.",
+            "it": "Gratis con lo skipass, senza prenotazione.",
+            "ja": "スキーパスで無料。予約不要。"
+          },
+          "action": {
+            "es": "Cómo funciona",
+            "en": "How it works",
+            "pt": "Como funciona",
+            "fr": "Comment ça marche",
+            "de": "So funktioniert’s",
+            "it": "Come funziona",
+            "ja": "利用方法"
+          },
+          "url": "https://www.palarinsal.com/en/resort/how-to-get-there",
+          "source": [
+            "https://www.palarinsal.com/en/resort/how-to-get-there"
+          ],
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "id": "ski-bus",
+          "title": {
+            "es": "Ski Bus entre estaciones",
+            "en": "Ski Bus between resorts",
+            "pt": "Ski Bus entre estações",
+            "fr": "Ski Bus entre stations",
+            "de": "Ski Bus zwischen den Skigebieten",
+            "it": "Ski Bus tra le stazioni",
+            "ja": "スキー場間のSki Bus"
+          },
+          "text": {
+            "es": "Gratis para clientes de Grandvalira Resorts, en días fijos. Se reserva antes.",
+            "en": "Free for Grandvalira Resorts customers, on set days. Book ahead.",
+            "pt": "Grátis para clientes da Grandvalira Resorts, em dias fixos. Reserve antes.",
+            "fr": "Gratuit pour les clients de Grandvalira Resorts, à jours fixes. À réserver à l’avance.",
+            "de": "Kostenlos für Gäste von Grandvalira Resorts, an festen Tagen. Vorab buchen.",
+            "it": "Gratis per i clienti di Grandvalira Resorts, in giorni fissi. Da prenotare prima.",
+            "ja": "Grandvalira Resortsの利用者は無料。決まった曜日に運行。要予約。"
+          },
+          "action": {
+            "es": "Cómo funciona",
+            "en": "How it works",
+            "pt": "Como funciona",
+            "fr": "Comment ça marche",
+            "de": "So funktioniert’s",
+            "it": "Come funziona",
+            "ja": "利用方法"
+          },
+          "url": "https://www.grandvalira.com/en/how-get-there",
+          "source": [
+            "https://www.grandvalira.com/en/how-get-there",
+            "https://www.palarinsal.com/en/resort/how-to-get-there"
+          ],
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    "campaign": "arinsal"
+  },
+  "c8380a46-168b-4dec-a4cf-6cd3ea70bf00": {
+    "country": "Andorra",
+    "area": "La Massana",
+    "name": "La Massana",
+    "options": [
+      {
+        "id": "direct-bus",
+        "title": {
+          "es": "Barcelona en micro",
+          "en": "Barcelona by bus",
+          "pt": "Barcelona de ônibus",
+          "fr": "Barcelone en car",
+          "de": "Barcelona mit dem Bus",
+          "it": "Barcellona in autobus",
+          "ja": "バルセロナ：バス"
+        },
+        "text": {
+          "es": "Direct Bus, entre el aeropuerto y Andorra la Vella, todo el año.",
+          "en": "Direct Bus, between the airport and Andorra la Vella, all year.",
+          "pt": "Direct Bus, entre o aeroporto e Andorra la Vella, o ano todo.",
+          "fr": "Direct Bus, entre l’aéroport et Andorre-la-Vieille, toute l’année.",
+          "de": "Direct Bus, zwischen Flughafen und Andorra la Vella, ganzjährig.",
+          "it": "Direct Bus, tra l’aeroporto e Andorra la Vella, tutto l’anno.",
+          "ja": "Direct Bus。空港とアンドラ・ラ・ベリャの間を通年運行。"
+        },
+        "action": {
+          "es": "Ver horarios",
+          "en": "See times",
+          "pt": "Ver horários",
+          "fr": "Voir les horaires",
+          "de": "Zeiten ansehen",
+          "it": "Vedi gli orari",
+          "ja": "時刻を見る"
+        },
+        "url": "https://www.andorradirectbus.es/en/schedules",
+        "source": [
+          "https://www.andorradirectbus.es/en/schedules"
+        ],
+        "checkedOn": "2026-12-31",
+        "directions": [
+          "from",
+          "to"
+        ]
+      },
+      {
+        "id": "andbus",
+        "title": {
+          "es": "Toulouse en micro",
+          "en": "Toulouse by bus",
+          "pt": "Toulouse de ônibus",
+          "fr": "Toulouse en car",
+          "de": "Toulouse mit dem Bus",
+          "it": "Tolosa in autobus",
+          "ja": "トゥールーズ：バス"
+        },
+        "text": {
+          "es": "Andbus, desde el aeropuerto hasta Andorra.",
+          "en": "Andbus, from the airport to Andorra.",
+          "pt": "Andbus, do aeroporto até Andorra.",
+          "fr": "Andbus, de l’aéroport à Andorre.",
+          "de": "Andbus, vom Flughafen nach Andorra.",
+          "it": "Andbus, dall’aeroporto ad Andorra.",
+          "ja": "Andbus。空港からアンドラまで。"
+        },
+        "action": {
+          "es": "Ver horarios",
+          "en": "See times",
+          "pt": "Ver horários",
+          "fr": "Voir les horaires",
+          "de": "Zeiten ansehen",
+          "it": "Vedi gli orari",
+          "ja": "時刻を見る"
+        },
+        "url": "https://andbus.net/en/next-routes/aeroport-toulouse/",
+        "source": [
+          "https://andbus.net/en/next-routes/aeroport-toulouse/"
+        ],
+        "checkedOn": "2026-12-31",
+        "directions": [
+          "from"
+        ]
+      }
+    ],
+    "moving": {
+      "season": "2026/27",
+      "checkedOn": "2026-12-31",
+      "validUntil": "2027-03-31",
+      "validUntilBasis": "review",
+      "items": [
+        {
+          "id": "linea-roja",
+          "title": {
+            "es": "Micro entre Arinsal y La Massana",
+            "en": "Bus between Arinsal and La Massana",
+            "pt": "Ônibus entre Arinsal e La Massana",
+            "fr": "Navette entre Arinsal et La Massana",
+            "de": "Bus zwischen Arinsal und La Massana",
+            "it": "Autobus tra Arinsal e La Massana",
+            "ja": "アリンサル〜ラ・マサナのバス"
+          },
+          "text": {
+            "es": "Gratis con el pase de esquí, sin reserva.",
+            "en": "Free with the ski pass, no booking needed.",
+            "pt": "Grátis com o passe de esqui, sem reserva.",
+            "fr": "Gratuite avec le forfait de ski, sans réservation.",
+            "de": "Kostenlos mit dem Skipass, ohne Buchung.",
+            "it": "Gratis con lo skipass, senza prenotazione.",
+            "ja": "スキーパスで無料。予約不要。"
+          },
+          "action": {
+            "es": "Cómo funciona",
+            "en": "How it works",
+            "pt": "Como funciona",
+            "fr": "Comment ça marche",
+            "de": "So funktioniert’s",
+            "it": "Come funziona",
+            "ja": "利用方法"
+          },
+          "url": "https://www.palarinsal.com/en/resort/how-to-get-there",
+          "source": [
+            "https://www.palarinsal.com/en/resort/how-to-get-there"
+          ],
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "id": "ski-bus",
+          "title": {
+            "es": "Ski Bus entre estaciones",
+            "en": "Ski Bus between resorts",
+            "pt": "Ski Bus entre estações",
+            "fr": "Ski Bus entre stations",
+            "de": "Ski Bus zwischen den Skigebieten",
+            "it": "Ski Bus tra le stazioni",
+            "ja": "スキー場間のSki Bus"
+          },
+          "text": {
+            "es": "Gratis para clientes de Grandvalira Resorts, en días fijos. Se reserva antes.",
+            "en": "Free for Grandvalira Resorts customers, on set days. Book ahead.",
+            "pt": "Grátis para clientes da Grandvalira Resorts, em dias fixos. Reserve antes.",
+            "fr": "Gratuit pour les clients de Grandvalira Resorts, à jours fixes. À réserver à l’avance.",
+            "de": "Kostenlos für Gäste von Grandvalira Resorts, an festen Tagen. Vorab buchen.",
+            "it": "Gratis per i clienti di Grandvalira Resorts, in giorni fissi. Da prenotare prima.",
+            "ja": "Grandvalira Resortsの利用者は無料。決まった曜日に運行。要予約。"
+          },
+          "action": {
+            "es": "Cómo funciona",
+            "en": "How it works",
+            "pt": "Como funciona",
+            "fr": "Comment ça marche",
+            "de": "So funktioniert’s",
+            "it": "Come funziona",
+            "ja": "利用方法"
+          },
+          "url": "https://www.grandvalira.com/en/how-get-there",
+          "source": [
+            "https://www.grandvalira.com/en/how-get-there",
+            "https://www.palarinsal.com/en/resort/how-to-get-there"
+          ],
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    "campaign": "la-massana"
+  },
+  "220631f3-e734-48be-a05b-eae10caa9e2a": {
+    "country": "United States",
+    "area": "Colorado",
+    "name": "Vail",
+    "options": [
+      {
+        "id": "epic",
+        "title": {
+          "es": "Denver y Eagle en combi",
+          "en": "Denver and Eagle by shuttle",
+          "pt": "Denver e Eagle de van",
+          "fr": "Denver et Eagle en navette",
+          "de": "Denver und Eagle mit dem Shuttle",
+          "it": "Denver ed Eagle in navetta",
+          "ja": "デンバー・イーグル：シャトル"
+        },
+        "text": {
+          "es": "Epic Mountain Express, compartida o privada. Se reserva antes.",
+          "en": "Epic Mountain Express, shared or private. Book ahead.",
+          "pt": "Epic Mountain Express, compartilhada ou privada. Reserve antes.",
+          "fr": "Epic Mountain Express, partagée ou privée. À réserver à l’avance.",
+          "de": "Epic Mountain Express, geteilt oder privat. Vorab buchen.",
+          "it": "Epic Mountain Express, condivisa o privata. Da prenotare prima.",
+          "ja": "Epic Mountain Express。乗合または専用。要予約。"
+        },
+        "action": {
+          "es": "Ver traslados",
+          "en": "See transfers",
+          "pt": "Ver traslados",
+          "fr": "Voir les transferts",
+          "de": "Transfers ansehen",
+          "it": "Vedi i transfer",
+          "ja": "送迎を見る"
+        },
+        "url": "https://www.epicmountainexpress.com/",
+        "source": [
+          "https://www.epicmountainexpress.com/",
+          "https://www.vail.com/explore-the-resort/about-the-resort/getting-here.aspx"
+        ],
+        "checkedOn": "2026-12-31",
+        "directions": [
+          "from",
+          "to"
+        ]
+      }
+    ],
+    "moving": {
+      "season": "2026/27",
+      "checkedOn": "2026-12-31",
+      "validUntil": "2027-04-15",
+      "validUntilBasis": "review",
+      "items": [
+        {
+          "id": "town-bus",
+          "title": {
+            "es": "Micros de Vail",
+            "en": "Vail buses",
+            "pt": "Ônibus de Vail",
+            "fr": "Bus de Vail",
+            "de": "Busse in Vail",
+            "it": "Autobus di Vail",
+            "ja": "ベイルのバス"
+          },
+          "text": {
+            "es": "Gratis para todos, todo el año.",
+            "en": "Free for everyone, all year.",
+            "pt": "Grátis para todos, o ano todo.",
+            "fr": "Gratuits pour tous, toute l’année.",
+            "de": "Kostenlos für alle, ganzjährig.",
+            "it": "Gratis per tutti, tutto l’anno.",
+            "ja": "どなたでも通年無料。"
+          },
+          "action": {
+            "es": "Ver horarios",
+            "en": "See times",
+            "pt": "Ver horários",
+            "fr": "Voir les horaires",
+            "de": "Zeiten ansehen",
+            "it": "Vedi gli orari",
+            "ja": "時刻を見る"
+          },
+          "url": "https://www.vail.gov/government/departments/transportation-services/bus-information",
+          "source": [
+            "https://vail.gov/government/departments/transportation-services/bus-information/bus-schedule-winter",
+            "https://www.vail.com/explore-the-resort/about-the-resort/getting-here.aspx"
+          ],
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    "campaign": "vail"
   }
 }

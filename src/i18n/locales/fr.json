@@ -576,15 +576,24 @@
     "englishOnly": "Cette page est disponible en anglais."
   },
   "transfer": {
-    "title": "De l’aéroport à {{place}}",
-    "subtitle": "Le trajet et les moyens de le faire.",
+    "title": "Entre l’aéroport et {{place}}",
     "from": "Depuis {{airport}} ({{code}})",
-    "route": "Voir le trajet",
-    "routeLabel": "Voir le trajet de {{airport}} à {{place}}, s’ouvre dans un nouvel onglet",
-    "note": "Le trajet s’ouvre dans Google Maps, en voiture et en transports en commun lorsque les données existent.",
-    "optionsTitle": "Transferts et cars",
+    "note": "Le trajet s’ouvre dans Google Maps. Tous les cars et trains n’y figurent pas.",
+    "optionsTitle": "Cars, trains et transferts",
     "mailSubject": "Demande de transfert : {{place}}",
     "mailHello": "Bonjour, je souhaite me renseigner sur le transfert privé vers {{place}}.",
-    "mailAirport": "Aéroport :"
+    "mailAirport": "Aéroport :",
+    "car": "En voiture",
+    "transit": "En car ou en train",
+    "carLabel": "En voiture, {{from}} à {{to}}, s’ouvre dans un nouvel onglet",
+    "transitLabel": "En car ou en train, {{from}} à {{to}}, s’ouvre dans un nouvel onglet",
+    "direction": "Sens du trajet",
+    "outbound": "Aller",
+    "return": "Retour",
+    "to": "Jusqu’à {{airport}} ({{code}})"
+  },
+  "moving": {
+    "title": "Se déplacer à {{place}}",
+    "checked": "Saison {{season}}. Vérifié le {{date}}."
   }
 }

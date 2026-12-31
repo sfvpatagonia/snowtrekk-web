@@ -1,6 +1,7 @@
 // Checks src/guiaDestino.json (or the file given as argument): npm run check:guide
 import { existsSync, readFileSync } from "node:fs";
 import { SUPPORTED_LANGUAGES } from "../src/i18n/languages.js";
+import { fetchGuide, matches } from "./match-destination.mjs";
 
 const file = process.argv[2] ?? new URL("../src/guiaDestino.json", import.meta.url);
 const { destinations } = JSON.parse(readFileSync(file, "utf8"));
@@ -143,19 +144,39 @@ for (const [id, { lat, lng, country, baseTown }] of Object.entries(stayPlaces)) 
   if (baseTown !== undefined && !baseTown.trim?.()) errors.push(`stayPlaces ${id}: empty baseTown`);
 }
 
-// Curated transfers by destination (src/transferOptions.json, or the file given as fourth argument).
+// Curated transport by destination (src/transferOptions.json, or the file given as fourth argument).
+// Country, area and name must give exactly one destination of the live guide: this part needs network.
 const transfers = JSON.parse(readFileSync(process.argv[5] ?? new URL("../src/transferOptions.json", import.meta.url), "utf8"));
-for (const [id, { options, note }] of Object.entries(transfers)) {
-  const at = `transfers ${id}`;
-  if (!stayPlaces[id]) errors.push(`${at}: the destination has no point in stayPlaces`);
+const guide = await fetchGuide().catch((error) => {
+  errors.push(`transfers: the guide API did not answer (${error.message})`);
+});
+const today = new Date().toLocaleDateString("en-CA");
+for (const [id, entry] of Object.entries(transfers)) {
+  const at = `transfers ${entry.name}`;
+  const { options = [], note, moving } = entry;
+  if (guide) {
+    const found = matches(guide, entry);
+    if (found.length !== 1 || found[0].id !== id) errors.push(`${at}: ${found.length} destinations match ${entry.country}, ${entry.area}, ${entry.name}`);
+  }
+  const items = [...options, ...(moving?.items ?? [])];
   unique(options, `${at}.options`);
-  const texts = [["note", note], ...options.flatMap((o) => ["title", "text", "action"].map((key) => [`${o.id}.${key}`, o[key]]))];
+  unique(moving?.items ?? [], `${at}.moving.items`);
+  if (options.length && !stayPlaces[id]) errors.push(`${at}: the destination has no point in stayPlaces`);
+  const texts = [...(note ? [["note", note]] : []), ...items.flatMap((o) => ["title", "text", "action"].map((key) => [`${o.id}.${key}`, o[key]]))];
   for (const [path, value] of texts)
     for (const lang of SUPPORTED_LANGUAGES) if (!value?.[lang]?.trim?.()) errors.push(`${at}.${path}: missing ${lang}`);
-  for (const option of options) {
-    if (!option.id) errors.push(`${at}: an option has no id`);
-    if (Boolean(option.email) === Boolean(option.url)) errors.push(`${at}.${option.id}: exactly one of email or url`);
-    else if (option.url && !option.url.startsWith("https://")) errors.push(`${at}.${option.id}: not https`);
+  for (const item of items) {
+    if (!item.id) errors.push(`${at}: an item has no id`);
+    for (const key of ["source", "checkedOn"]) if (!item[key]) errors.push(`${at}.${item.id}: missing ${key}`);
+    if (!item.email === !item.url) errors.push(`${at}.${item.id}: exactly one of url or email`);
+    else if (item.url && !item.url.startsWith("https://")) errors.push(`${at}.${item.id}: not https`);
+  }
+  for (const option of options)
+    if (!option.directions?.length || option.directions.some((d) => d !== "from" && d !== "to")) errors.push(`${at}.${option.id}: directions`);
+  if (moving) {
+    for (const key of ["season", "checkedOn", "validUntil"]) if (!moving[key]) errors.push(`${at}.moving: missing ${key}`);
+    // hidden on the page from then on; it must not stop an unrelated deploy
+    if (moving.validUntil < today) console.warn(`warning: ${at}.moving expired on ${moving.validUntil}`);
   }
 }
 

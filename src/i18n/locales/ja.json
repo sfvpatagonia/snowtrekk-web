@@ -565,15 +565,24 @@
     "englishOnly": "このページは英語で表示されています。"
   },
   "transfer": {
-    "title": "空港から{{place}}へ",
-    "subtitle": "ルートと移動手段。",
+    "title": "空港と{{place}}の間",
     "from": "{{airport}}（{{code}}）から",
-    "route": "ルートを見る",
-    "routeLabel": "{{airport}}から{{place}}までのルートを見る（新しいタブで開きます）",
-    "note": "ルートはGoogle マップで開きます。車のほか、データがある地域では公共交通機関も表示されます。",
-    "optionsTitle": "送迎とバス",
+    "note": "ルートはGoogle マップで開きます。すべてのバスや電車が載っているわけではありません。",
+    "optionsTitle": "バス・電車・送迎",
     "mailSubject": "送迎のお問い合わせ：{{place}}",
     "mailHello": "こんにちは。{{place}}までの専用送迎について問い合わせます。",
-    "mailAirport": "空港："
+    "mailAirport": "空港：",
+    "car": "車で",
+    "transit": "バス・電車で",
+    "carLabel": "車で：{{from}}から{{to}}まで（新しいタブで開きます）",
+    "transitLabel": "バス・電車で：{{from}}から{{to}}まで（新しいタブで開きます）",
+    "direction": "移動の方向",
+    "outbound": "行き",
+    "return": "帰り",
+    "to": "{{airport}}（{{code}}）まで"
+  },
+  "moving": {
+    "title": "{{place}}での移動",
+    "checked": "{{season}}シーズン。{{date}}確認。"
   }
 }
