@@ -381,7 +381,8 @@
     "errKey": "Security key verification failed",
     "errKeyCancel": "Cancelled or timed out. Try again.",
     "notActivated": "Haven't activated your account yet?",
-    "registerBusiness": "Register your business"
+    "registerBusiness": "Register your business",
+    "joinAge": "By creating the account you confirm that you are 18 or older."
   },
   "reset": {
     "title": "Recover password",
@@ -506,7 +507,7 @@
         "Depending on what you do on Snowtrekk:"
       ],
       "li": [
-        "Visiting the site: a random identifier stored in your browser, language, device type, browser, landing page, the page you came from and campaign tags (UTM). Used to count visits.",
+        "Visiting the site, only if you accept visit counting: a random identifier stored in your browser, language, device type, browser, landing page, the page you came from and campaign tags (UTM). Used to count visits.",
         "Creating an account or completing your profile: email, first and last name, country, phone, date of birth, photo, encrypted password and whether you want news. Used to give you access and handle your requests.",
         "Signing in: your IP address, as a security record.",
         "Booking or buying: the order, the messages with the store and, for each participant, first and last name, age, phone, email and, if you enter it, passport number. We do not ask for card details.",
@@ -523,13 +524,13 @@
         "Account, bookings and purchases: performing the service you ask for.",
         "News and offers: your consent, which you can withdraw.",
         "Security and abuse prevention: legitimate interest.",
-        "Visit counting: [CONFIRMAR: legal basis. Today it runs even if you reject cookies]."
+        "Visit counting: your consent. If you do not give it, the visit is not counted; you can change it at any time from “Cookies”, at the bottom of the site."
       ]
     },
     "cookies": {
       "title": "Cookies and browser storage",
       "p": [
-        "Important: today the choices in the cookie notice are saved, but they do not switch anything on or off. Visit counting works even if you choose “Reject”. You can delete or block cookies and site data in your browser; without them you will not be able to stay signed in.",
+        "What the site needs to work is always used. Visit counting starts only if you accept it; if you reject it or turn it off later, we delete the identifier from your browser. You can change your choice from “Cookies”, at the bottom of the site. You can also delete or block cookies and data in your browser; without the necessary ones you will not be able to stay signed in.",
         "Some pages load fonts from Google Fonts, so Google receives your IP address."
       ],
       "head": [
@@ -565,7 +566,7 @@
         ],
         [
           "st_session_id (local storage)",
-          "Visit counting",
+          "Visit counting, only if you accept",
           "Until you delete it"
         ],
         [
@@ -574,8 +575,13 @@
           "Until you delete it"
         ],
         [
-          "st_tracked, st_opening_seen (session storage)",
-          "Avoids counting a visit twice or repeating the opening screen",
+          "st_tracked (session storage)",
+          "Avoids counting a visit twice, only if you accept",
+          "Until you close the tab"
+        ],
+        [
+          "st_opening_seen (session storage)",
+          "Avoids repeating the opening screen",
           "Until you close the tab"
         ]
       ]
@@ -590,7 +596,7 @@
         "Booking sites, WhatsApp or maps: what is described below or what you send when you use those links. A video from another site may collect data under that site's policy."
       ],
       "p": [
-        "Safeguards for transfers outside your country: [CONFIRMAR: applicable safeguards]."
+        "We receive your data directly from you and it is stored outside the European Union. The contracts of Amazon Web Services and Anthropic include the European Commission's standard contractual clauses. Booking data is sent to the store, whatever country it is in, because without it the store cannot serve you."
       ]
     },
     "retention": {
@@ -598,9 +604,9 @@
       "li": [
         "Session: up to 180 days. Email sign-in link: 24 hours.",
         "Database backups: 7 days.",
-        "Account, orders, visits, sign-in records, messages and Track data: the system does not delete them on its own. [CONFIRMAR: retention periods].",
-        "Server logs: [CONFIRMAR: period].",
-        "Chat questions held by Anthropic: [CONFIRMAR: period]."
+        "Account, orders, sign-in records, messages, visits and Track data: today the system does not delete them on its own and there is no fixed period. We keep them as long as they are needed to give you the service or to meet legal obligations. You can ask us to delete them by writing to info@snowtrekk.com.",
+        "Server technical logs: today they have no fixed period defined.",
+        "Chat questions: Anthropic states that it deletes them within 30 days. It may keep them longer if the law requires it or if it detects use against its rules (up to 2 years)."
       ]
     },
     "rights": {
@@ -619,7 +625,7 @@
     "minors": {
       "title": "Minors",
       "p": [
-        "The site does not check age. A booking may include participants who are minors, with the details entered by the person booking. [CONFIRMAR: minimum age to hold an account]. If you are a parent or guardian and want us to delete a minor's data, write to us."
+        "The site does not check age. A booking may include participants who are minors, with the details entered by the person booking. You must be over 18 to have an account. If you are a parent or guardian and want us to delete a minor's data, write to us."
       ]
     },
     "links": {

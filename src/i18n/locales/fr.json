@@ -303,7 +303,8 @@
     "errKey": "Échec de la vérification de la clé de sécurité",
     "errKeyCancel": "Annulé ou délai dépassé. Réessayez.",
     "notActivated": "Vous n’avez pas encore activé votre compte ?",
-    "registerBusiness": "Inscrivez votre activité"
+    "registerBusiness": "Inscrivez votre activité",
+    "joinAge": "En créant le compte, vous confirmez avoir 18 ans ou plus."
   },
   "reset": {
     "title": "Récupérer le mot de passe",

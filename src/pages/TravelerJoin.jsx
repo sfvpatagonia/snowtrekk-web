@@ -150,6 +150,8 @@ function TravelerJoin() {
                 {translate(isTrekkerLogin ? loginError : error)}
               </p>
 
+              {!isTrekkerLogin && <p className="text-sm text-center">{t("auth.joinAge")}</p>}
+
               <button className="button" disabled={busy}>
                 {isTrekkerLogin
                   ? busy

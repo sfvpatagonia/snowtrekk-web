@@ -303,7 +303,8 @@
     "errKey": "Überprüfung des Sicherheitsschlüssels fehlgeschlagen",
     "errKeyCancel": "Abgebrochen oder Zeit abgelaufen. Bitte versuchen Sie es erneut.",
     "notActivated": "Konto noch nicht aktiviert?",
-    "registerBusiness": "Betrieb registrieren"
+    "registerBusiness": "Betrieb registrieren",
+    "joinAge": "Mit dem Erstellen des Kontos bestätigst du, dass du mindestens 18 Jahre alt bist."
   },
   "reset": {
     "title": "Passwort zurücksetzen",

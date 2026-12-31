@@ -303,7 +303,8 @@
     "errKey": "Falha na verificação da chave de segurança",
     "errKeyCancel": "Cancelado ou tempo esgotado. Tente novamente.",
     "notActivated": "Ainda não ativou sua conta?",
-    "registerBusiness": "Cadastre sua empresa"
+    "registerBusiness": "Cadastre sua empresa",
+    "joinAge": "Ao criar a conta, você confirma que tem 18 anos ou mais."
   },
   "reset": {
     "title": "Recuperar senha",

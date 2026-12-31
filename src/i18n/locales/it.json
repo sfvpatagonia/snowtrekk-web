@@ -303,7 +303,8 @@
     "errKey": "Verifica della chiave di sicurezza non riuscita",
     "errKeyCancel": "Operazione annullata o scaduta. Riprova.",
     "notActivated": "Non hai ancora attivato il tuo account?",
-    "registerBusiness": "Registra la tua attività"
+    "registerBusiness": "Registra la tua attività",
+    "joinAge": "Creando l’account confermi di avere almeno 18 anni."
   },
   "reset": {
     "title": "Recupera password",

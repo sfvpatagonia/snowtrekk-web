@@ -543,7 +543,8 @@
     "errKey": "No se pudo verificar la llave de seguridad",
     "errKeyCancel": "Se canceló o venció el tiempo. Probá de nuevo.",
     "notActivated": "¿Todavía no activaste tu cuenta?",
-    "registerBusiness": "Registrá tu negocio"
+    "registerBusiness": "Registrá tu negocio",
+    "joinAge": "Al crear la cuenta confirmás que tenés 18 años o más."
   },
   "reset": {
     "title": "Recuperar contraseña",
@@ -668,7 +669,7 @@
         "Según lo que hagas en Snowtrekk:"
       ],
       "li": [
-        "Al visitar el sitio: un identificador aleatorio guardado en tu navegador, idioma, tipo de equipo, navegador, página de entrada, página de la que llegaste y etiquetas de campaña (UTM). Sirve para contar visitas.",
+        "Al visitar el sitio, solo si aceptás el conteo: un identificador aleatorio guardado en tu navegador, idioma, tipo de equipo, navegador, página de entrada, página de la que llegaste y etiquetas de campaña (UTM). Sirve para contar visitas.",
         "Al crear una cuenta o completar tu perfil: email, nombre, apellido, país, teléfono, fecha de nacimiento, foto, contraseña cifrada y si querés recibir novedades. Sirve para darte acceso y atender tus pedidos.",
         "Al iniciar sesión: la dirección IP, como registro de seguridad.",
         "Al reservar o comprar: el pedido, los mensajes con la tienda y, de cada participante, nombre, apellido, edad, teléfono, email y, si lo cargás, número de pasaporte. No pedimos datos de tarjeta.",
@@ -685,13 +686,13 @@
         "Cuenta, reservas y compras: ejecución del servicio que pedís.",
         "Novedades y ofertas: tu consentimiento, que podés retirar.",
         "Seguridad y prevención de abusos: interés legítimo.",
-        "Conteo de visitas: [CONFIRMAR: base legal. Hoy se hace aunque rechaces las cookies]."
+        "Conteo de visitas: tu consentimiento. Si no lo das, no se cuenta; podés cambiarlo cuando quieras desde «Cookies», al pie del sitio."
       ]
     },
     "cookies": {
       "title": "Cookies y almacenamiento en tu navegador",
       "p": [
-        "Importante: hoy las opciones del aviso de cookies se guardan, pero no activan ni apagan nada. El conteo de visitas funciona aunque elijas «Rechazar». Podés borrar o bloquear cookies y datos del sitio desde tu navegador; sin ellos no vas a poder mantener la sesión.",
+        "Lo necesario para que el sitio funcione se usa siempre. El conteo de visitas empieza solo si lo aceptás; si lo rechazás o lo apagás después, borramos el identificador de tu navegador. Podés cambiar tu elección desde «Cookies», al pie del sitio. También podés borrar o bloquear cookies y datos desde tu navegador; sin las necesarias no vas a poder mantener la sesión.",
         "Algunas páginas cargan letras desde Google Fonts, así que Google recibe tu dirección IP."
       ],
       "head": [
@@ -727,7 +728,7 @@
         ],
         [
           "st_session_id (almacenamiento local)",
-          "Contar visitas",
+          "Contar visitas, solo si aceptás",
           "Hasta que lo borres"
         ],
         [
@@ -736,8 +737,13 @@
           "Hasta que lo borres"
         ],
         [
-          "st_tracked, st_opening_seen (almacenamiento de sesión)",
-          "No contar dos veces la visita ni repetir la portada",
+          "st_tracked (almacenamiento de sesión)",
+          "No contar dos veces la visita, solo si aceptás",
+          "Hasta cerrar la pestaña"
+        ],
+        [
+          "st_opening_seen (almacenamiento de sesión)",
+          "No repetir la portada",
           "Hasta cerrar la pestaña"
         ]
       ]
@@ -752,7 +758,7 @@
         "Sitios de reservas, WhatsApp o mapas: lo que se indica abajo o lo que envíes al tocar esos enlaces. Un video de otro sitio puede juntar datos según la política de ese sitio."
       ],
       "p": [
-        "Garantías para las transferencias fuera de tu país: [CONFIRMAR: garantías aplicables]."
+        "Tus datos los recibimos directamente de vos y se guardan fuera de la Unión Europea. Los contratos de Amazon Web Services y de Anthropic incluyen las cláusulas contractuales tipo de la Comisión Europea. Los datos de una reserva se envían a la tienda, esté en el país que esté, porque sin ellos no puede atenderte."
       ]
     },
     "retention": {
@@ -760,9 +766,9 @@
       "li": [
         "Sesión: hasta 180 días. Enlace de ingreso por email: 24 horas.",
         "Copias de seguridad de la base de datos: 7 días.",
-        "Cuenta, pedidos, visitas, registros de ingreso, mensajes y datos de Track: el sistema no los borra solo. [CONFIRMAR: plazos de conservación].",
-        "Registros del servidor: [CONFIRMAR: plazo].",
-        "Preguntas del chat en Anthropic: [CONFIRMAR: plazo]."
+        "Cuenta, pedidos, registros de ingreso, mensajes, visitas y datos de Track: hoy el sistema no los borra solo y no hay un plazo fijo. Los conservamos mientras hagan falta para darte el servicio o para cumplir obligaciones legales. Podés pedir que los borremos escribiendo a info@snowtrekk.com.",
+        "Registros técnicos del servidor: hoy no tienen un plazo fijo definido.",
+        "Preguntas del chat: Anthropic informa que las borra dentro de los 30 días. Puede guardarlas más tiempo si la ley lo exige o si detecta un uso contrario a sus normas (hasta 2 años)."
       ]
     },
     "rights": {
@@ -781,7 +787,7 @@
     "minors": {
       "title": "Menores",
       "p": [
-        "El sitio no verifica la edad. Una reserva puede incluir participantes menores, con los datos que cargue quien reserva. [CONFIRMAR: edad mínima para tener cuenta]. Si sos madre, padre o tutor y querés que borremos datos de un menor, escribinos."
+        "El sitio no verifica la edad. Una reserva puede incluir participantes menores, con los datos que cargue quien reserva. Para tener una cuenta hay que ser mayor de 18 años. Si sos madre, padre o tutor y querés que borremos datos de un menor, escribinos."
       ]
     },
     "links": {
