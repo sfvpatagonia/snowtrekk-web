@@ -563,5 +563,17 @@
   },
   "privacyNote": {
     "englishOnly": "このページは英語で表示されています。"
+  },
+  "transfer": {
+    "title": "空港から{{place}}へ",
+    "subtitle": "ルートと移動手段。",
+    "from": "{{airport}}（{{code}}）から",
+    "route": "ルートを見る",
+    "routeLabel": "{{airport}}から{{place}}までのルートを見る（新しいタブで開きます）",
+    "note": "ルートはGoogle マップで開きます。車のほか、データがある地域では公共交通機関も表示されます。",
+    "optionsTitle": "送迎とバス",
+    "mailSubject": "送迎のお問い合わせ：{{place}}",
+    "mailHello": "こんにちは。{{place}}までの専用送迎について問い合わせます。",
+    "mailAirport": "空港："
   }
 }

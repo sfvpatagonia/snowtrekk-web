@@ -642,5 +642,17 @@
         "If what we do with data changes, we update this page and its date."
       ]
     }
+  },
+  "transfer": {
+    "title": "From the airport to {{place}}",
+    "subtitle": "The route, and the ways to travel it.",
+    "from": "From {{airport}} ({{code}})",
+    "route": "See the route",
+    "routeLabel": "See the route from {{airport}} to {{place}}, opens in a new tab",
+    "note": "The route opens in Google Maps, by car and by public transport where data is available.",
+    "optionsTitle": "Transfers and buses",
+    "mailSubject": "Transfer enquiry: {{place}}",
+    "mailHello": "Hello, I would like to ask about the private transfer to {{place}}.",
+    "mailAirport": "Airport:"
   }
 }

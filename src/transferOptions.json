@@ -1,0 +1,114 @@
+{
+  "32b885ba-d707-4d04-85bc-ed99ada336d7": {
+    "name": "Las Leñas",
+    "campaign": "las-lenas",
+    "checkedOn": "2026-12-31",
+    "options": [
+      {
+        "id": "centro",
+        "title": {
+          "es": "Traslado privado del centro",
+          "en": "Private transfer by the resort",
+          "pt": "Traslado privado do centro de esqui",
+          "fr": "Transfert privé de la station",
+          "de": "Privattransfer des Skigebiets",
+          "it": "Transfer privato del comprensorio",
+          "ja": "スキー場の専用送迎"
+        },
+        "text": {
+          "es": "Desde los aeropuertos de San Rafael y Mendoza. Se pide por correo.",
+          "en": "From San Rafael and Mendoza airports. Request it by email.",
+          "pt": "Dos aeroportos de San Rafael e Mendoza. Solicite por e-mail.",
+          "fr": "Depuis les aéroports de San Rafael et de Mendoza. Demande par e-mail.",
+          "de": "Ab den Flughäfen San Rafael und Mendoza. Anfrage per E-Mail.",
+          "it": "Dagli aeroporti di San Rafael e Mendoza. Si richiede via e-mail.",
+          "ja": "サン・ラファエル空港とメンドーサ空港から。メールでお申し込みください。"
+        },
+        "action": {
+          "es": "Pedir traslado",
+          "en": "Request transfer",
+          "pt": "Pedir traslado",
+          "fr": "Demander un transfert",
+          "de": "Transfer anfragen",
+          "it": "Richiedi il transfer",
+          "ja": "送迎を申し込む"
+        },
+        "email": "reservas@laslenas.com",
+        "source": "https://laslenas.com/en/como-llegar/"
+      },
+      {
+        "id": "iselin",
+        "title": {
+          "es": "Micro desde San Rafael",
+          "en": "Bus from San Rafael",
+          "pt": "Ônibus de San Rafael",
+          "fr": "Car depuis San Rafael",
+          "de": "Bus ab San Rafael",
+          "it": "Autobus da San Rafael",
+          "ja": "サン・ラファエルからのバス"
+        },
+        "text": {
+          "es": "Iselin, desde la terminal de ómnibus, no desde el aeropuerto.",
+          "en": "Iselin, from the bus terminal, not from the airport.",
+          "pt": "Iselin, da rodoviária, não do aeroporto.",
+          "fr": "Iselin, depuis la gare routière, pas depuis l’aéroport.",
+          "de": "Iselin, ab dem Busbahnhof, nicht ab dem Flughafen.",
+          "it": "Iselin, dalla stazione degli autobus, non dall’aeroporto.",
+          "ja": "Iselin社。空港ではなくバスターミナル発。"
+        },
+        "action": {
+          "es": "Cómo tomarlo",
+          "en": "How to take it",
+          "pt": "Como pegar",
+          "fr": "Comment le prendre",
+          "de": "So geht’s",
+          "it": "Come prenderlo",
+          "ja": "乗り方を見る"
+        },
+        "url": "https://laslenas.com/en/como-llegar/",
+        "source": "https://laslenas.com/en/como-llegar/"
+      },
+      {
+        "id": "cata",
+        "title": {
+          "es": "Micro desde Mendoza",
+          "en": "Bus from Mendoza",
+          "pt": "Ônibus de Mendoza",
+          "fr": "Car depuis Mendoza",
+          "de": "Bus ab Mendoza",
+          "it": "Autobus da Mendoza",
+          "ja": "メンドーサからのバス"
+        },
+        "text": {
+          "es": "CATA Internacional, desde la terminal de ómnibus, en temporada.",
+          "en": "CATA Internacional, from the bus terminal, in season.",
+          "pt": "CATA Internacional, da rodoviária, na temporada.",
+          "fr": "CATA Internacional, depuis la gare routière, en saison.",
+          "de": "CATA Internacional, ab dem Busbahnhof, in der Saison.",
+          "it": "CATA Internacional, dalla stazione degli autobus, in stagione.",
+          "ja": "CATA Internacional社。バスターミナル発、シーズン中のみ。"
+        },
+        "action": {
+          "es": "Ver pasajes",
+          "en": "See tickets",
+          "pt": "Ver passagens",
+          "fr": "Voir les billets",
+          "de": "Tickets ansehen",
+          "it": "Vedi i biglietti",
+          "ja": "チケットを見る"
+        },
+        "url": "https://www.catainternacional.com/es/las-lenas",
+        "source": "https://www.catainternacional.com/es/las-lenas"
+      }
+    ],
+    "note": {
+      "es": "En invierno es obligatorio llevar cadenas para subir por la ruta 222. Confirmá horarios antes de viajar.",
+      "en": "In winter, carrying snow chains is mandatory on route 222. Confirm times before you travel.",
+      "pt": "No inverno, é obrigatório levar correntes para subir pela rota 222. Confirme os horários antes de viajar.",
+      "fr": "En hiver, les chaînes à neige sont obligatoires à bord sur la route 222. Confirmez les horaires avant de partir.",
+      "de": "Im Winter müssen auf der Route 222 Schneeketten mitgeführt werden. Bestätigen Sie die Zeiten vor der Reise.",
+      "it": "In inverno è obbligatorio avere le catene a bordo sulla strada 222. Conferma gli orari prima di partire.",
+      "ja": "冬季は222号線でタイヤチェーンの携行が義務です。出発前に時刻をご確認ください。"
+    }
+  }
+}

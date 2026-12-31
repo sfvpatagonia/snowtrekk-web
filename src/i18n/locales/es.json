@@ -804,5 +804,17 @@
         "Si cambia lo que hacemos con los datos, actualizamos esta página y su fecha."
       ]
     }
+  },
+  "transfer": {
+    "title": "Del aeropuerto a {{place}}",
+    "subtitle": "El recorrido, con las opciones para hacerlo.",
+    "from": "Desde {{airport}} ({{code}})",
+    "route": "Ver el camino",
+    "routeLabel": "Ver el camino desde {{airport}} hasta {{place}}, se abre en otra pestaña",
+    "note": "El camino se abre en Google Maps, con auto y con transporte público donde hay datos.",
+    "optionsTitle": "Traslados y micros",
+    "mailSubject": "Consulta de traslado: {{place}}",
+    "mailHello": "Hola, quiero consultar el traslado privado a {{place}}.",
+    "mailAirport": "Aeropuerto:"
   }
 }
