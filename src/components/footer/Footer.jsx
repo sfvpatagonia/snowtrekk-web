@@ -122,6 +122,14 @@ const Footer = () => {
             </Link>
           </li>
           <li>
+            <Link
+              className="text-main-1000 hover:text-green-700 duration-300 ease-in border-b border-transparent hover:border-green-700"
+              to="/viaje"
+            >
+              {t("trip.title")}
+            </Link>
+          </li>
+          <li>
             <button
               className="text-main-1000 hover:text-green-700 duration-300 ease-in border-b border-transparent hover:border-green-700 bg-transparent p-0 text-left cursor-pointer"
               type="button"
