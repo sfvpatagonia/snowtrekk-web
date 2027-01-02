@@ -52,6 +52,7 @@ export default function PrivacyPolicyPage() {
                     <a className={LINK} href={`#${id}`} aria-label={`${t("privacy.linkTo")}: ${title}`}>#</a>
                   </h2>
                   {p.map((text) => <p key={text}>{text}</p>)}
+                  {id === "cookies" && <p>{t("trip.privacy", { lng: translated ? i18n.language : "en" })}</p>}
                   {li.length > 0 && (
                     <ul className="list-disc! ml-6 flex flex-col gap-1">
                       {li.map((text) => <li key={text}>{text}</li>)}

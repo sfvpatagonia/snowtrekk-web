@@ -1,0 +1,2198 @@
+{
+ "type": "tripPlanner",
+ "checkedOn": "2027-01-01",
+ "map": {
+  "light": "/trips/europe-light.webp",
+  "dark": "/trips/europe-dark.webp",
+  "width": 1000,
+  "height": 751
+ },
+ "cities": {
+  "madrid": {
+   "name": {
+    "es": "Madrid",
+    "en": "Madrid",
+    "pt": "Madri",
+    "fr": "Madrid",
+    "de": "Madrid",
+    "it": "Madrid",
+    "ja": "マドリード"
+   },
+   "airport": {
+    "es": "Madrid",
+    "en": "Madrid",
+    "pt": "Madri",
+    "fr": "Madrid",
+    "de": "Madrid",
+    "it": "Madrid",
+    "ja": "マドリード"
+   },
+   "at": [
+    -3.6883,
+    40.4066
+   ],
+   "x": 5.74,
+   "y": 85.25,
+   "label": "r",
+   "offMap": false,
+   "snow": false,
+   "nights": 2,
+   "why": {
+    "es": "Museos de primera y noche larga",
+    "en": "Top museums and long nights",
+    "pt": "Grandes museus e noites longas",
+    "fr": "Grands musées et longues nuits",
+    "de": "Große Museen und lange Nächte",
+    "it": "Grandi musei e notti lunghe",
+    "ja": "一流の美術館と長い夜"
+   },
+   "todo": [
+    {
+     "title": {
+      "es": "Museo del Prado",
+      "en": "Prado Museum",
+      "pt": "Museu do Prado",
+      "fr": "Musée du Prado",
+      "de": "Museo del Prado",
+      "it": "Museo del Prado",
+      "ja": "プラド美術館"
+     },
+     "text": {
+      "es": "Abre todos los días; conviene sacar hora",
+      "en": "Open every day; best to book a time",
+      "pt": "Abre todos os dias; convém reservar horário",
+      "fr": "Ouvert tous les jours ; mieux vaut réserver un créneau",
+      "de": "Täglich geöffnet; am besten mit Zeitfenster buchen",
+      "it": "Aperto tutti i giorni; meglio prenotare l’orario",
+      "ja": "毎日開館。時間指定の予約がおすすめ"
+     },
+     "url": "https://www.museodelprado.es/en/visit/opening-times-and-prices"
+    },
+    {
+     "title": {
+      "es": "Parque del Retiro",
+      "en": "Retiro Park",
+      "pt": "Parque do Retiro",
+      "fr": "Parc du Retiro",
+      "de": "Retiro-Park",
+      "it": "Parco del Retiro",
+      "ja": "レティーロ公園"
+     },
+     "text": {
+      "es": "A pasos del Prado y de la estación",
+      "en": "Steps from the Prado and the station",
+      "pt": "A poucos passos do Prado e da estação",
+      "fr": "À deux pas du Prado et de la gare",
+      "de": "Wenige Schritte vom Prado und vom Bahnhof",
+      "it": "A pochi passi dal Prado e dalla stazione",
+      "ja": "プラド美術館と駅のすぐそば"
+     },
+     "url": null
+    },
+    {
+     "title": {
+      "es": "La Latina",
+      "en": "La Latina",
+      "pt": "La Latina",
+      "fr": "La Latina",
+      "de": "La Latina",
+      "it": "La Latina",
+      "ja": "ラ・ラティーナ"
+     },
+     "text": {
+      "es": "Tapas de bar en bar, al caer la tarde",
+      "en": "Tapas from bar to bar in the early evening",
+      "pt": "Tapas de bar em bar, no fim da tarde",
+      "fr": "Tapas de bar en bar, en début de soirée",
+      "de": "Tapas von Bar zu Bar am frühen Abend",
+      "it": "Tapas di bar in bar, verso sera",
+      "ja": "夕方からタパスのはしごを"
+     },
+     "url": null
+    }
+   ],
+   "stay": {
+    "area": {
+     "es": "Cerca de Atocha, de donde salen los trenes",
+     "en": "Near Atocha, where the trains leave from",
+     "pt": "Perto de Atocha, de onde saem os trens",
+     "fr": "Près d’Atocha, d’où partent les trains",
+     "de": "Nahe Atocha, wo die Züge abfahren",
+     "it": "Vicino ad Atocha, da dove partono i treni",
+     "ja": "列車が発着するアトーチャ駅の近く"
+    },
+    "name": "Only YOU Atocha",
+    "text": {
+     "es": "Frente a la estación, con terraza en el séptimo piso",
+     "en": "Opposite the station, with a seventh-floor terrace",
+     "pt": "Em frente à estação, com terraço no sétimo andar",
+     "fr": "Face à la gare, avec terrasse au septième étage",
+     "de": "Gegenüber dem Bahnhof, mit Terrasse im siebten Stock",
+     "it": "Di fronte alla stazione, con terrazza al settimo piano",
+     "ja": "駅の向かい、7階にテラスあり"
+    },
+    "url": "https://guide.michelin.com/en/hotels-stays/madrid/only-you-hotel-atocha-8400"
+   },
+   "destinationId": null,
+   "winter": {
+    "text": {
+     "es": "Frío seco y buena luz: ideal para museos y para caminar al mediodía.",
+     "en": "Dry cold and good light: ideal for museums and a midday walk.",
+     "pt": "Frio seco e boa luz: ideal para museus e para caminhar ao meio-dia.",
+     "fr": "Froid sec et belle lumière : idéal pour les musées et une balade à midi.",
+     "de": "Trockene Kälte und schönes Licht: ideal für Museen und einen Spaziergang am Mittag.",
+     "it": "Freddo secco e bella luce: ideale per i musei e per passeggiare a mezzogiorno.",
+     "ja": "乾いた寒さと澄んだ光。美術館めぐりや昼の散歩に最適です。"
+    }
+   },
+   "summer": {
+    "text": {
+     "es": "Mucho calor a la tarde. Museos después de almorzar y terrazas de noche.",
+     "en": "Very hot in the afternoon. Museums after lunch, terraces at night.",
+     "pt": "Muito calor à tarde. Museus depois do almoço e terraços à noite.",
+     "fr": "Très chaud l’après-midi. Musées après le déjeuner, terrasses le soir.",
+     "de": "Nachmittags sehr heiß. Nach dem Mittagessen ins Museum, abends auf die Terrasse.",
+     "it": "Molto caldo nel pomeriggio. Musei dopo pranzo e terrazze la sera.",
+     "ja": "午後はとても暑くなります。昼食後は美術館、夜はテラスへ。"
+    }
+   },
+   "notices": []
+  },
+  "barcelona": {
+   "name": {
+    "es": "Barcelona",
+    "en": "Barcelona",
+    "pt": "Barcelona",
+    "fr": "Barcelone",
+    "de": "Barcelona",
+    "it": "Barcellona",
+    "ja": "バルセロナ"
+   },
+   "airport": {
+    "es": "Barcelona",
+    "en": "Barcelona",
+    "pt": "Barcelona",
+    "fr": "Barcelone",
+    "de": "Barcelona",
+    "it": "Barcellona",
+    "ja": "バルセロナ"
+   },
+   "at": [
+    2.1404,
+    41.3791
+   ],
+   "x": 33.37,
+   "y": 77.12,
+   "label": "br",
+   "offMap": false,
+   "snow": false,
+   "nights": 3,
+   "why": {
+    "es": "Gaudí, tapas y playa",
+    "en": "Gaudí, tapas and beach",
+    "pt": "Gaudí, tapas e praia",
+    "fr": "Gaudí, tapas et plage",
+    "de": "Gaudí, Tapas und Strand",
+    "it": "Gaudí, tapas e spiaggia",
+    "ja": "ガウディ、タパス、ビーチ"
+   },
+   "todo": [
+    {
+     "title": {
+      "es": "Sagrada Familia",
+      "en": "Sagrada Família",
+      "pt": "Sagrada Família",
+      "fr": "Sagrada Família",
+      "de": "Sagrada Família",
+      "it": "Sagrada Família",
+      "ja": "サグラダ・ファミリア"
+     },
+     "text": {
+      "es": "Conviene sacar la entrada antes de viajar",
+      "en": "Best to buy the ticket before you travel",
+      "pt": "Convém comprar o ingresso antes de viajar",
+      "fr": "Mieux vaut acheter le billet avant le départ",
+      "de": "Tickets am besten vor der Reise kaufen",
+      "it": "Meglio comprare il biglietto prima di partire",
+      "ja": "チケットは出発前の購入がおすすめ"
+     },
+     "url": "https://sagradafamilia.org/"
+    },
+    {
+     "title": {
+      "es": "Museo Picasso",
+      "en": "Picasso Museum",
+      "pt": "Museu Picasso",
+      "fr": "Musée Picasso",
+      "de": "Picasso-Museum",
+      "it": "Museo Picasso",
+      "ja": "ピカソ美術館"
+     },
+     "text": {
+      "es": "En el casco antiguo. Cierra los lunes",
+      "en": "In the old town. Closed on Mondays",
+      "pt": "No centro antigo. Fecha às segundas",
+      "fr": "Dans la vieille ville. Fermé le lundi",
+      "de": "In der Altstadt. Montags geschlossen",
+      "it": "Nel centro storico. Chiuso il lunedì",
+      "ja": "旧市街にあり、月曜休館"
+     },
+     "url": "https://museupicassobcn.cat/en/plan-your-visit/buy-tickets-and-opening-hours"
+    },
+    {
+     "title": {
+      "es": "Barrio Gótico y el mar",
+      "en": "The Gothic Quarter and the sea",
+      "pt": "Bairro Gótico e o mar",
+      "fr": "Le quartier gothique et la mer",
+      "de": "Gotisches Viertel und das Meer",
+      "it": "Il Barrio Gótico e il mare",
+      "ja": "ゴシック地区と海"
+     },
+     "text": {
+      "es": "Se recorre a pie, de la Catedral a la Barceloneta",
+      "en": "On foot, from the Cathedral to Barceloneta",
+      "pt": "A pé, da Catedral à Barceloneta",
+      "fr": "À pied, de la cathédrale à la Barceloneta",
+      "de": "Zu Fuß von der Kathedrale bis zur Barceloneta",
+      "it": "A piedi, dalla Cattedrale alla Barceloneta",
+      "ja": "大聖堂からバルセロネータまで歩いて"
+     },
+     "url": "https://thisisbarcelona.com/"
+    }
+   ],
+   "stay": {
+    "area": {
+     "es": "En el Barrio Gótico, para hacer todo a pie",
+     "en": "In the Gothic Quarter, to do everything on foot",
+     "pt": "No Bairro Gótico, para fazer tudo a pé",
+     "fr": "Dans le quartier gothique, pour tout faire à pied",
+     "de": "Im Gotischen Viertel, alles zu Fuß erreichbar",
+     "it": "Nel Barrio Gótico, per fare tutto a piedi",
+     "ja": "どこへも歩いて行けるゴシック地区"
+    },
+    "name": "Hotel Neri",
+    "text": {
+     "es": "Sobre la plaza Sant Felip Neri",
+     "en": "On Plaça de Sant Felip Neri",
+     "pt": "Na praça Sant Felip Neri",
+     "fr": "Sur la place Sant Felip Neri",
+     "de": "An der Plaça de Sant Felip Neri",
+     "it": "Su plaça de Sant Felip Neri",
+     "ja": "サン・フェリプ・ネリ広場に面して"
+    },
+    "url": "https://www.relaischateaux.com/es/hotel/hotel-neri/"
+   },
+   "destinationId": null,
+   "winter": {
+    "text": {
+     "es": "Menos gente y clima suave, comparado con la montaña.",
+     "en": "Fewer people and mild weather compared with the mountains.",
+     "pt": "Menos gente e clima ameno, em comparação com a montanha.",
+     "fr": "Moins de monde et un climat doux, comparé à la montagne.",
+     "de": "Weniger Andrang und mildes Wetter, verglichen mit den Bergen.",
+     "it": "Meno gente e clima mite, rispetto alla montagna.",
+     "ja": "人が少なく、山に比べて穏やかな気候です。"
+    }
+   },
+   "summer": {
+    "text": {
+     "es": "Playa en plena ciudad. Hay que reservar todo con más tiempo.",
+     "en": "A beach right in the city. Book everything well ahead.",
+     "pt": "Praia em plena cidade. Reserve tudo com mais antecedência.",
+     "fr": "La plage en pleine ville. Il faut tout réserver plus tôt.",
+     "de": "Strand mitten in der Stadt. Alles früher buchen.",
+     "it": "Spiaggia in piena città. Bisogna prenotare tutto con più anticipo.",
+     "ja": "街なかにビーチ。予約はすべて早めに。"
+    }
+   },
+   "notices": []
+  },
+  "niza": {
+   "name": {
+    "es": "Niza",
+    "en": "Nice",
+    "pt": "Nice",
+    "fr": "Nice",
+    "de": "Nizza",
+    "it": "Nizza",
+    "ja": "ニース"
+   },
+   "airport": {
+    "es": "Niza",
+    "en": "Nice",
+    "pt": "Nice",
+    "fr": "Nice",
+    "de": "Nizza",
+    "it": "Nizza",
+    "ja": "ニース"
+   },
+   "at": [
+    7.2619,
+    43.7045
+   ],
+   "x": 57.64,
+   "y": 57.2,
+   "label": "up l",
+   "offMap": false,
+   "snow": false,
+   "nights": 3,
+   "why": {
+    "es": "Mar, mercado y Montecarlo al lado",
+    "en": "Sea, market and Monte Carlo next door",
+    "pt": "Mar, mercado e Monte Carlo ao lado",
+    "fr": "Mer, marché et Monte-Carlo à côté",
+    "de": "Meer, Markt und Monte-Carlo nebenan",
+    "it": "Mare, mercato e Monte Carlo accanto",
+    "ja": "海と市場、すぐ隣にモンテカルロ"
+   },
+   "todo": [
+    {
+     "title": {
+      "es": "Casco viejo y Cours Saleya",
+      "en": "Old town and Cours Saleya",
+      "pt": "Centro antigo e Cours Saleya",
+      "fr": "Vieille ville et cours Saleya",
+      "de": "Altstadt und Cours Saleya",
+      "it": "Città vecchia e Cours Saleya",
+      "ja": "旧市街とサレヤ広場"
+     },
+     "text": {
+      "es": "El mercado, a pasos de la playa",
+      "en": "The market, steps from the beach",
+      "pt": "O mercado, a poucos passos da praia",
+      "fr": "Le marché, à deux pas de la plage",
+      "de": "Der Markt, wenige Schritte vom Strand",
+      "it": "Il mercato, a pochi passi dalla spiaggia",
+      "ja": "ビーチのすぐそばの市場"
+     },
+     "url": "https://www.explorenicecotedazur.com/en/culture/cours-saleya/"
+    },
+    {
+     "title": {
+      "es": "Montecarlo, en el día",
+      "en": "Monte Carlo, as a day trip",
+      "pt": "Monte Carlo, em um dia",
+      "fr": "Monte-Carlo, dans la journée",
+      "de": "Monte-Carlo als Tagesausflug",
+      "it": "Monte Carlo, in giornata",
+      "ja": "モンテカルロへ日帰りで"
+     },
+     "text": {
+      "es": "A 25 min en tren. El casino se visita gratis de 10 a 13",
+      "en": "25 min by train. The casino is free to visit from 10 am to 1 pm",
+      "pt": "A 25 min de trem. O cassino tem visita grátis das 10 às 13",
+      "fr": "À 25 min en train. Le casino se visite gratuitement de 10 h à 13 h",
+      "de": "25 Min. mit dem Zug. Das Casino ist von 10 bis 13 Uhr kostenlos zu besichtigen",
+      "it": "A 25 min in treno. Il casinò si visita gratis dalle 10 alle 13",
+      "ja": "列車で25分。カジノは10時〜13時に無料で見学可"
+     },
+     "url": "https://www.visitmonaco.com/en/explore/monaco-s-12-must-sees/casino-de-monte-carlo"
+    },
+    {
+     "title": {
+      "es": "Promenade des Anglais",
+      "en": "Promenade des Anglais",
+      "pt": "Promenade des Anglais",
+      "fr": "Promenade des Anglais",
+      "de": "Promenade des Anglais",
+      "it": "Promenade des Anglais",
+      "ja": "プロムナード・デ・ザングレ"
+     },
+     "text": {
+      "es": "La caminata junto al mar",
+      "en": "The walk along the sea",
+      "pt": "A caminhada à beira-mar",
+      "fr": "La balade au bord de la mer",
+      "de": "Der Spaziergang am Meer",
+      "it": "La passeggiata sul mare",
+      "ja": "海沿いの散歩道"
+     },
+     "url": null
+    }
+   ],
+   "stay": {
+    "area": {
+     "es": "Entre el casco viejo y el mar",
+     "en": "Between the old town and the sea",
+     "pt": "Entre o centro antigo e o mar",
+     "fr": "Entre la vieille ville et la mer",
+     "de": "Zwischen Altstadt und Meer",
+     "it": "Tra la città vecchia e il mare",
+     "ja": "旧市街と海の間"
+    },
+    "name": "La Pérouse",
+    "text": {
+     "es": "Boutique de 4 estrellas sobre la Bahía de los Ángeles, abierto todo el año",
+     "en": "4-star boutique hotel on the Baie des Anges, open all year",
+     "pt": "Boutique de 4 estrelas na Baía dos Anjos, aberto o ano todo",
+     "fr": "Boutique-hôtel 4 étoiles sur la baie des Anges, ouvert toute l’année",
+     "de": "4-Sterne-Boutiquehotel an der Engelsbucht, ganzjährig geöffnet",
+     "it": "Boutique hotel a 4 stelle sulla Baia degli Angeli, aperto tutto l’anno",
+     "ja": "天使の湾に面した4つ星ブティックホテル、通年営業"
+    },
+    "url": "https://www.explorenicecotedazur.com/hotel/hotel-la-perouse/"
+   },
+   "destinationId": null,
+   "winter": {
+    "text": {
+     "es": "Carnaval de Niza, del 9 al 28 de febrero de 2027.",
+     "en": "Nice Carnival, 9 to 28 February 2027.",
+     "pt": "Carnaval de Nice, de 9 a 28 de fevereiro de 2027.",
+     "fr": "Carnaval de Nice, du 9 au 28 février 2027.",
+     "de": "Karneval von Nizza, 9. bis 28. Februar 2027.",
+     "it": "Carnevale di Nizza, dal 9 al 28 febbraio 2027.",
+     "ja": "ニースのカーニバル、2027年2月9日〜28日。"
+    },
+    "validUntil": "2027-02-28"
+   },
+   "summer": {
+    "text": {
+     "es": "Temporada de playa: reservá con tiempo.",
+     "en": "Beach season: book ahead.",
+     "pt": "Temporada de praia: reserve com antecedência.",
+     "fr": "Saison des plages : réservez à l’avance.",
+     "de": "Strandsaison: Buchen Sie frühzeitig.",
+     "it": "Stagione balneare: prenota in anticipo.",
+     "ja": "ビーチシーズンです。予約はお早めに。"
+    }
+   },
+   "notices": [
+    {
+     "text": {
+      "es": "Por obras, de domingo a jueves no hay trenes entre Niza, Montecarlo y Ventimiglia de 22 a 6.",
+      "en": "Due to works, no trains run between Nice, Monte Carlo and Ventimiglia from 10 pm to 6 am, Sunday to Thursday.",
+      "pt": "Por obras, de domingo a quinta não há trens entre Nice, Monte Carlo e Ventimiglia das 22 às 6.",
+      "fr": "En raison de travaux, pas de trains entre Nice, Monte-Carlo et Vintimille de 22 h à 6 h, du dimanche au jeudi.",
+      "de": "Wegen Bauarbeiten fahren sonntags bis donnerstags von 22 bis 6 Uhr keine Züge zwischen Nizza, Monte-Carlo und Ventimiglia.",
+      "it": "Per lavori, da domenica a giovedì non ci sono treni tra Nizza, Monte Carlo e Ventimiglia dalle 22 alle 6.",
+      "ja": "工事のため、日曜〜木曜の22時〜6時はニース、モンテカルロ、ヴェンティミーリア間の列車が運休します。"
+     },
+     "validUntil": "2027-12-10"
+    }
+   ]
+  },
+  "milan": {
+   "name": {
+    "es": "Milán",
+    "en": "Milan",
+    "pt": "Milão",
+    "fr": "Milan",
+    "de": "Mailand",
+    "it": "Milano",
+    "ja": "ミラノ"
+   },
+   "airport": {
+    "es": "Milán",
+    "en": "Milan",
+    "pt": "Milão",
+    "fr": "Milan",
+    "de": "Mailand",
+    "it": "Milano",
+    "ja": "ミラノ"
+   },
+   "at": [
+    9.2042,
+    45.4857
+   ],
+   "x": 66.84,
+   "y": 41.42,
+   "label": "up",
+   "offMap": false,
+   "snow": false,
+   "nights": 2,
+   "why": {
+    "es": "Diseño, ópera y trenes para todos lados",
+    "en": "Design, opera and trains to everywhere",
+    "pt": "Design, ópera e trens para todo lado",
+    "fr": "Design, opéra et trains dans toutes les directions",
+    "de": "Design, Oper und Züge in alle Richtungen",
+    "it": "Design, opera e treni per ogni direzione",
+    "ja": "デザインとオペラ、各地への列車"
+   },
+   "todo": [
+    {
+     "title": {
+      "es": "La Última Cena",
+      "en": "The Last Supper",
+      "pt": "A Última Ceia",
+      "fr": "La Cène",
+      "de": "Das Abendmahl",
+      "it": "L’Ultima Cena",
+      "ja": "最後の晩餐"
+     },
+     "text": {
+      "es": "Solo con reserva. Cierra los lunes",
+      "en": "By reservation only. Closed on Mondays",
+      "pt": "Só com reserva. Fecha às segundas",
+      "fr": "Sur réservation uniquement. Fermé le lundi",
+      "de": "Nur mit Reservierung. Montags geschlossen",
+      "it": "Solo su prenotazione. Chiuso il lunedì",
+      "ja": "要予約。月曜休館"
+     },
+     "url": "https://cultura.gov.it/luogo/museo-del-cenacolo-vinciano"
+    },
+    {
+     "title": {
+      "es": "El Duomo y la Galería",
+      "en": "The Duomo and the Galleria",
+      "pt": "O Duomo e a Galeria",
+      "fr": "Le Duomo et la Galerie",
+      "de": "Dom und Galleria",
+      "it": "Il Duomo e la Galleria",
+      "ja": "ドゥオーモとガッレリア"
+     },
+     "text": {
+      "es": "La catedral y, al lado, la galería Vittorio Emanuele II",
+      "en": "The cathedral and, next to it, the Galleria Vittorio Emanuele II",
+      "pt": "A catedral e, ao lado, a galeria Vittorio Emanuele II",
+      "fr": "La cathédrale et, juste à côté, la galerie Vittorio Emanuele II",
+      "de": "Der Dom und gleich daneben die Galleria Vittorio Emanuele II",
+      "it": "La cattedrale e, accanto, la Galleria Vittorio Emanuele II",
+      "ja": "大聖堂と、隣のヴィットリオ・エマヌエーレ2世のガッレリア"
+     },
+     "url": null
+    },
+    {
+     "title": {
+      "es": "Brera y los Navigli",
+      "en": "Brera and the Navigli",
+      "pt": "Brera e os Navigli",
+      "fr": "Brera et les Navigli",
+      "de": "Brera und die Navigli",
+      "it": "Brera e i Navigli",
+      "ja": "ブレラとナヴィリオ"
+     },
+     "text": {
+      "es": "Galerías de arte de día, aperitivo junto al canal a la tarde",
+      "en": "Art galleries by day, aperitivo by the canal in the evening",
+      "pt": "Galerias de arte de dia, aperitivo à beira do canal à tarde",
+      "fr": "Galeries d’art le jour, apéritif au bord du canal le soir",
+      "de": "Tagsüber Kunstgalerien, abends Aperitivo am Kanal",
+      "it": "Gallerie d’arte di giorno, aperitivo sul canale la sera",
+      "ja": "昼はアートギャラリー、夕方は運河沿いでアペリティーヴォ"
+     },
+     "url": null
+    }
+   ],
+   "stay": {
+    "area": {
+     "es": "Entre el Duomo y Brera",
+     "en": "Between the Duomo and Brera",
+     "pt": "Entre o Duomo e Brera",
+     "fr": "Entre le Duomo et Brera",
+     "de": "Zwischen Dom und Brera",
+     "it": "Tra il Duomo e Brera",
+     "ja": "ドゥオーモとブレラの間"
+    },
+    "name": "Grand Hotel et de Milan",
+    "text": {
+     "es": "A pasos de La Scala. Dos llaves Michelin",
+     "en": "Steps from La Scala. Two Michelin Keys",
+     "pt": "A poucos passos do La Scala. Duas chaves Michelin",
+     "fr": "À deux pas de la Scala. Deux clefs Michelin",
+     "de": "Wenige Schritte von der Scala. Zwei Michelin Keys",
+     "it": "A pochi passi dalla Scala. Due chiavi Michelin",
+     "ja": "スカラ座のすぐそば。ミシュランキー2つ"
+    },
+    "url": "https://guide.michelin.com/en/article/travel/all-the-key-hotels-italy"
+   },
+   "destinationId": null,
+   "winter": {
+    "text": {
+     "es": "Temporada de ópera en La Scala.",
+     "en": "Opera season at La Scala.",
+     "pt": "Temporada de ópera no La Scala.",
+     "fr": "Saison d’opéra à la Scala.",
+     "de": "Opernsaison an der Scala.",
+     "it": "Stagione d’opera alla Scala.",
+     "ja": "スカラ座のオペラシーズンです。"
+    }
+   },
+   "summer": {
+    "text": {
+     "es": "En agosto muchos locales cierran por vacaciones.",
+     "en": "In August many shops and restaurants close for the holidays.",
+     "pt": "Em agosto muitos locais fecham para férias.",
+     "fr": "En août, beaucoup d’adresses ferment pour les vacances.",
+     "de": "Im August haben viele Lokale Betriebsferien.",
+     "it": "In agosto molti locali chiudono per ferie.",
+     "ja": "8月は夏休みで閉まる店が多くなります。"
+    }
+   },
+   "notices": []
+  },
+  "venecia": {
+   "name": {
+    "es": "Venecia",
+    "en": "Venice",
+    "pt": "Veneza",
+    "fr": "Venise",
+    "de": "Venedig",
+    "it": "Venezia",
+    "ja": "ヴェネツィア"
+   },
+   "airport": {
+    "es": "Venecia",
+    "en": "Venice",
+    "pt": "Veneza",
+    "fr": "Venise",
+    "de": "Venedig",
+    "it": "Venezia",
+    "ja": "ヴェネツィア"
+   },
+   "at": [
+    12.321,
+    45.4411
+   ],
+   "x": 81.62,
+   "y": 41.82,
+   "label": "br",
+   "offMap": false,
+   "snow": false,
+   "nights": 2,
+   "why": {
+    "es": "Canales, y de ahí se abre media Europa",
+    "en": "Canals, and half of Europe from there",
+    "pt": "Canais, e dali se abre meia Europa",
+    "fr": "Des canaux, et la moitié de l’Europe à portée",
+    "de": "Kanäle, und von dort halb Europa",
+    "it": "Canali, e da lì si apre mezza Europa",
+    "ja": "運河の街、そしてヨーロッパ各地への玄関口"
+   },
+   "todo": [
+    {
+     "title": {
+      "es": "Palacio Ducal",
+      "en": "Doge’s Palace",
+      "pt": "Palácio Ducal",
+      "fr": "Palais des Doges",
+      "de": "Dogenpalast",
+      "it": "Palazzo Ducale",
+      "ja": "ドゥカーレ宮殿"
+     },
+     "text": {
+      "es": "La sede de los antiguos duques, junto a San Marcos",
+      "en": "Seat of the former doges, next to St Mark’s",
+      "pt": "A sede dos antigos doges, ao lado de São Marcos",
+      "fr": "Le siège des anciens doges, à côté de Saint-Marc",
+      "de": "Sitz der einstigen Dogen, neben dem Markusdom",
+      "it": "La sede degli antichi dogi, accanto a San Marco",
+      "ja": "かつての総督の居城、サン・マルコのそば"
+     },
+     "url": "https://palazzoducale.visitmuve.it/en/pianifica-la-tua-visita/opening-times"
+    },
+    {
+     "title": {
+      "es": "El Gran Canal en vaporetto",
+      "en": "The Grand Canal by vaporetto",
+      "pt": "O Grande Canal de vaporetto",
+      "fr": "Le Grand Canal en vaporetto",
+      "de": "Canal Grande mit dem Vaporetto",
+      "it": "Il Canal Grande in vaporetto",
+      "ja": "ヴァポレットで大運河へ"
+     },
+     "text": {
+      "es": "El paseo en barco, al precio del transporte público",
+      "en": "The boat trip, at public transport prices",
+      "pt": "O passeio de barco, pelo preço do transporte público",
+      "fr": "La balade en bateau, au prix des transports publics",
+      "de": "Die Bootsfahrt zum Preis des Nahverkehrs",
+      "it": "Il giro in barca, al prezzo dei mezzi pubblici",
+      "ja": "公共交通の料金で楽しむ船の旅"
+     },
+     "url": "https://www.veneziaunica.it/en"
+    },
+    {
+     "title": {
+      "es": "Cannaregio",
+      "en": "Cannaregio",
+      "pt": "Cannaregio",
+      "fr": "Cannaregio",
+      "de": "Cannaregio",
+      "it": "Cannaregio",
+      "ja": "カンナレージョ"
+     },
+     "text": {
+      "es": "Canales tranquilos y bares de cicchetti, las tapas venecianas",
+      "en": "Quiet canals and bars serving cicchetti, Venetian tapas",
+      "pt": "Canais tranquilos e bares de cicchetti, as tapas venezianas",
+      "fr": "Canaux paisibles et bars à cicchetti, les tapas vénitiennes",
+      "de": "Ruhige Kanäle und Bars mit Cicchetti, den venezianischen Tapas",
+      "it": "Canali tranquilli e bacari con i cicchetti",
+      "ja": "静かな運河と、ヴェネツィア風タパス「チケッティ」のバー"
+     },
+     "url": null
+    }
+   ],
+   "stay": {
+    "area": {
+     "es": "Cerca de la estación Santa Lucia, para no cargar valijas por los puentes",
+     "en": "Near Santa Lucia station, so you don’t carry bags over the bridges",
+     "pt": "Perto da estação Santa Lucia, para não carregar malas pelas pontes",
+     "fr": "Près de la gare Santa Lucia, pour ne pas porter les valises sur les ponts",
+     "de": "Nahe dem Bahnhof Santa Lucia, ohne Koffer über die Brücken zu tragen",
+     "it": "Vicino alla stazione Santa Lucia, per non portare le valigie sui ponti",
+     "ja": "サンタ・ルチア駅の近くで、荷物を持って橋を渡らずに済みます"
+    },
+    "name": "Antiche Figure",
+    "text": {
+     "es": "En un palacio del siglo XV, sobre el Gran Canal",
+     "en": "In a 15th-century palace on the Grand Canal",
+     "pt": "Em um palácio do século XV, no Grande Canal",
+     "fr": "Dans un palais du XVe siècle, sur le Grand Canal",
+     "de": "In einem Palast aus dem 15. Jahrhundert am Canal Grande",
+     "it": "In un palazzo del XV secolo, sul Canal Grande",
+     "ja": "大運河に面した15世紀の館"
+    },
+    "url": "https://venetoaroundme.regione.veneto.it/en/node/83193"
+   },
+   "destinationId": null,
+   "winter": {
+    "text": {
+     "es": "Carnaval de Venecia, del 23 de enero al 9 de febrero de 2027.",
+     "en": "Venice Carnival, 23 January to 9 February 2027.",
+     "pt": "Carnaval de Veneza, de 23 de janeiro a 9 de fevereiro de 2027.",
+     "fr": "Carnaval de Venise, du 23 janvier au 9 février 2027.",
+     "de": "Karneval in Venedig, 23. Januar bis 9. Februar 2027.",
+     "it": "Carnevale di Venezia, dal 23 gennaio al 9 febbraio 2027.",
+     "ja": "ヴェネツィアのカーニバル、2027年1月23日〜2月9日。"
+    },
+    "validUntil": "2027-02-09"
+   },
+   "summer": {
+    "text": {
+     "es": "Entre el 26 de marzo y el 15 de agosto de 2027 la ciudad cobra entrada algunos días. Si dormís ahí no pagás; preguntá en el hotel si tenés que registrarte.",
+     "en": "Between 26 March and 15 August 2027 the city charges an entry fee on some days. If you stay overnight you don’t pay; ask your hotel whether you need to register.",
+     "pt": "Entre 26 de março e 15 de agosto de 2027 a cidade cobra entrada em alguns dias. Quem dorme lá não paga; pergunte no hotel se é preciso se registrar.",
+     "fr": "Du 26 mars au 15 août 2027, la ville fait payer l’entrée certains jours. Si vous y dormez, vous ne payez pas ; demandez à l’hôtel si vous devez vous enregistrer.",
+     "de": "Zwischen 26. März und 15. August 2027 verlangt die Stadt an einigen Tagen Eintritt. Wer dort übernachtet, zahlt nicht; fragen Sie im Hotel, ob Sie sich registrieren müssen.",
+     "it": "Tra il 26 marzo e il 15 agosto 2027 in alcuni giorni la città fa pagare l’ingresso. Se dormi lì non paghi; chiedi in hotel se devi registrarti.",
+     "ja": "2027年3月26日〜8月15日の一部の日は入市料がかかります。市内に宿泊する方は不要です。登録が必要かどうかはホテルにご確認ください。"
+    },
+    "validUntil": "2027-08-15"
+   },
+   "notices": []
+  },
+  "florencia": {
+   "name": {
+    "es": "Florencia",
+    "en": "Florence",
+    "pt": "Florença",
+    "fr": "Florence",
+    "de": "Florenz",
+    "it": "Firenze",
+    "ja": "フィレンツェ"
+   },
+   "airport": {
+    "es": "Florencia",
+    "en": "Florence",
+    "pt": "Florença",
+    "fr": "Florence",
+    "de": "Florenz",
+    "it": "Firenze",
+    "ja": "フィレンツェ"
+   },
+   "at": [
+    11.2486,
+    43.7766
+   ],
+   "x": 76.53,
+   "y": 56.58,
+   "label": "r",
+   "offMap": false,
+   "snow": false,
+   "nights": 3,
+   "why": {
+    "es": "Arte y mesa toscana, todo a pie",
+    "en": "Art and Tuscan food, all on foot",
+    "pt": "Arte e mesa toscana, tudo a pé",
+    "fr": "Art et table toscane, tout à pied",
+    "de": "Kunst und toskanische Küche, alles zu Fuß",
+    "it": "Arte e tavola toscana, tutto a piedi",
+    "ja": "芸術とトスカーナ料理を歩いて満喫"
+   },
+   "todo": [
+    {
+     "title": {
+      "es": "Galería Uffizi",
+      "en": "Uffizi Gallery",
+      "pt": "Galeria Uffizi",
+      "fr": "Galerie des Offices",
+      "de": "Uffizien",
+      "it": "Galleria degli Uffizi",
+      "ja": "ウフィツィ美術館"
+     },
+     "text": {
+      "es": "Botticelli, Leonardo y Miguel Ángel. Con reserva; cierra los lunes",
+      "en": "Botticelli, Leonardo and Michelangelo. Book ahead; closed on Mondays",
+      "pt": "Botticelli, Leonardo e Michelangelo. Com reserva; fecha às segundas",
+      "fr": "Botticelli, Léonard et Michel-Ange. Sur réservation ; fermé le lundi",
+      "de": "Botticelli, Leonardo und Michelangelo. Mit Reservierung; montags geschlossen",
+      "it": "Botticelli, Leonardo e Michelangelo. Su prenotazione; chiuso il lunedì",
+      "ja": "ボッティチェリ、レオナルド、ミケランジェロ。要予約、月曜休館"
+     },
+     "url": "https://cultura.gov.it/luogo/gallerie-degli-uffizi-gli-uffizi"
+    },
+    {
+     "title": {
+      "es": "El Duomo y Ponte Vecchio",
+      "en": "The Duomo and Ponte Vecchio",
+      "pt": "O Duomo e a Ponte Vecchio",
+      "fr": "Le Duomo et le Ponte Vecchio",
+      "de": "Dom und Ponte Vecchio",
+      "it": "Il Duomo e Ponte Vecchio",
+      "ja": "ドゥオーモとヴェッキオ橋"
+     },
+     "text": {
+      "es": "El centro entero se camina en una mañana",
+      "en": "You can walk the whole centre in a morning",
+      "pt": "O centro inteiro se percorre a pé em uma manhã",
+      "fr": "Tout le centre se parcourt à pied en une matinée",
+      "de": "Das ganze Zentrum schafft man zu Fuß an einem Vormittag",
+      "it": "Tutto il centro si gira a piedi in una mattina",
+      "ja": "中心部は午前中だけで歩いて回れます"
+     },
+     "url": null
+    },
+    {
+     "title": {
+      "es": "Oltrarno",
+      "en": "Oltrarno",
+      "pt": "Oltrarno",
+      "fr": "Oltrarno",
+      "de": "Oltrarno",
+      "it": "Oltrarno",
+      "ja": "オルトラルノ"
+     },
+     "text": {
+      "es": "Talleres de artesanos y trattorias, del otro lado del río",
+      "en": "Craft workshops and trattorias across the river",
+      "pt": "Ateliês de artesãos e trattorias, do outro lado do rio",
+      "fr": "Ateliers d’artisans et trattorias, de l’autre côté du fleuve",
+      "de": "Werkstätten und Trattorien auf der anderen Flussseite",
+      "it": "Botteghe artigiane e trattorie, dall’altra parte del fiume",
+      "ja": "川の向こうに職人の工房とトラットリア"
+     },
+     "url": null
+    }
+   ],
+   "stay": {
+    "area": {
+     "es": "En el centro, a pie de la estación y de los museos",
+     "en": "In the centre, within walking distance of the station and museums",
+     "pt": "No centro, a pé da estação e dos museus",
+     "fr": "Dans le centre, à pied de la gare et des musées",
+     "de": "Im Zentrum, Bahnhof und Museen zu Fuß erreichbar",
+     "it": "In centro, a piedi dalla stazione e dai musei",
+     "ja": "駅にも美術館にも歩いて行ける中心部"
+    },
+    "name": "Grand Hotel Minerva",
+    "text": {
+     "es": "Sobre la plaza Santa Maria Novella. Una llave Michelin",
+     "en": "On Piazza Santa Maria Novella. One Michelin Key",
+     "pt": "Na praça Santa Maria Novella. Uma chave Michelin",
+     "fr": "Sur la place Santa Maria Novella. Une clef Michelin",
+     "de": "An der Piazza Santa Maria Novella. Ein Michelin Key",
+     "it": "Su piazza Santa Maria Novella. Una chiave Michelin",
+     "ja": "サンタ・マリア・ノヴェッラ広場に面して。ミシュランキー1つ"
+    },
+    "url": "https://guide.michelin.com/en/article/travel/all-the-key-hotels-italy"
+   },
+   "destinationId": null,
+   "winter": {
+    "text": {
+     "es": "Menos gente en los museos que en verano.",
+     "en": "Museums are less crowded than in summer.",
+     "pt": "Menos gente nos museus do que no verão.",
+     "fr": "Moins de monde dans les musées qu’en été.",
+     "de": "In den Museen ist weniger los als im Sommer.",
+     "it": "Meno gente nei musei che in estate.",
+     "ja": "夏より美術館がすいています。"
+    }
+   },
+   "summer": {
+    "text": {
+     "es": "Calor y filas. Uffizi a primera hora, y a la tarde las colinas.",
+     "en": "Heat and queues. Uffizi first thing, the hills in the afternoon.",
+     "pt": "Calor e filas. Uffizi logo cedo e, à tarde, as colinas.",
+     "fr": "Chaleur et files d’attente. Les Offices dès l’ouverture, les collines l’après-midi.",
+     "de": "Hitze und Warteschlangen. Morgens in die Uffizien, nachmittags in die Hügel.",
+     "it": "Caldo e code. Uffizi di primo mattino e, nel pomeriggio, le colline.",
+     "ja": "暑さと行列の季節。ウフィツィは朝一番に、午後は丘へ。"
+    }
+   },
+   "notices": []
+  },
+  "roma": {
+   "name": {
+    "es": "Roma",
+    "en": "Rome",
+    "pt": "Roma",
+    "fr": "Rome",
+    "de": "Rom",
+    "it": "Roma",
+    "ja": "ローマ"
+   },
+   "airport": {
+    "es": "Roma",
+    "en": "Rome",
+    "pt": "Roma",
+    "fr": "Rome",
+    "de": "Rom",
+    "it": "Roma",
+    "ja": "ローマ"
+   },
+   "at": [
+    12.5018,
+    41.901
+   ],
+   "x": 82.47,
+   "y": 72.72,
+   "label": "r",
+   "offMap": false,
+   "snow": false,
+   "nights": 3,
+   "why": {
+    "es": "Historia en cada esquina",
+    "en": "History on every corner",
+    "pt": "História em cada esquina",
+    "fr": "De l’histoire à chaque coin de rue",
+    "de": "Geschichte an jeder Ecke",
+    "it": "Storia a ogni angolo",
+    "ja": "どの街角にも歴史が"
+   },
+   "todo": [
+    {
+     "title": {
+      "es": "Coliseo",
+      "en": "Colosseum",
+      "pt": "Coliseu",
+      "fr": "Colisée",
+      "de": "Kolosseum",
+      "it": "Colosseo",
+      "ja": "コロッセオ"
+     },
+     "text": {
+      "es": "Con horario reservado. Las entradas salen 30 días antes",
+      "en": "With a booked time. Tickets go on sale 30 days ahead",
+      "pt": "Com horário reservado. Os ingressos saem 30 dias antes",
+      "fr": "Sur créneau réservé. Les billets sortent 30 jours avant",
+      "de": "Mit gebuchtem Zeitfenster. Tickets gibt es 30 Tage vorher",
+      "it": "Con orario prenotato. I biglietti escono 30 giorni prima",
+      "ja": "時間指定の予約制。チケットは30日前に発売"
+     },
+     "url": "https://colosseo.it/orari/"
+    },
+    {
+     "title": {
+      "es": "Fontana di Trevi y Panteón",
+      "en": "Trevi Fountain and Pantheon",
+      "pt": "Fontana di Trevi e Panteão",
+      "fr": "Fontaine de Trevi et Panthéon",
+      "de": "Trevi-Brunnen und Pantheon",
+      "it": "Fontana di Trevi e Pantheon",
+      "ja": "トレヴィの泉とパンテオン"
+     },
+     "text": {
+      "es": "El paseo clásico, mejor temprano o de noche",
+      "en": "The classic walk, best early or at night",
+      "pt": "O passeio clássico, melhor cedo ou à noite",
+      "fr": "La balade classique, de préférence tôt ou le soir",
+      "de": "Der klassische Spaziergang, am besten früh oder abends",
+      "it": "La passeggiata classica, meglio presto o di sera",
+      "ja": "定番の散歩道。早朝か夜がおすすめ"
+     },
+     "url": null
+    },
+    {
+     "title": {
+      "es": "Trastevere",
+      "en": "Trastevere",
+      "pt": "Trastevere",
+      "fr": "Trastevere",
+      "de": "Trastevere",
+      "it": "Trastevere",
+      "ja": "トラステヴェレ"
+     },
+     "text": {
+      "es": "Para cenar, al otro lado del Tíber",
+      "en": "For dinner, across the Tiber",
+      "pt": "Para jantar, do outro lado do Tibre",
+      "fr": "Pour dîner, de l’autre côté du Tibre",
+      "de": "Zum Abendessen, auf der anderen Seite des Tibers",
+      "it": "Per cena, dall’altra parte del Tevere",
+      "ja": "夕食はテヴェレ川の向こうで"
+     },
+     "url": null
+    }
+   ],
+   "stay": {
+    "area": {
+     "es": "Cerca de Piazza del Popolo, para caminar al centro",
+     "en": "Near Piazza del Popolo, a walk from the centre",
+     "pt": "Perto da Piazza del Popolo, para ir a pé ao centro",
+     "fr": "Près de la Piazza del Popolo, pour aller au centre à pied",
+     "de": "Nahe der Piazza del Popolo, zu Fuß ins Zentrum",
+     "it": "Vicino a Piazza del Popolo, per andare a piedi in centro",
+     "ja": "ポポロ広場の近く、中心部へは徒歩で"
+    },
+    "name": "Hotel Locarno",
+    "text": {
+     "es": "Una llave Michelin",
+     "en": "One Michelin Key",
+     "pt": "Uma chave Michelin",
+     "fr": "Une clef Michelin",
+     "de": "Ein Michelin Key",
+     "it": "Una chiave Michelin",
+     "ja": "ミシュランキー1つ"
+    },
+    "url": "https://guide.michelin.com/en/article/travel/all-the-key-hotels-italy"
+   },
+   "destinationId": null,
+   "winter": {
+    "text": {
+     "es": "Hasta el 15 de febrero el Coliseo cierra a las 16:30: andá a la mañana.",
+     "en": "Until 15 February the Colosseum closes at 4:30 pm: go in the morning.",
+     "pt": "Até 15 de fevereiro o Coliseu fecha às 16h30: vá de manhã.",
+     "fr": "Jusqu’au 15 février, le Colisée ferme à 16 h 30 : allez-y le matin.",
+     "de": "Bis 15. Februar schließt das Kolosseum um 16:30 Uhr: Gehen Sie vormittags hin.",
+     "it": "Fino al 15 febbraio il Colosseo chiude alle 16:30: vacci di mattina.",
+     "ja": "2月15日までコロッセオは16時30分に閉まります。午前中がおすすめです。"
+    },
+    "validUntil": "2027-02-15"
+   },
+   "summer": {
+    "text": {
+     "es": "Hasta el 31 de agosto el Coliseo abre hasta las 19:15.",
+     "en": "Until 31 August the Colosseum is open until 7:15 pm.",
+     "pt": "Até 31 de agosto o Coliseu abre até as 19h15.",
+     "fr": "Jusqu’au 31 août, le Colisée est ouvert jusqu’à 19 h 15.",
+     "de": "Bis 31. August hat das Kolosseum bis 19:15 Uhr geöffnet.",
+     "it": "Fino al 31 agosto il Colosseo è aperto fino alle 19:15.",
+     "ja": "8月31日までコロッセオは19時15分まで開いています。"
+    },
+    "validUntil": "2027-08-31"
+   },
+   "notices": []
+  },
+  "marrakech": {
+   "name": {
+    "es": "Marrakech",
+    "en": "Marrakech",
+    "pt": "Marrakech",
+    "fr": "Marrakech",
+    "de": "Marrakesch",
+    "it": "Marrakech",
+    "ja": "マラケシュ"
+   },
+   "airport": {
+    "es": "Marrakech",
+    "en": "Marrakech",
+    "pt": "Marrakech",
+    "fr": "Marrakech",
+    "de": "Marrakesch",
+    "it": "Marrakech",
+    "ja": "マラケシュ"
+   },
+   "at": [
+    -7.9811,
+    31.6295
+   ],
+   "x": 28.91,
+   "y": 94.34,
+   "label": "r",
+   "offMap": true,
+   "snow": false,
+   "nights": 4,
+   "why": {
+    "es": "Zocos, riads y el Atlas: otro mundo",
+    "en": "Souks, riads and the Atlas: another world",
+    "pt": "Souks, riads e o Atlas: outro mundo",
+    "fr": "Souks, riads et Atlas : un autre monde",
+    "de": "Souks, Riads und der Atlas: eine andere Welt",
+    "it": "Suk, riad e l’Atlante: un altro mondo",
+    "ja": "スーク、リヤド、アトラス。まるで別世界"
+   },
+   "todo": [
+    {
+     "title": {
+      "es": "La Medina y Yamaa el Fna",
+      "en": "The Medina and Jemaa el-Fna",
+      "pt": "A Medina e Jemaa el-Fna",
+      "fr": "La médina et Jemaa el-Fna",
+      "de": "Medina und Djemaa el Fna",
+      "it": "La Medina e Jemaa el-Fna",
+      "ja": "メディナとジャマ・エル・フナ広場"
+     },
+     "text": {
+      "es": "Los zocos de día y la plaza a la noche",
+      "en": "The souks by day and the square at night",
+      "pt": "Os souks de dia e a praça à noite",
+      "fr": "Les souks le jour et la place le soir",
+      "de": "Tagsüber die Souks, abends der Platz",
+      "it": "I suk di giorno e la piazza la sera",
+      "ja": "昼はスーク、夜は広場へ"
+     },
+     "url": null
+    },
+    {
+     "title": {
+      "es": "Jardín Majorelle",
+      "en": "Majorelle Garden",
+      "pt": "Jardim Majorelle",
+      "fr": "Jardin Majorelle",
+      "de": "Jardin Majorelle",
+      "it": "Giardino Majorelle",
+      "ja": "マジョレル庭園"
+     },
+     "text": {
+      "es": "La entrada se compra en internet",
+      "en": "Tickets are sold online",
+      "pt": "O ingresso é comprado pela internet",
+      "fr": "Le billet s’achète en ligne",
+      "de": "Tickets gibt es online",
+      "it": "Il biglietto si compra online",
+      "ja": "チケットはオンラインで購入"
+     },
+     "url": "https://www.jardinmajorelle.com/en/thegarden/"
+    },
+    {
+     "title": {
+      "es": "Las montañas del Atlas",
+      "en": "The Atlas Mountains",
+      "pt": "As montanhas do Atlas",
+      "fr": "Les montagnes de l’Atlas",
+      "de": "Das Atlasgebirge",
+      "it": "Le montagne dell’Atlante",
+      "ja": "アトラス山脈"
+     },
+     "text": {
+      "es": "Excursión en el día, con guía",
+      "en": "A day trip with a guide",
+      "pt": "Excursão de um dia, com guia",
+      "fr": "Excursion à la journée, avec guide",
+      "de": "Tagesausflug mit Guide",
+      "it": "Escursione in giornata, con guida",
+      "ja": "ガイド付きの日帰りツアー"
+     },
+     "url": null
+    }
+   ],
+   "stay": {
+    "area": {
+     "es": "En un riad dentro de la Medina",
+     "en": "In a riad inside the Medina",
+     "pt": "Em um riad dentro da Medina",
+     "fr": "Dans un riad au cœur de la médina",
+     "de": "In einem Riad in der Medina",
+     "it": "In un riad dentro la Medina",
+     "ja": "メディナの中のリヤド"
+    },
+    "name": "La Sultana",
+    "text": {
+     "es": "Recomendado por la guía Michelin",
+     "en": "Recommended by the Michelin Guide",
+     "pt": "Recomendado pelo guia Michelin",
+     "fr": "Recommandé par le guide Michelin",
+     "de": "Vom Guide Michelin empfohlen",
+     "it": "Consigliato dalla guida Michelin",
+     "ja": "ミシュランガイド掲載"
+    },
+    "url": "https://guide.michelin.com/ar/es/hotels-stays/marrakech/la-sultana-marrakech-1491"
+   },
+   "destinationId": null,
+   "winter": {
+    "text": {
+     "es": "Ramadán, entre el 8 de febrero y el 9 de marzo de 2027, aproximadamente: de día muchos locales cambian el horario.",
+     "en": "Ramadan, roughly 8 February to 9 March 2027: many places change their daytime hours.",
+     "pt": "Ramadã, aproximadamente de 8 de fevereiro a 9 de março de 2027: de dia muitos locais mudam o horário.",
+     "fr": "Ramadan, du 8 février au 9 mars 2027 environ : en journée, beaucoup d’adresses changent leurs horaires.",
+     "de": "Ramadan, etwa vom 8. Februar bis 9. März 2027: Tagsüber ändern viele Lokale ihre Öffnungszeiten.",
+     "it": "Ramadan, circa dall’8 febbraio al 9 marzo 2027: di giorno molti locali cambiano orario.",
+     "ja": "ラマダンは2027年2月8日〜3月9日頃。日中の営業時間が変わる店が多くなります。"
+    },
+    "validUntil": "2027-03-09"
+   },
+   "summer": {
+    "text": {
+     "es": "Mucho calor: suele pasar los 35 grados. Mejor en primavera u otoño.",
+     "en": "Very hot: often above 35 °C. Better in spring or autumn.",
+     "pt": "Muito calor: costuma passar dos 35 graus. Melhor na primavera ou no outono.",
+     "fr": "Très chaud : souvent plus de 35 °C. Mieux vaut y aller au printemps ou en automne.",
+     "de": "Sehr heiß: oft über 35 Grad. Besser im Frühling oder Herbst.",
+     "it": "Molto caldo: spesso oltre i 35 gradi. Meglio in primavera o in autunno.",
+     "ja": "とても暑く、35度を超えることも多い季節です。春か秋がおすすめです。"
+    }
+   },
+   "notices": []
+  },
+  "cortina": {
+   "name": {
+    "es": "Cortina",
+    "en": "Cortina",
+    "pt": "Cortina",
+    "fr": "Cortina",
+    "de": "Cortina",
+    "it": "Cortina",
+    "ja": "コルティナ"
+   },
+   "airport": {
+    "es": "Venecia",
+    "en": "Venice",
+    "pt": "Veneza",
+    "fr": "Venise",
+    "de": "Venedig",
+    "it": "Venezia",
+    "ja": "ヴェネツィア"
+   },
+   "at": [
+    12.1357,
+    46.5405
+   ],
+   "x": 80.74,
+   "y": 31.84,
+   "label": "up",
+   "offMap": false,
+   "snow": true,
+   "nights": 3,
+   "why": {
+    "es": "Las Dolomitas",
+    "en": "The Dolomites",
+    "pt": "As Dolomitas",
+    "fr": "Les Dolomites",
+    "de": "Die Dolomiten",
+    "it": "Le Dolomiti",
+    "ja": "ドロミテ"
+   },
+   "todo": [
+    {
+     "title": {
+      "es": "Tres Cimas de Lavaredo",
+      "en": "Tre Cime di Lavaredo",
+      "pt": "Tre Cime di Lavaredo",
+      "fr": "Tre Cime di Lavaredo",
+      "de": "Drei Zinnen",
+      "it": "Tre Cime di Lavaredo",
+      "ja": "トレ・チーメ・ディ・ラヴァレード"
+     },
+     "text": {
+      "es": "La caminata famosa. En auto se sube solo con reserva",
+      "en": "The famous hike. By car, only with a reservation",
+      "pt": "A caminhada famosa. De carro, só com reserva",
+      "fr": "La célèbre randonnée. En voiture, uniquement sur réservation",
+      "de": "Die berühmte Wanderung. Mit dem Auto nur mit Reservierung",
+      "it": "La camminata famosa. In auto si sale solo su prenotazione",
+      "ja": "有名なハイキングコース。車で上るには予約が必要"
+     },
+     "url": "https://auronzo.info/parcheggio-tre-cime-di-lavaredo/"
+    },
+    {
+     "title": {
+      "es": "Cinque Torri",
+      "en": "Cinque Torri",
+      "pt": "Cinque Torri",
+      "fr": "Cinque Torri",
+      "de": "Cinque Torri",
+      "it": "Cinque Torri",
+      "ja": "チンクエ・トッリ"
+     },
+     "text": {
+      "es": "Aerosilla, y trincheras de la Gran Guerra al aire libre",
+      "en": "Chairlift, and open-air First World War trenches",
+      "pt": "Teleférico de cadeiras e trincheiras da Primeira Guerra ao ar livre",
+      "fr": "Télésiège, et tranchées de la Grande Guerre en plein air",
+      "de": "Sessellift und Schützengräben aus dem Ersten Weltkrieg im Freien",
+      "it": "Seggiovia e trincee della Grande Guerra all’aperto",
+      "ja": "チェアリフトと、第一次世界大戦の塹壕の野外展示"
+     },
+     "url": null
+    },
+    {
+     "title": {
+      "es": "El centro",
+      "en": "The centre",
+      "pt": "O centro",
+      "fr": "Le centre",
+      "de": "Das Zentrum",
+      "it": "Il centro",
+      "ja": "中心街"
+     },
+     "text": {
+      "es": "Corso Italia, para la tarde",
+      "en": "Corso Italia, for the afternoon",
+      "pt": "Corso Italia, para o fim da tarde",
+      "fr": "Corso Italia, pour la fin de journée",
+      "de": "Corso Italia, für den Nachmittag",
+      "it": "Corso Italia, per il pomeriggio",
+      "ja": "午後はコルソ・イタリアへ"
+     },
+     "url": null
+    }
+   ],
+   "stay": null,
+   "destinationId": "e017cd2c-98b7-4fbc-86e4-46191756d18d",
+   "winter": null,
+   "summer": {
+    "text": {
+     "es": "Los medios de elevación de verano abrieron el 30 de mayo en 2026. Las fechas de 2027 están sin confirmar.",
+     "en": "Summer lifts opened on 30 May in 2026. The 2027 dates are not confirmed.",
+     "pt": "Os teleféricos de verão abriram em 30 de maio em 2026. As datas de 2027 não estão confirmadas.",
+     "fr": "Les remontées d’été ont ouvert le 30 mai en 2026. Les dates 2027 ne sont pas confirmées.",
+     "de": "Die Sommerbahnen öffneten 2026 am 30. Mai. Die Termine für 2027 sind noch nicht bestätigt.",
+     "it": "Gli impianti estivi hanno aperto il 30 maggio nel 2026. Le date del 2027 non sono confermate.",
+     "ja": "2026年の夏季リフトは5月30日に営業開始。2027年の日程は未確定です。"
+    },
+    "validUntil": "2027-09-30"
+   },
+   "notices": []
+  },
+  "paris": {
+   "name": {
+    "es": "París",
+    "en": "Paris",
+    "pt": "Paris",
+    "fr": "Paris",
+    "de": "Paris",
+    "it": "Parigi",
+    "ja": "パリ"
+   },
+   "airport": {
+    "es": "París",
+    "en": "Paris",
+    "pt": "Paris",
+    "fr": "Paris",
+    "de": "Paris",
+    "it": "Parigi",
+    "ja": "パリ"
+   },
+   "at": [
+    2.3735,
+    48.8443
+   ],
+   "x": 34.47,
+   "y": 10.23,
+   "label": "r",
+   "offMap": false,
+   "snow": false,
+   "nights": 3,
+   "why": {
+    "es": "La de siempre, y nunca igual",
+    "en": "The classic, never quite the same",
+    "pt": "A de sempre, e nunca igual",
+    "fr": "Toujours la même, jamais pareille",
+    "de": "Immer wieder Paris, nie dasselbe",
+    "it": "Sempre lei, mai uguale",
+    "ja": "いつもの街、でもいつも新しい"
+   },
+   "todo": [
+    {
+     "title": {
+      "es": "Louvre",
+      "en": "Louvre",
+      "pt": "Louvre",
+      "fr": "Louvre",
+      "de": "Louvre",
+      "it": "Louvre",
+      "ja": "ルーヴル美術館"
+     },
+     "text": {
+      "es": "Con hora reservada. Cierra los martes",
+      "en": "With a booked time. Closed on Tuesdays",
+      "pt": "Com hora marcada. Fecha às terças",
+      "fr": "Sur créneau réservé. Fermé le mardi",
+      "de": "Mit gebuchtem Zeitfenster. Dienstags geschlossen",
+      "it": "Con orario prenotato. Chiuso il martedì",
+      "ja": "時間指定の予約制。火曜休館"
+     },
+     "url": "https://www.louvre.fr/en/visit/hours-admission"
+    },
+    {
+     "title": {
+      "es": "Montmartre",
+      "en": "Montmartre",
+      "pt": "Montmartre",
+      "fr": "Montmartre",
+      "de": "Montmartre",
+      "it": "Montmartre",
+      "ja": "モンマルトル"
+     },
+     "text": {
+      "es": "Subida a pie hasta Sacré-Cœur, mejor temprano",
+      "en": "Walk up to Sacré-Cœur, best early",
+      "pt": "Subida a pé até a Sacré-Cœur, melhor cedo",
+      "fr": "Montée à pied jusqu’au Sacré-Cœur, de préférence tôt",
+      "de": "Zu Fuß hinauf zu Sacré-Cœur, am besten früh",
+      "it": "Salita a piedi fino al Sacré-Cœur, meglio presto",
+      "ja": "サクレ・クールまで歩いて。早い時間がおすすめ"
+     },
+     "url": null
+    },
+    {
+     "title": {
+      "es": "El Marais y el Sena",
+      "en": "The Marais and the Seine",
+      "pt": "O Marais e o Sena",
+      "fr": "Le Marais et la Seine",
+      "de": "Marais und Seine",
+      "it": "Il Marais e la Senna",
+      "ja": "マレ地区とセーヌ川"
+     },
+     "text": {
+      "es": "Galerías, cafés y la caminata junto al río",
+      "en": "Galleries, cafés and the walk by the river",
+      "pt": "Galerias, cafés e a caminhada à beira do rio",
+      "fr": "Galeries, cafés et balade au bord du fleuve",
+      "de": "Galerien, Cafés und der Spaziergang am Fluss",
+      "it": "Gallerie, caffè e la passeggiata lungo il fiume",
+      "ja": "ギャラリー、カフェ、川沿いの散歩"
+     },
+     "url": "https://parisjetaime.com/eng/"
+    }
+   ],
+   "stay": {
+    "area": {
+     "es": "En el Marais, cerca de la estación Gare de Lyon",
+     "en": "In the Marais, near Gare de Lyon station",
+     "pt": "No Marais, perto da estação Gare de Lyon",
+     "fr": "Dans le Marais, près de la gare de Lyon",
+     "de": "Im Marais, nahe dem Bahnhof Gare de Lyon",
+     "it": "Nel Marais, vicino alla stazione Gare de Lyon",
+     "ja": "リヨン駅に近いマレ地区"
+    },
+    "name": "Pavillon de la Reine",
+    "text": {
+     "es": "Sobre la Place des Vosges. Una llave Michelin",
+     "en": "On Place des Vosges. One Michelin Key",
+     "pt": "Na Place des Vosges. Uma chave Michelin",
+     "fr": "Sur la place des Vosges. Une clef Michelin",
+     "de": "An der Place des Vosges. Ein Michelin Key",
+     "it": "Su Place des Vosges. Una chiave Michelin",
+     "ja": "ヴォージュ広場に面して。ミシュランキー1つ"
+    },
+    "url": "https://guide.michelin.com/ar/es/hotels-stays/paris/le-pavillon-de-la-reine-104"
+   },
+   "destinationId": null,
+   "winter": {
+    "text": {
+     "es": "Días cortos. El Louvre abre hasta las 21 los miércoles y los viernes.",
+     "en": "Short days. The Louvre stays open until 9 pm on Wednesdays and Fridays.",
+     "pt": "Dias curtos. O Louvre abre até as 21 às quartas e sextas.",
+     "fr": "Journées courtes. Le Louvre ouvre jusqu’à 21 h le mercredi et le vendredi.",
+     "de": "Kurze Tage. Der Louvre hat mittwochs und freitags bis 21 Uhr geöffnet.",
+     "it": "Giornate corte. Il Louvre è aperto fino alle 21 il mercoledì e il venerdì.",
+     "ja": "日が短い季節。ルーヴルは水曜と金曜は21時まで開館。"
+    }
+   },
+   "summer": {
+    "text": {
+     "es": "Días larguísimos para caminar. En agosto cierran varios negocios de barrio.",
+     "en": "Very long days for walking. In August some neighbourhood shops close.",
+     "pt": "Dias longuíssimos para caminhar. Em agosto fecham vários comércios de bairro.",
+     "fr": "De très longues journées pour marcher. En août, plusieurs commerces de quartier ferment.",
+     "de": "Sehr lange Tage zum Spazieren. Im August schließen einige kleine Läden.",
+     "it": "Giornate lunghissime per camminare. In agosto chiudono vari negozi di quartiere.",
+     "ja": "日が長く、散歩にぴったり。8月は閉まる地元の店もあります。"
+    }
+   },
+   "notices": []
+  },
+  "chamonix": {
+   "name": {
+    "es": "Chamonix",
+    "en": "Chamonix",
+    "pt": "Chamonix",
+    "fr": "Chamonix",
+    "de": "Chamonix",
+    "it": "Chamonix",
+    "ja": "シャモニー"
+   },
+   "airport": {
+    "es": "Ginebra",
+    "en": "Geneva",
+    "pt": "Genebra",
+    "fr": "Genève",
+    "de": "Genf",
+    "it": "Ginevra",
+    "ja": "ジュネーブ"
+   },
+   "at": [
+    6.8724,
+    45.9236
+   ],
+   "x": 55.79,
+   "y": 37.47,
+   "label": "l",
+   "offMap": false,
+   "snow": true,
+   "nights": 3,
+   "why": {
+    "es": "El Mont Blanc",
+    "en": "Mont Blanc",
+    "pt": "O Mont Blanc",
+    "fr": "Le mont Blanc",
+    "de": "Der Mont Blanc",
+    "it": "Il Monte Bianco",
+    "ja": "モンブラン"
+   },
+   "todo": [
+    {
+     "title": {
+      "es": "Aiguille du Midi",
+      "en": "Aiguille du Midi",
+      "pt": "Aiguille du Midi",
+      "fr": "Aiguille du Midi",
+      "de": "Aiguille du Midi",
+      "it": "Aiguille du Midi",
+      "ja": "エギーユ・デュ・ミディ"
+     },
+     "text": {
+      "es": "El teleférico a 3.842 metros, frente al Mont Blanc",
+      "en": "The cable car to 3,842 metres, facing Mont Blanc",
+      "pt": "O teleférico a 3.842 metros, em frente ao Mont Blanc",
+      "fr": "Le téléphérique à 3 842 mètres, face au mont Blanc",
+      "de": "Die Seilbahn auf 3.842 Meter, gegenüber dem Mont Blanc",
+      "it": "La funivia a 3.842 metri, di fronte al Monte Bianco",
+      "ja": "標高3,842mへのロープウェイ、目の前にモンブラン"
+     },
+     "url": "https://www.montblancnaturalresort.com/en/annual-openings"
+    },
+    {
+     "title": {
+      "es": "Tren de Montenvers",
+      "en": "Montenvers Railway",
+      "pt": "Trem de Montenvers",
+      "fr": "Train du Montenvers",
+      "de": "Montenvers-Bahn",
+      "it": "Trenino di Montenvers",
+      "ja": "モンタンヴェール鉄道"
+     },
+     "text": {
+      "es": "Hasta el glaciar Mer de Glace",
+      "en": "To the Mer de Glace glacier",
+      "pt": "Até a geleira Mer de Glace",
+      "fr": "Jusqu’au glacier de la Mer de Glace",
+      "de": "Bis zum Gletscher Mer de Glace",
+      "it": "Fino al ghiacciaio Mer de Glace",
+      "ja": "メール・ド・グラス氷河まで"
+     },
+     "url": "https://en.chamonix.com/activites-en-famille/mer-de-glace-et-train-du-montenvers"
+    },
+    {
+     "title": {
+      "es": "Senderos del valle",
+      "en": "Valley trails",
+      "pt": "Trilhas do vale",
+      "fr": "Sentiers de la vallée",
+      "de": "Wanderwege im Tal",
+      "it": "Sentieri della valle",
+      "ja": "渓谷のトレイル"
+     },
+     "text": {
+      "es": "Caminatas para todos los niveles",
+      "en": "Walks for all levels",
+      "pt": "Caminhadas para todos os níveis",
+      "fr": "Des randonnées pour tous les niveaux",
+      "de": "Wanderungen für jedes Niveau",
+      "it": "Camminate per tutti i livelli",
+      "ja": "どのレベルでも楽しめるハイキング"
+     },
+     "url": null
+    }
+   ],
+   "stay": null,
+   "destinationId": "3bf6eed9-70e7-4bf0-9f50-f90afe6d30ba",
+   "winter": null,
+   "summer": {
+    "text": {
+     "es": "Las fechas de verano 2027 de los teleféricos están sin confirmar.",
+     "en": "The summer 2027 lift dates are not confirmed.",
+     "pt": "As datas de verão de 2027 dos teleféricos não estão confirmadas.",
+     "fr": "Les dates d’été 2027 des téléphériques ne sont pas confirmées.",
+     "de": "Die Sommertermine 2027 der Seilbahnen sind noch nicht bestätigt.",
+     "it": "Le date estive 2027 delle funivie non sono confermate.",
+     "ja": "2027年夏季のロープウェイの日程は未確定です。"
+    },
+    "validUntil": "2027-09-30"
+   },
+   "notices": []
+  }
+ },
+ "legs": [
+  {
+   "from": "cortina",
+   "to": "venecia",
+   "mode": "bus",
+   "minutes": 150,
+   "minutesBack": 150,
+   "changes": 0,
+   "note": {
+    "es": "El micro para en Mestre y en el aeropuerto Marco Polo",
+    "en": "The bus stops in Mestre and at Marco Polo airport",
+    "pt": "O ônibus para em Mestre e no aeroporto Marco Polo",
+    "fr": "Le car s’arrête à Mestre et à l’aéroport Marco Polo",
+    "de": "Der Bus hält in Mestre und am Flughafen Marco Polo",
+    "it": "Il pullman ferma a Mestre e all’aeroporto Marco Polo",
+    "ja": "バスはメストレとマルコ・ポーロ空港に停車"
+   },
+   "notices": [],
+   "url": "https://www.cortinaexpress.it/en/timetable/cortina-treviso-venice-hours-june-19-2026-to-june-9-2027/",
+   "source": [
+    "https://www.cortinaexpress.it/en/timetable/cortina-treviso-venice-hours-june-19-2026-to-june-9-2027/"
+   ],
+   "path": "M807 239L810 245L818 247L815 258L815 284L812 311L816 314"
+  },
+  {
+   "from": "chamonix",
+   "to": "milan",
+   "mode": "bus",
+   "minutes": 200,
+   "minutesBack": 215,
+   "changes": 0,
+   "note": {
+    "es": "Entre Chamonix Sud y Lampugnano, en Milán",
+    "en": "Between Chamonix Sud and Lampugnano, in Milan",
+    "pt": "Entre Chamonix Sud e Lampugnano, em Milão",
+    "fr": "Entre Chamonix Sud et Lampugnano, à Milan",
+    "de": "Zwischen Chamonix Sud und Lampugnano in Mailand",
+    "it": "Tra Chamonix Sud e Lampugnano, a Milano",
+    "ja": "シャモニー・シュッドとミラノのランプニャーノ間を運行"
+   },
+   "notices": [],
+   "url": "https://www.flixbus.com.au/bus-routes/bus-chamonix-mont-blanc-milan",
+   "source": [
+    "https://www.rome2rio.com/Bus/Chamonix/Milan",
+    "https://www.omio.com/buses/milan/chamonix-mont-blanc"
+   ],
+   "path": "M558 281L562 288L579 294L593 294L605 312L668 311"
+  },
+  {
+   "from": "chamonix",
+   "to": "paris",
+   "mode": "train",
+   "minutes": 345,
+   "minutesBack": 355,
+   "changes": 1,
+   "note": {
+    "es": "Con uno o dos cambios",
+    "en": "With one or two changes",
+    "pt": "Com uma ou duas trocas",
+    "fr": "Avec un ou deux changements",
+    "de": "Mit ein- oder zweimal Umsteigen",
+    "it": "Con uno o due cambi",
+    "ja": "乗り換え1〜2回"
+   },
+   "notices": [],
+   "url": "https://www.sncf-connect.com/en-en/train/route/chamonix/paris",
+   "source": [
+    "https://www.sncf-connect.com/en-en/train/route/chamonix/paris"
+   ],
+   "path": "M558 281L554 283L552 281L550 283L547 281L546 274L543 271L531 272L528 263L523 267L510 269L504 264L499 267L489 261L486 265L484 263L480 263L477 260L469 261L461 256L459 257L453 249L452 239L446 224L445 209L439 204L434 185L423 153L413 143L391 124L385 114L381 111L375 110L362 96L355 94L353 89L348 86L347 79L345 77"
+  },
+  {
+   "from": "venecia",
+   "to": "florencia",
+   "mode": "train",
+   "minutes": 120,
+   "minutesBack": 120,
+   "changes": 0,
+   "note": null,
+   "notices": [],
+   "url": "https://www.trenitalia.com/",
+   "source": [
+    "https://www.thetrainline.com/en/train-times/venice-to-florence"
+   ],
+   "path": "M816 314L811 311L795 316L792 320L787 331L791 338L788 347L783 350L781 356L773 363L769 376L771 378L771 395L774 402L773 408L764 422L765 425"
+  },
+  {
+   "from": "venecia",
+   "to": "roma",
+   "mode": "train",
+   "minutes": 195,
+   "minutesBack": 195,
+   "changes": 0,
+   "note": null,
+   "notices": [],
+   "url": "https://www.trenitalia.com/",
+   "source": [
+    "https://www.thetrainline.com/en/train-times/venice-to-rome"
+   ],
+   "path": "M816 314L811 311L795 316L792 320L787 331L791 338L788 347L783 350L781 356L773 363L769 376L771 378L771 395L774 402L773 408L764 422L765 425M765 425L769 425L774 430L781 440L789 442L792 446L795 454L796 470L801 488L808 495L813 506L819 512L826 523L827 533L825 542L826 546L825 546"
+  },
+  {
+   "from": "venecia",
+   "to": "milan",
+   "mode": "train",
+   "minutes": 126,
+   "minutesBack": 126,
+   "changes": 0,
+   "note": null,
+   "notices": [],
+   "url": "https://www.trenitalia.com/",
+   "source": [
+    "https://www.thetrainline.com/en/train-times/venice-to-milan"
+   ],
+   "path": "M816 314L811 311L801 314L796 316L796 316L796 316L796 316L795 316L795 316L780 307L775 309L770 316L766 317L755 314L735 314L713 307L668 311"
+  },
+  {
+   "from": "venecia",
+   "to": "niza",
+   "mode": "train",
+   "minutes": 459,
+   "minutesBack": 500,
+   "changes": 2,
+   "note": {
+    "es": "Cambio en Milán y Ventimiglia. Hay que salir temprano",
+    "en": "Change in Milan and Ventimiglia. Leave early",
+    "pt": "Troca em Milão e Ventimiglia. É preciso sair cedo",
+    "fr": "Changements à Milan et Vintimille. Il faut partir tôt",
+    "de": "Umstieg in Mailand und Ventimiglia. Früh losfahren",
+    "it": "Cambio a Milano e Ventimiglia. Bisogna partire presto",
+    "ja": "ミラノとヴェンティミーリアで乗り換え。早めの出発を"
+   },
+   "notices": [
+    {
+     "text": {
+      "es": "Por obras, sin trenes entre Niza y Ventimiglia el 23 y el 24 de enero, ni del 24 de octubre al 6 de noviembre de 2027.",
+      "en": "Due to works, no trains between Nice and Ventimiglia on 23 and 24 January, or from 24 October to 6 November 2027.",
+      "pt": "Por obras, sem trens entre Nice e Ventimiglia em 23 e 24 de janeiro e de 24 de outubro a 6 de novembro de 2027.",
+      "fr": "En raison de travaux, pas de trains entre Nice et Vintimille les 23 et 24 janvier, ni du 24 octobre au 6 novembre 2027.",
+      "de": "Wegen Bauarbeiten keine Züge zwischen Nizza und Ventimiglia am 23. und 24. Januar sowie vom 24. Oktober bis 6. November 2027.",
+      "it": "Per lavori, niente treni tra Nizza e Ventimiglia il 23 e 24 gennaio e dal 24 ottobre al 6 novembre 2027.",
+      "ja": "工事のため、2027年1月23日・24日と10月24日〜11月6日はニースとヴェンティミーリア間の列車が運休します。"
+     },
+     "validUntil": "2027-11-06"
+    }
+   ],
+   "url": "https://www.trenitalia.com/",
+   "source": [
+    "https://www.seat61.com/trains-and-routes/nice-to-italy-by-train.htm"
+   ],
+   "path": "M584 427L589 424L596 425L611 419L619 412L624 402L631 396L634 389L647 382L654 383L655 383L653 377L653 366L649 355L651 351L660 344L664 338L666 326L670 316L669 310L670 312L680 310L713 307L735 314L755 314L766 317L770 316L775 309L780 307L795 316L811 311L816 314M576 430L584 427"
+  },
+  {
+   "from": "venecia",
+   "to": "barcelona",
+   "mode": "plane",
+   "minutes": 115,
+   "minutesBack": 115,
+   "changes": 0,
+   "note": null,
+   "notices": [],
+   "url": "https://www.google.com/travel/flights?q=Flights%20from%20VCE%20to%20BCN",
+   "source": [
+    "https://www.flightconnections.com/flights-from-vce-to-bcn"
+   ],
+   "path": "M816 314Q623 534 334 579"
+  },
+  {
+   "from": "venecia",
+   "to": "marrakech",
+   "mode": "plane",
+   "minutes": 215,
+   "minutesBack": 205,
+   "changes": 0,
+   "note": {
+    "es": "Por Treviso, no por Marco Polo",
+    "en": "Via Treviso airport, not Marco Polo",
+    "pt": "Pelo aeroporto de Treviso, não pelo Marco Polo",
+    "fr": "Par l’aéroport de Trévise, pas par Marco Polo",
+    "de": "Über den Flughafen Treviso, nicht Marco Polo",
+    "it": "Dall’aeroporto di Treviso, non dal Marco Polo",
+    "ja": "マルコ・ポーロ空港ではなくトレヴィーゾ空港を利用"
+   },
+   "notices": [],
+   "url": "https://www.google.com/travel/flights?q=Flights%20from%20TSF%20to%20RAK",
+   "source": [
+    "https://www.flightsfrom.com/TSF-RAK"
+   ],
+   "path": "M816 314Q624 606 289 708"
+  },
+  {
+   "from": "florencia",
+   "to": "roma",
+   "mode": "train",
+   "minutes": 80,
+   "minutesBack": 80,
+   "changes": 0,
+   "note": null,
+   "notices": [],
+   "url": "https://www.trenitalia.com/",
+   "source": [
+    "https://www.thetrainline.com/en/train-times/florence-to-rome"
+   ],
+   "path": "M765 425L769 425L774 430L781 440L789 442L792 446L795 454L796 470L801 488L808 495L813 506L819 512L826 523L827 533L825 542L826 546L825 546"
+  },
+  {
+   "from": "florencia",
+   "to": "milan",
+   "mode": "train",
+   "minutes": 105,
+   "minutesBack": 105,
+   "changes": 0,
+   "note": null,
+   "notices": [],
+   "url": "https://www.trenitalia.com/",
+   "source": [
+    "https://www.thetrainline.com/en/train-times/milan-to-florence"
+   ],
+   "path": "M668 311L670 311L673 320L693 336L697 343L708 351L722 354L734 361L745 366L751 364L758 372L771 377L770 392L774 402L773 408L764 422L765 425"
+  },
+  {
+   "from": "roma",
+   "to": "milan",
+   "mode": "train",
+   "minutes": 179,
+   "minutesBack": 179,
+   "changes": 0,
+   "note": null,
+   "notices": [],
+   "url": "https://www.trenitalia.com/",
+   "source": [
+    "https://www.thetrainline.com/en/train-times/milan-to-rome"
+   ],
+   "path": "M668 311L670 311L673 320L693 336L697 343L708 351L722 354L734 361L745 366L751 364L758 372L771 377L770 392L774 402L773 408L764 422L765 425M765 425L769 425L774 430L781 440L789 442L792 446L795 454L796 470L801 488L808 495L813 506L819 512L826 523L827 533L825 542L826 546L825 546"
+  },
+  {
+   "from": "roma",
+   "to": "barcelona",
+   "mode": "plane",
+   "minutes": 110,
+   "minutesBack": 110,
+   "changes": 0,
+   "note": null,
+   "notices": [],
+   "url": "https://www.google.com/travel/flights?q=Flights%20from%20FCO%20to%20BCN",
+   "source": [
+    "https://www.flightconnections.com/flights-from-fco-to-bcn"
+   ],
+   "path": "M825 546Q585 651 334 579"
+  },
+  {
+   "from": "roma",
+   "to": "madrid",
+   "mode": "plane",
+   "minutes": 155,
+   "minutesBack": 155,
+   "changes": 0,
+   "note": null,
+   "notices": [],
+   "url": "https://www.google.com/travel/flights?q=Flights%20from%20FCO%20to%20MAD",
+   "source": [
+    "https://www.flightconnections.com/flights-from-fco-to-mad"
+   ],
+   "path": "M825 546Q458 731 57 640"
+  },
+  {
+   "from": "roma",
+   "to": "marrakech",
+   "mode": "plane",
+   "minutes": 190,
+   "minutesBack": 190,
+   "changes": 0,
+   "note": null,
+   "notices": [],
+   "url": "https://www.google.com/travel/flights?q=Flights%20from%20ROM%20to%20RAK",
+   "source": [
+    "https://www.flightconnections.com/flights-from-marrakech-rak"
+   ],
+   "path": "M825 546Q586 724 289 708"
+  },
+  {
+   "from": "milan",
+   "to": "niza",
+   "mode": "train",
+   "minutes": 300,
+   "minutesBack": 334,
+   "changes": 1,
+   "note": {
+    "es": "Cambio en Ventimiglia",
+    "en": "Change in Ventimiglia",
+    "pt": "Troca em Ventimiglia",
+    "fr": "Changement à Vintimille",
+    "de": "Umstieg in Ventimiglia",
+    "it": "Cambio a Ventimiglia",
+    "ja": "ヴェンティミーリアで乗り換え"
+   },
+   "notices": [
+    {
+     "text": {
+      "es": "Por obras, sin trenes entre Niza y Ventimiglia el 23 y el 24 de enero, ni del 24 de octubre al 6 de noviembre de 2027.",
+      "en": "Due to works, no trains between Nice and Ventimiglia on 23 and 24 January, or from 24 October to 6 November 2027.",
+      "pt": "Por obras, sem trens entre Nice e Ventimiglia em 23 e 24 de janeiro e de 24 de outubro a 6 de novembro de 2027.",
+      "fr": "En raison de travaux, pas de trains entre Nice et Vintimille les 23 et 24 janvier, ni du 24 octobre au 6 novembre 2027.",
+      "de": "Wegen Bauarbeiten keine Züge zwischen Nizza und Ventimiglia am 23. und 24. Januar sowie vom 24. Oktober bis 6. November 2027.",
+      "it": "Per lavori, niente treni tra Nizza e Ventimiglia il 23 e 24 gennaio e dal 24 ottobre al 6 novembre 2027.",
+      "ja": "工事のため、2027年1月23日・24日と10月24日〜11月6日はニースとヴェンティミーリア間の列車が運休します。"
+     },
+     "validUntil": "2027-11-06"
+    }
+   ],
+   "url": "https://www.trenitalia.com/",
+   "source": [
+    "https://www.seat61.com/trains-and-routes/nice-to-italy-by-train.htm"
+   ],
+   "path": "M668 311L670 311L670 316L666 326L664 338L660 344L651 351L649 355L653 366L653 377L655 383L647 382L634 389L631 396L624 402L619 412L611 419L596 425L589 424L583 429L576 430"
+  },
+  {
+   "from": "milan",
+   "to": "paris",
+   "mode": "train",
+   "minutes": 422,
+   "minutesBack": 422,
+   "changes": 0,
+   "note": {
+    "es": "Pocas salidas por día",
+    "en": "Few departures a day",
+    "pt": "Poucas saídas por dia",
+    "fr": "Peu de départs par jour",
+    "de": "Wenige Abfahrten pro Tag",
+    "it": "Poche partenze al giorno",
+    "ja": "1日の本数は少なめ"
+   },
+   "notices": [],
+   "url": "https://www.sncf-connect.com/en-en/train/route/paris/milan",
+   "source": [
+    "https://www.sncf-connect.com/en-en/train/route/paris/milan"
+   ],
+   "path": "M668 311L669 310L662 308L650 312L639 312L622 315L611 327L597 336L596 340L571 334L564 335L555 341L550 339L548 331L549 330L539 330L535 327L530 322L529 318L518 313L519 310L515 308L511 302L503 306L499 305L488 306L483 302L473 298L474 296L474 295L474 293L474 293L473 295L474 293L471 288L473 287L463 291L464 287L462 260L459 258L459 257L459 257L459 257L460 257L460 257L460 256L461 256L461 256L461 256L461 257L461 257L461 257L461 257L461 256L460 256L460 257L460 257L460 257L460 257L460 257L459 257L459 257L459 257L459 257L459 257L459 257L459 257L459 257L459 257L459 258L459 258L459 258L459 258L459 258L459 257L459 257L458 256L456 253L454 251L453 249L452 239L446 224L445 209L439 204L434 185L423 153L413 143L391 124L385 114L381 111L375 110L362 96L355 94L353 89L348 86L347 79L345 77"
+  },
+  {
+   "from": "milan",
+   "to": "marrakech",
+   "mode": "plane",
+   "minutes": 200,
+   "minutesBack": 200,
+   "changes": 0,
+   "note": null,
+   "notices": [],
+   "url": "https://www.google.com/travel/flights?q=Flights%20from%20MIL%20to%20RAK",
+   "source": [
+    "https://www.flightconnections.com/flights-from-marrakech-rak"
+   ],
+   "path": "M668 311Q550 578 289 708"
+  },
+  {
+   "from": "niza",
+   "to": "barcelona",
+   "mode": "train",
+   "minutes": 550,
+   "minutesBack": 500,
+   "changes": 2,
+   "note": {
+    "es": "Pocas salidas por día",
+    "en": "Few departures a day",
+    "pt": "Poucas saídas por dia",
+    "fr": "Peu de départs par jour",
+    "de": "Wenige Abfahrten pro Tag",
+    "it": "Poche partenze al giorno",
+    "ja": "1日の本数は少なめ"
+   },
+   "notices": [
+    {
+     "text": {
+      "es": "Por obras, del 21 al 24 de enero de 2027 no llegan trenes a Niza desde Cagnes-sur-Mer.",
+      "en": "Due to works, no trains reach Nice from Cagnes-sur-Mer from 21 to 24 January 2027.",
+      "pt": "Por obras, de 21 a 24 de janeiro de 2027 não chegam trens a Nice vindos de Cagnes-sur-Mer.",
+      "fr": "En raison de travaux, aucun train n’arrive à Nice depuis Cagnes-sur-Mer du 21 au 24 janvier 2027.",
+      "de": "Wegen Bauarbeiten erreichen vom 21. bis 24. Januar 2027 keine Züge aus Cagnes-sur-Mer Nizza.",
+      "it": "Per lavori, dal 21 al 24 gennaio 2027 non arrivano treni a Nizza da Cagnes-sur-Mer.",
+      "ja": "工事のため、2027年1月21日〜24日はカーニュ＝シュル＝メール方面からニースへの列車が運休します。"
+     },
+     "validUntil": "2027-01-24"
+    }
+   ],
+   "url": "https://www.sncf-connect.com/en-en/train/route/nice/barcelona",
+   "source": [
+    "https://www.sncf-connect.com/en-en/train/route/nice/barcelona"
+   ],
+   "path": "M334 579L336 577L337 570L361 551L371 527L372 524L368 514L366 497L369 496L368 490L374 484L376 476L376 466L374 464L382 454L388 454L408 444L415 439L417 435L428 431L441 420L448 424L453 423L451 429L453 433L470 438L472 441L480 443L481 449L488 454L487 456L497 456L495 460L497 463L503 464L503 466L507 467L516 468L519 465L521 458L530 455L531 452L537 449L537 446L544 445L554 449L559 448L561 441L569 438L571 433L576 430"
+  },
+  {
+   "from": "niza",
+   "to": "paris",
+   "mode": "train",
+   "minutes": 344,
+   "minutesBack": 344,
+   "changes": 0,
+   "note": null,
+   "notices": [
+    {
+     "text": {
+      "es": "Por obras, del 21 al 24 de enero de 2027 no llegan trenes a Niza desde Cagnes-sur-Mer.",
+      "en": "Due to works, no trains reach Nice from Cagnes-sur-Mer from 21 to 24 January 2027.",
+      "pt": "Por obras, de 21 a 24 de janeiro de 2027 não chegam trens a Nice vindos de Cagnes-sur-Mer.",
+      "fr": "En raison de travaux, aucun train n’arrive à Nice depuis Cagnes-sur-Mer du 21 au 24 janvier 2027.",
+      "de": "Wegen Bauarbeiten erreichen vom 21. bis 24. Januar 2027 keine Züge aus Cagnes-sur-Mer Nizza.",
+      "it": "Per lavori, dal 21 al 24 gennaio 2027 non arrivano treni a Nizza da Cagnes-sur-Mer.",
+      "ja": "工事のため、2027年1月21日〜24日はカーニュ＝シュル＝メール方面からニースへの列車が運休します。"
+     },
+     "validUntil": "2027-01-24"
+    }
+   ],
+   "url": "https://www.sncf-connect.com/en-en/train/route/paris/nice",
+   "source": [
+    "https://www.sncf-connect.com/en-en/train/route/paris/nice"
+   ],
+   "path": "M576 430L571 433L569 438L561 441L559 448L554 449L544 445L537 446L537 449L531 452L530 455L521 458L517 468L510 468L497 463L495 460L497 456L487 456L484 445L485 440L478 430L468 418L457 414L459 403L455 395L455 388L459 376L469 359L469 349L465 331L474 305L473 300L470 299L473 298L474 296L471 288L473 287L463 291L464 287L462 260L459 258L459 257L459 257L459 257L460 257L460 257L460 256L461 256L461 256L461 256L461 257L461 257L461 257L461 257L461 256L460 256L460 257L460 257L460 257L460 257L460 257L459 257L459 257L459 257L459 257L459 257L459 257L459 257L459 257L459 257L459 258L459 258L459 258L459 258L459 258L459 257L459 257L458 256L456 253L454 251L453 249L452 239L446 224L445 209L439 204L434 185L423 153L413 143L391 124L385 114L381 111L375 110L362 96L355 94L353 89L348 86L347 79L345 77"
+  },
+  {
+   "from": "niza",
+   "to": "madrid",
+   "mode": "plane",
+   "minutes": 130,
+   "minutesBack": 130,
+   "changes": 0,
+   "note": null,
+   "notices": [],
+   "url": "https://www.google.com/travel/flights?q=Flights%20from%20NCE%20to%20MAD",
+   "source": [
+    "https://www.flightconnections.com/flights-from-nce-to-mad"
+   ],
+   "path": "M576 430Q355 628 57 640"
+  },
+  {
+   "from": "niza",
+   "to": "marrakech",
+   "mode": "plane",
+   "minutes": 170,
+   "minutesBack": 170,
+   "changes": 0,
+   "note": null,
+   "notices": [],
+   "url": "https://www.google.com/travel/flights?q=Flights%20from%20NCE%20to%20RAK",
+   "source": [
+    "https://www.flightconnections.com/flights-from-marrakech-rak"
+   ],
+   "path": "M576 430Q483 621 289 708"
+  },
+  {
+   "from": "barcelona",
+   "to": "madrid",
+   "mode": "train",
+   "minutes": 182,
+   "minutesBack": 182,
+   "changes": 0,
+   "note": null,
+   "notices": [],
+   "url": "https://www.renfe.com/es/es",
+   "source": [
+    "https://www.thetrainline.com/en/train-times/madrid-to-barcelona"
+   ],
+   "path": "M57 640L60 645L65 641L78 636L85 628L88 621L96 614L108 607L125 592L145 584L154 582L158 578L160 572L169 568L171 562L174 559L184 563L188 561L202 572L210 569L233 570L244 564L259 564L277 572L279 577L287 579L289 584L284 593L291 591L298 593L320 588L332 582L334 579"
+  },
+  {
+   "from": "barcelona",
+   "to": "paris",
+   "mode": "train",
+   "minutes": 413,
+   "minutesBack": 413,
+   "changes": 0,
+   "note": {
+    "es": "Dos salidas por día",
+    "en": "Two departures a day",
+    "pt": "Duas saídas por dia",
+    "fr": "Deux départs par jour",
+    "de": "Zwei Abfahrten pro Tag",
+    "it": "Due partenze al giorno",
+    "ja": "1日2本"
+   },
+   "notices": [],
+   "url": "https://www.sncf-connect.com/en-en/train/route/paris/barcelona",
+   "source": [
+    "https://www.sncf-connect.com/en-en/train/route/paris/barcelona"
+   ],
+   "path": "M334 579L336 577L337 570L361 551L371 527L372 524L368 514L366 497L369 496L368 490L374 484L376 476L376 466L374 464L378 458L382 454L388 454L408 444L415 439L417 435L428 431L440 420L446 422L457 414L459 403L455 395L455 388L459 376L469 360L469 349L465 331L474 305L473 300L470 299L473 298L474 296L471 288L473 287L463 291L464 287L462 260L459 258L459 257L459 257L459 257L460 257L460 257L460 256L461 256L461 256L461 256L461 257L461 257L461 257L461 257L461 256L460 256L460 257L460 257L460 257L460 257L460 257L459 257L459 257L459 257L459 257L459 257L459 257L459 257L459 257L459 257L459 258L459 258L459 258L459 258L459 258L459 257L459 257L458 256L456 253L454 251L453 249L452 239L446 224L445 209L439 204L434 185L423 153L413 143L391 124L385 114L381 111L375 110L362 96L355 94L353 89L348 86L347 79L345 77"
+  },
+  {
+   "from": "madrid",
+   "to": "marrakech",
+   "mode": "plane",
+   "minutes": 125,
+   "minutesBack": 125,
+   "changes": 0,
+   "note": null,
+   "notices": [],
+   "url": "https://www.google.com/travel/flights?q=Flights%20from%20MAD%20to%20RAK",
+   "source": [
+    "https://www.flightconnections.com/flights-from-marrakech-rak"
+   ],
+   "path": "M57 640Q186 633 289 708"
+  },
+  {
+   "from": "paris",
+   "to": "marrakech",
+   "mode": "plane",
+   "minutes": 205,
+   "minutesBack": 205,
+   "changes": 0,
+   "note": null,
+   "notices": [],
+   "url": "https://www.google.com/travel/flights?q=Flights%20from%20PAR%20to%20RAK",
+   "source": [
+    "https://www.flightconnections.com/flights-from-marrakech-rak"
+   ],
+   "path": "M345 77Q431 403 289 708"
+  },
+  {
+   "from": "madrid",
+   "to": "paris",
+   "mode": "plane",
+   "minutes": 130,
+   "minutesBack": 130,
+   "changes": 0,
+   "note": null,
+   "notices": [],
+   "url": "https://www.google.com/travel/flights?q=Flights%20from%20MAD%20to%20PAR",
+   "source": [
+    "https://www.flightconnections.com/flights-from-mad-to-cdg"
+   ],
+   "path": "M57 640Q100 307 345 77"
+  },
+  {
+   "from": "paris",
+   "to": "venecia",
+   "mode": "plane",
+   "minutes": 100,
+   "minutesBack": 100,
+   "changes": 0,
+   "note": null,
+   "notices": [],
+   "url": "https://www.google.com/travel/flights?q=Flights%20from%20PAR%20to%20VCE",
+   "source": [
+    "https://www.flightconnections.com/flights-from-cdg-to-vce"
+   ],
+   "path": "M345 77Q623 111 816 314"
+  },
+  {
+   "from": "venecia",
+   "to": "madrid",
+   "mode": "plane",
+   "minutes": 160,
+   "minutesBack": 160,
+   "changes": 0,
+   "note": null,
+   "notices": [],
+   "url": "https://www.google.com/travel/flights?q=Flights%20from%20VCE%20to%20MAD",
+   "source": [
+    "https://www.flightconnections.com/flights-from-vce-to-mad"
+   ],
+   "path": "M816 314Q495 614 57 640"
+  },
+  {
+   "from": "barcelona",
+   "to": "marrakech",
+   "mode": "plane",
+   "minutes": 155,
+   "minutesBack": 155,
+   "changes": 0,
+   "note": null,
+   "notices": [],
+   "url": "https://www.google.com/travel/flights?q=Flights%20from%20BCN%20to%20RAK",
+   "source": [
+    "https://www.flightconnections.com/flights-from-bcn-to-rak"
+   ],
+   "path": "M334 579Q335 652 289 708"
+  }
+ ]
+}

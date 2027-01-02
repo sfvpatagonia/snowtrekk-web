@@ -6,6 +6,7 @@ import DestinationGuide from "./pages/DestinationGuide";
 import { useSelector } from "react-redux";
 import { loadLanguage } from "./i18n";
 import { lazy, Suspense, useEffect } from "react";
+import LoadingComponent from "@/components/LoadingComponent";
 import Service from "./pages/service/Service";
 import Admin from "./pages/admin/Admin";
 import RegionGuide from "./pages/RegionGuide";
@@ -64,6 +65,9 @@ const LasLenasDemo = lazy(() =>
   Promise.all([import("./pages/demoLasLenas/Demo"), loadLanguage("es")]).then(([demo]) => demo),
 );
 
+// the trip planner and its data: a chunk of their own
+const TripPlanner = lazy(() => import("./pages/trip/TripPlanner"));
+
 function App() {
   const darkMode = useSelector((state) => state.theme.darkMode);
 
@@ -112,6 +116,7 @@ function App() {
           </Route>
 
           <Route path="/explore" Component={Explore} />
+          <Route path="/viaje" element={<Suspense fallback={<LoadingComponent />}><TripPlanner /></Suspense>} />
 
           <Route element={<ProtectedRoute />}>
             <Route path="/my-profile" Component={MyProfile} />

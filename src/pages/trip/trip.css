@@ -1,0 +1,104 @@
+/* Trip planner. Builds on the destination page styles (map, days, season buttons). */
+.st-dest.st-trip main { padding-bottom: clamp(40px, 5vw, 72px); background: var(--soft); overflow-wrap: break-word; }
+.st-trip .st-versions button { min-height: 44px; border-color: var(--ln); border-radius: 22px; }
+.st-trip .st-versions button[aria-pressed="true"] { border-color: var(--tx); }
+.st-trip-head { padding-top: 24px; }
+.st-trip-head h1 { font-size: clamp(34px, 5vw, 66px); line-height: 1.05; }
+.st-trip-head p { max-width: 62ch; margin-top: 12px; color: var(--tx2); }
+.st-trip .st-itin-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 40px; margin-top: 28px; }
+.st-trip :is(.st-plan, .st-itin-map) { min-width: 0; }
+.st-trip button { cursor: pointer; }
+
+.st-dest main .st-question { font-size: 26px; font-weight: 700; line-height: 1.2; text-wrap: balance; }
+.st-yours { margin-top: 34px; font-size: 22px; font-weight: 700; }
+.st-help { margin-top: 6px; font-size: 16px; line-height: 1.45; color: var(--tx2); }
+.st-small { margin-top: 10px; font-size: 15px; line-height: 1.45; color: var(--tx2); }
+.st-ops { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.st-ops button { min-height: 62px; padding: 9px 14px; border: 2px solid var(--ln); border-radius: 8px; color: var(--tx2); font-size: 15px; line-height: 1.3; text-align: left; }
+.st-ops b { display: block; font-size: 18px; color: var(--tx); }
+@media (hover: hover) { .st-ops button:hover { border-color: var(--warm, var(--act)); } }
+.st-pie { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.st-pie > * { display: inline-flex; align-items: center; min-height: 46px; padding: 0 18px; border: 2px solid var(--tx); border-radius: 6px; font-size: 16px; font-weight: 600; }
+.st-pie > .st-primary { border-color: var(--warm, var(--act)); background: var(--warm, var(--act)); color: var(--bg); }
+
+.st-trip .st-days { margin-top: 14px; }
+.st-trip .st-ho { margin-top: 12px; padding: 12px 14px; border-radius: 6px; background: color-mix(in srgb, var(--warm, var(--act)) 9%, transparent); font-size: 16px; line-height: 1.4; }
+.st-ho > b { display: block; font-size: 18px; }
+.st-ho a { display: inline-block; min-height: 44px; padding-block: 9px; margin-block: -6px; text-decoration: underline; text-underline-offset: 3px; }
+.st-ho > span { display: block; color: var(--tx2); }
+.st-nights { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 16px; font-weight: 600; }
+.st-nights button { min-width: 44px; height: 44px; border: 1px solid var(--ln); border-radius: 6px; font-size: 20px; font-weight: 600; }
+.st-nights button[aria-disabled="true"] { opacity: 0.45; cursor: default; }
+.st-nights .st-take { margin-left: auto; padding: 0 14px; font-size: 16px; }
+.st-tip { margin-top: 18px; padding: 12px 14px; border-radius: 6px; background: color-mix(in srgb, var(--warm, var(--act)) 9%, transparent); font-size: 16px; line-height: 1.45; }
+.st-tip b { display: block; }
+.st-trip details { margin-top: 12px; border: 1px solid var(--ln); border-radius: 6px; }
+.st-trip summary { min-height: 46px; padding: 11px 14px; color: var(--link); font-size: 16px; font-weight: 600; cursor: pointer; }
+.st-trip details > div { padding: 0 14px 16px; }
+.st-pt { margin-top: 10px; line-height: 1.35; }
+.st-pt > a { display: block; min-height: 44px; }
+.st-pt :is(b, span:not(.sr-only)) { display: block; font-size: 16px; }
+.st-pt b { font-size: 17px; }
+.st-pt > a b { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.st-pt span { color: var(--tx2); }
+.st-links { display: flex; flex-wrap: wrap; column-gap: 16px; margin-top: 6px; }
+.st-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--link); font-size: 16px; font-weight: 600; }
+
+/* the map: tall drawing, grey open legs, dashes by means of transport */
+.st-trip .st-map { aspect-ratio: 1000 / 751; }
+.st-trip .st-map path.st-op { stroke: var(--tx2); stroke-width: 4; opacity: 0.75; }
+.st-trip .st-map path.st-bus { stroke-dasharray: 3 13; }
+.st-trip .st-map path.st-plane { stroke-dasharray: 16 13; }
+.st-trip .st-map li { cursor: pointer; }
+/* the touch area sits under every dot, and the dots sit over every name */
+.st-trip .st-map li::before { content: ""; position: absolute; z-index: 1; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; }
+.st-trip .st-map li i { z-index: 3; }
+.st-trip .st-map .st-free i { width: 12px; height: 12px; border-color: var(--tx); }
+.st-trip .st-map .st-free span { font-size: 15px; font-weight: 500; }
+.st-trip .st-map .st-side-up.st-side-l span { right: 10px; bottom: 10px; top: auto; transform: none; }
+.st-trip .st-map .st-side-up span { bottom: 12px; }
+.st-trip .st-map .st-day.st-side-up span { bottom: 16px; }
+.st-trip .st-map .st-day.st-side-up.st-side-l span { bottom: 13px; }
+.st-legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 10px; font-size: 15px; color: var(--tx2); }
+.st-legend span { display: block; }
+.st-legend span::before { content: ""; display: inline-block; width: 26px; margin-right: 8px; border-top: 4px solid var(--warm, var(--act)); vertical-align: middle; }
+.st-legend .st-bus::before { border-top-style: dotted; }
+.st-legend .st-plane::before { border-top-style: dashed; }
+
+.st-dest.st-trip main :is(.st-question, .st-days > li) { scroll-margin-top: calc(var(--stuck) + 20px); }
+
+@media (max-width: 800px) {
+  .st-trip { --maph: min(calc((100vw - 40px) * 0.751), 60vh); }
+  .st-trip .st-itin-cols { display: flex; flex-direction: column; align-items: stretch; gap: 0; margin-top: 16px; }
+  .st-trip .st-itin-map { display: contents; }
+  .st-trip .st-map {
+    order: -2; position: sticky; top: 0; z-index: 5; align-self: center; flex: none;
+    width: calc(var(--maph) * 1000 / 751); max-width: 100%; border-radius: 0 0 6px 6px;
+    box-shadow: 0 0 0 100vmax var(--soft); clip-path: inset(0 -100vmax);
+  }
+  .st-trip .st-legend { order: -1; margin-bottom: 18px; position: relative; }
+  .st-trip .st-credit { order: 9; position: relative; margin-top: 24px; }
+  .st-trip .st-plan { position: relative; }
+  .st-trip .st-map :is(.st-free, .st-day) span { font-size: 13px; }
+  .st-trip .st-map .st-day i { width: 24px; height: 24px; font-size: 13px; line-height: 20px; }
+  .st-dest main .st-question { font-size: 22px; }
+  .st-dest.st-trip main :is(.st-question, .st-days > li) { scroll-margin-top: calc(var(--maph) + 16px); }
+  .st-ops { display: flex; overflow-x: auto; margin-inline: -20px; padding: 2px 20px 8px; scroll-snap-type: x proximity; scroll-padding: 20px; }
+  .st-ops button { flex: 0 0 150px; scroll-snap-align: start; }
+}
+@media (max-width: 800px) and (max-height: 560px) {
+  .st-trip .st-map { position: relative; }
+  .st-dest.st-trip main :is(.st-question, .st-days > li) { scroll-margin-top: 16px; }
+}
+@media (max-width: 720px) {
+  .st-legend { column-gap: 14px; font-size: 14px; }
+  .st-pt span:not(.sr-only), .st-tip { font-size: 15px; }
+  .st-ops b { font-size: 17px; }
+  .st-ops button { padding: 8px 11px; font-size: 14px; }
+}
+@media (max-width: 400px) {
+  .st-trip .st-map :is(.st-free, .st-day) span { font-size: 12px; }
+  .st-trip .st-map .st-side-br span { left: 8px; }
+  .st-trip .st-map .st-day.st-side-br span { left: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .st-trip * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }

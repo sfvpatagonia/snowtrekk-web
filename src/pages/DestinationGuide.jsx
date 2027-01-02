@@ -26,6 +26,8 @@ import Flights from "./destination/Flights";
 import useAirports from "./destination/useAirports";
 import Transfers, { Moving } from "./destination/Transfers";
 import useTransfer from "./destination/useTransfer";
+import TripEntry from "./destination/TripEntry";
+import tripEntries from "@/trips/entries";
 import StayForm from "./destination/StayForm";
 import useStayPlace from "./destination/useStayPlace";
 import { isPlaceholderService } from "./destination/isPlaceholderService";
@@ -316,6 +318,7 @@ const DestinationGuide = () => {
       {transfer.extra?.moving && (
         <Moving name={transfer.place?.baseTown ?? name} moving={transfer.extra.moving} campaign={transfer.extra.campaign} />
       )}
+      {tripEntries.includes(destination) && <TripEntry />}
       {stayData && <Stay name={name} stay={stayData} />}
       {place && <StayForm key={destination} name={name} country={country} place={place} />}
       {extrasFirst && blocks}

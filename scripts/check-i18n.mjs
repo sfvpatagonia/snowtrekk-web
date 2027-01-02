@@ -203,7 +203,7 @@ const namespaces = [...new Set(Object.keys(es).map((key) => key.split(".")[0]))]
 const KEY_LIKE = new RegExp(`^(${namespaces.join("|")})(\\.\\w+)+$`);
 const TEXT_ATTRIBUTES = ["placeholder", "title", "alt", "aria-label", "label", "helperText"];
 // names that are the same in every language
-const SAME_EVERYWHERE = /Snowtrekk|SnowtrekIA|WhatsApp|Instagram|Facebook|Las Leñas|laslenas\.com|OpenStreetMap contributors|Overture Maps|USGS|NOAA|Track\b|U\$D|\S+@\S+\.\w+|^x$/g;
+const SAME_EVERYWHERE = /Snowtrekk|SnowtrekIA|WhatsApp|Instagram|Facebook|Las Leñas|laslenas\.com|OpenStreetMap contributors|Overture Maps|USGS|NOAA|Natural Earth|Track\b|U\$D|\S+@\S+\.\w+|^x$/g;
 const visible = (text) => /\p{L}/u.test(text.trim().replace(SAME_EVERYWHERE, ""));
 
 // the fixed strings an expression can put on screen
