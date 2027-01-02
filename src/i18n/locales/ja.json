@@ -217,7 +217,7 @@
     "send": "送信",
     "contactError": "メッセージを送信できませんでした。もう一度お試しください。",
     "contactSuccess": "ありがとうございます。メッセージを受け付けました。",
-    "copyright": "Copyright© 1999 - 2026 Snowtrekk",
+    "copyright": "Copyright© 1999 - {{year}} Snowtrekk",
     "admin": "管理者",
     "business": "事業者",
     "cookies": "Cookies"

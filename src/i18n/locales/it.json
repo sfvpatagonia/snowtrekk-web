@@ -227,7 +227,7 @@
     "send": "Invia",
     "contactError": "Non siamo riusciti a inviare il tuo messaggio. Riprova.",
     "contactSuccess": "Grazie. Abbiamo ricevuto il tuo messaggio.",
-    "copyright": "Copyright© 1999 - 2026 Snowtrekk",
+    "copyright": "Copyright© 1999 - {{year}} Snowtrekk",
     "admin": "Admin",
     "business": "Operatori",
     "cookies": "Cookies"

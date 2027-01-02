@@ -467,7 +467,7 @@
     "send": "Enviar",
     "contactError": "No pudimos enviar tu mensaje. Intentá nuevamente.",
     "contactSuccess": "Gracias. Recibimos tu mensaje.",
-    "copyright": "Copyright© 1999 - 2026 Snowtrekk",
+    "copyright": "Copyright© 1999 - {{year}} Snowtrekk",
     "admin": "Admin",
     "business": "Negocios",
     "cookies": "Cookies"
@@ -652,7 +652,7 @@
   },
   "privacy": {
     "title": "Política de privacidad",
-    "updated": "Última actualización: 31 de diciembre de 2026",
+    "updated": "Última actualización: 2 de enero de 2027",
     "intro": "Esta página describe lo que el sitio y la app de Snowtrekk hacen hoy con tus datos.",
     "contents": "Contenido",
     "linkTo": "Enlace a esta sección",

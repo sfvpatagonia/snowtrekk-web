@@ -234,7 +234,7 @@ const Footer = () => {
         <div className="flex flex-col gap-4 sm:flex-row sm:gap-0 w-full max-w-7xl mx-auto justify-between items-center">
           <img src={logo} className="w-60" />
 
-          <p className="text-main-1000">{t("footer.copyright")}</p>
+          <p className="text-main-1000">{t("footer.copyright", { year: new Date().getFullYear() })}</p>
 
           <div className="flex gap-3 text-xs text-main-1000/60">
             <Link to="/admin/login" className="hover:text-main-1000">
